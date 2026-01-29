@@ -1,0 +1,48 @@
+package com.joaquin_roldan.trainup_v2.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+
+@Entity
+@Table(name="routine_trackings")
+@Getter
+@Setter
+@NoArgsConstructor
+public class RoutineTracking {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Setter(AccessLevel.NONE)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name="user_id")
+    @Setter(AccessLevel.NONE)
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name="routine_id")
+    @Setter(AccessLevel.NONE)
+    private Routine routine;
+
+    private LocalDateTime startDate;
+
+    private LocalDateTime completionDate;
+
+    private boolean completed=false;
+
+    @Builder
+    public RoutineTracking(Routine routine, User user) {
+        this.routine = routine;
+        this.user = user;
+        this.startDate = LocalDateTime.now();
+    }
+
+    public void complete(){
+        this.completionDate=LocalDateTime.now();
+        this.completed=true;
+    }
+}
