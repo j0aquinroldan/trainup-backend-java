@@ -2,6 +2,8 @@ package com.joaquin_roldan.trainup_v2.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -24,7 +26,13 @@ public class User  {
     @Column(nullable = false, unique=true,length = 50)
     private String username;
 
+    @Column(nullable = false, unique = true, length = 255)
+    @NotBlank
+    @Email
+    private String email;
+
     @Column(nullable = false)
+    @NotBlank
     private String password;
 
     @Column(nullable = false)
