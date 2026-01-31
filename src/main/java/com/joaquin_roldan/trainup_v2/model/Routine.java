@@ -4,6 +4,7 @@ package com.joaquin_roldan.trainup_v2.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -21,16 +22,27 @@ public class Routine {
     @Column(unique = true)
     private String name;
 
-    private String goal;
+    private String description;
     private String category;
     @Enumerated(EnumType.STRING)
     private Difficulty difficulty;
 
+    @OneToMany(mappedBy = "routine", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("orderInRoutine ASC")
+    private List<RoutineExercise> exercises = new ArrayList<>();
+
     @Builder
-    public Routine(String goal, String category, Difficulty difficulty, String name) {
-        this.goal = goal;
+    public Routine(String name, String description, String category, Difficulty difficulty) {
+        this.name = name;
+        this.description = description;
         this.category = category;
         this.difficulty = difficulty;
-        this.name = name;
+    }
+
+    public void addExercise(RoutineExercise exercise){
+        this.exercises.add(exercise);
+    }
+    public void removeExercise(Long exerciseID){
+        this.exercises.removeIf(e -> e.getId().equals(exerciseID));
     }
 }

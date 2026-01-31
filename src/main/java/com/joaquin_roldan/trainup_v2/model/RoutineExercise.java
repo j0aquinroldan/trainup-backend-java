@@ -15,7 +15,7 @@ public class RoutineExercise {
     @Setter(AccessLevel.NONE)
     private Long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "routine_id")
     @Setter(AccessLevel.NONE)
     private Routine routine;
@@ -27,6 +27,7 @@ public class RoutineExercise {
 
     private int reps;
     private int sets;
+    private int orderInRoutine;
 
     @Builder
     public RoutineExercise(Routine routine, Exercise exercise, int reps, int sets) {
