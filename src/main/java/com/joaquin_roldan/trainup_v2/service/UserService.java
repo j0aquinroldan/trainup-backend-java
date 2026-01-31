@@ -1,9 +1,10 @@
 package com.joaquin_roldan.trainup_v2.service;
 
-import com.joaquin_roldan.trainup_v2.model.User;
+import com.joaquin_roldan.trainup_v2.dtos.user.UpdateUserRequest;
+import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
 
 public interface UserService {
-    User getByID(Long id);
+    UserDTO getByID(Long id);
 
-    User updateUser(Long userId, String username, String email);
+    UserDTO updateUser(Long userId, UpdateUserRequest userRequest);
 }

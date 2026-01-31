@@ -8,7 +8,6 @@ import lombok.*;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -26,7 +25,7 @@ public class User  {
     @Column(nullable = false, unique=true,length = 50)
     private String username;
 
-    @Column(nullable = false, unique = true, length = 255)
+    @Column(nullable = false, unique = true)
     @NotBlank
     @Email
     private String email;
@@ -54,6 +53,7 @@ public class User  {
     @Builder
     public User(String username, String email, String password, Role role) {
         this.username = username;
+        this.username = email;
         this.password = password;
         this.role = role;
     }
