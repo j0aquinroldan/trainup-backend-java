@@ -4,6 +4,8 @@ package com.joaquin_roldan.trainup_v2.controller;
 import com.joaquin_roldan.trainup_v2.dtos.routine.CreateRoutineRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routine.UpdateRoutineRequest;
+import com.joaquin_roldan.trainup_v2.dtos.routineExercise.CreateRoutineExerciseRequest;
+import com.joaquin_roldan.trainup_v2.dtos.routineExercise.UpdateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.service.RoutineService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -49,4 +51,21 @@ public class RoutineController {
         return ResponseEntity.noContent().build();
     }
 
+    @PostMapping("/{id}/exercises")
+    public ResponseEntity<RoutineDTO> addExercise(@PathVariable Long id, @RequestBody CreateRoutineExerciseRequest routineExerciseRequest){
+        RoutineDTO routine = routineService.addExercise(id, routineExerciseRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(routine);
+    }
+
+    @PatchMapping("/{id}/exercises/{exerciseID}")
+    public ResponseEntity<RoutineDTO> updateExercise(@PathVariable Long id, @PathVariable Long exerciseID, @RequestBody UpdateRoutineExerciseRequest routineExerciseRequest){
+        RoutineDTO routine = routineService.updateExercise(id, exerciseID, routineExerciseRequest);
+        return ResponseEntity.ok(routine);
+    }
+
+    @DeleteMapping("/{id}/exercises/{exerciseID}")
+    public ResponseEntity<Void> removeExercise(@PathVariable Long id, @PathVariable Long exerciseID){
+        routineService.removeExercise(id, exerciseID);
+        return ResponseEntity.noContent().build();
+    }
 }

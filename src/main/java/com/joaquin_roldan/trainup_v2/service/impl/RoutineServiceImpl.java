@@ -3,9 +3,15 @@ package com.joaquin_roldan.trainup_v2.service.impl;
 import com.joaquin_roldan.trainup_v2.dtos.routine.CreateRoutineRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routine.UpdateRoutineRequest;
+import com.joaquin_roldan.trainup_v2.dtos.routineExercise.CreateRoutineExerciseRequest;
+import com.joaquin_roldan.trainup_v2.dtos.routineExercise.UpdateRoutineExerciseRequest;
+import com.joaquin_roldan.trainup_v2.exceptions.BadRequestException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.Difficulty;
+import com.joaquin_roldan.trainup_v2.model.Exercise;
 import com.joaquin_roldan.trainup_v2.model.Routine;
+import com.joaquin_roldan.trainup_v2.model.RoutineExercise;
+import com.joaquin_roldan.trainup_v2.repository.ExerciseRepository;
 import com.joaquin_roldan.trainup_v2.repository.RoutineRepository;
 import com.joaquin_roldan.trainup_v2.service.RoutineService;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +26,7 @@ import java.util.List;
 public class RoutineServiceImpl implements RoutineService {
 
     private final RoutineRepository routineRepo;
+    private final ExerciseRepository exerciseRepo;
 
     @Override
     @Transactional
@@ -71,6 +78,40 @@ public class RoutineServiceImpl implements RoutineService {
     @Override
     public List<RoutineDTO> search(String name, Difficulty difficulty) {
         return List.of();
+    }
+
+    @Override
+    @Transactional
+    public RoutineDTO addExercise(Long routineID, CreateRoutineExerciseRequest routineExerciseRequest) {
+        Routine routine = findById(routineID);
+        Exercise exercise = exerciseRepo.findById(routineExerciseRequest.exerciseID()).orElseThrow(
+                ()-> new BadRequestException("Exercise with ID " + routineExerciseRequest.exerciseID() + " does not exist"));
+        int sets = routineExerciseRequest.sets();
+        int reps = routineExerciseRequest.reps();
+        int order = routineExerciseRequest.orderInRoutine();
+
+        RoutineExercise routineExercise= new RoutineExercise(routine,exercise,reps,sets,order);
+
+        routine.addExercise(routineExercise);
+        return RoutineDTO.from(routine);
+    }
+
+    @Override
+    public RoutineDTO updateExercise(Long routineID, Long exerciseID, UpdateRoutineExerciseRequest routineExerciseRequest) {
+        Routine routine = findById(routineID);
+        int sets =routineExerciseRequest.sets();
+        int reps =routineExerciseRequest.reps();
+        int order =routineExerciseRequest.orderInRoutine();
+
+        routine.updateExercise(exerciseID, sets, reps, order);
+        return RoutineDTO.from(routine);
+    }
+
+
+    @Override
+    public void removeExercise(Long id, Long exerciseID) {
+        Routine routine = findById(id);
+        routine.removeExercise(exerciseID);
     }
 
 

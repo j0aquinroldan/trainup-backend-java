@@ -30,10 +30,11 @@ public class RoutineExercise {
     private int orderInRoutine;
 
     @Builder
-    public RoutineExercise(Routine routine, Exercise exercise, int reps, int sets) {
+    public RoutineExercise(Routine routine, Exercise exercise, int reps, int sets, int orderInRoutine) {
         this.routine = routine;
         this.exercise = exercise;
         this.reps = reps;
         this.sets = sets;
+        this.orderInRoutine = orderInRoutine;
     }
 }
