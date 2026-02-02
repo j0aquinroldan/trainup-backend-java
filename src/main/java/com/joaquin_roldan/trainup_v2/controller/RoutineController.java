@@ -1,9 +1,8 @@
 package com.joaquin_roldan.trainup_v2.controller;
 
 
-import com.joaquin_roldan.trainup_v2.dtos.routine.CreateRoutineRequest;
+import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
-import com.joaquin_roldan.trainup_v2.dtos.routine.UpdateRoutineRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.CreateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.UpdateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.service.RoutineService;
@@ -22,7 +21,7 @@ public class RoutineController {
     private final RoutineService routineService;
 
     @PostMapping
-    public ResponseEntity<RoutineDTO> create(@RequestBody CreateRoutineRequest routineRequest){
+    public ResponseEntity<RoutineDTO> create(@RequestBody RoutineRequest routineRequest){
         RoutineDTO routine = routineService.create(routineRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(routine);
     }
@@ -40,7 +39,7 @@ public class RoutineController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<RoutineDTO> update(@PathVariable Long id, @RequestBody UpdateRoutineRequest routineRequest){
+    public ResponseEntity<RoutineDTO> update(@PathVariable Long id, @RequestBody RoutineRequest routineRequest){
         RoutineDTO updatedRoutine = routineService.update(id, routineRequest);
         return ResponseEntity.ok(updatedRoutine);
     }

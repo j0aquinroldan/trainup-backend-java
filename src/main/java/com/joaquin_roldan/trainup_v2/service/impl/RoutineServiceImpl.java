@@ -1,8 +1,7 @@
 package com.joaquin_roldan.trainup_v2.service.impl;
 
-import com.joaquin_roldan.trainup_v2.dtos.routine.CreateRoutineRequest;
+import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
-import com.joaquin_roldan.trainup_v2.dtos.routine.UpdateRoutineRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.CreateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.UpdateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.exceptions.BadRequestException;
@@ -30,7 +29,7 @@ public class RoutineServiceImpl implements RoutineService {
 
     @Override
     @Transactional
-    public RoutineDTO create(CreateRoutineRequest routineRequest) {
+    public RoutineDTO create(RoutineRequest routineRequest) {
         Routine routine = routineRepo.save(routineRequest.toModel());
         return RoutineDTO.from(routine);
     }
@@ -52,7 +51,7 @@ public class RoutineServiceImpl implements RoutineService {
 
     @Override
     @Transactional
-    public RoutineDTO update(Long id, UpdateRoutineRequest routineRequest) {
+    public RoutineDTO update(Long id, RoutineRequest routineRequest) {
         Routine routine = findById(id);
         if (routineRequest.name()!=null ){
             routine.setName(routineRequest.name());
