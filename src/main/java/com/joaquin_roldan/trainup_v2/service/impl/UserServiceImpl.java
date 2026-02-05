@@ -1,28 +1,33 @@
 package com.joaquin_roldan.trainup_v2.service.impl;
 
+import com.joaquin_roldan.trainup_v2.dtos.user.CreateUserDto;
 import com.joaquin_roldan.trainup_v2.dtos.user.UpdateUserRequest;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
+import com.joaquin_roldan.trainup_v2.dtos.user.UserMapper;
 import com.joaquin_roldan.trainup_v2.exceptions.DuplicateEmailException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.repository.UserRepository;
 import com.joaquin_roldan.trainup_v2.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
-public class UserServiceImpl implements UserService {
+public class UserServiceImpl implements UserService, UserDetailsService {
 
     private final UserRepository userRepo;
-
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public UserDTO getByID(Long id) {
         User user = findById(id);
-        return UserDTO.from(user);
+        return UserMapper.toDTO(user);
     }
 
     private User findById(Long id) {
@@ -43,6 +48,24 @@ public class UserServiceImpl implements UserService {
             if(userRepo.existsByEmail(email)) throw new DuplicateEmailException("Email already in use");
             user.setEmail(email);
         }
-        return UserDTO.from(user);
+        return UserMapper.toDTO(user);
+    }
+
+    @Override
+    @Transactional
+    public User createUser(CreateUserDto createUserDto) {
+        User user = UserMapper.fromDTO(createUserDto);
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        return userRepo.save(user);
+    }
+
+    @Override
+    public User findByEmail(String email) {
+        return userRepo.findByEmail(email).orElseThrow(()->new ResourceNotFoundException("User not found with email: "+email));
+    }
+
+    @Override
+    public UserDetails loadUserByUsername(String username)  {
+        return findByEmail(username);
     }
 }
