@@ -26,7 +26,7 @@ public class User implements UserDetails {
     private Long id;
 
     @Column(nullable = false, unique=true,length = 50)
-    private String username;
+    private String displayName;
 
     @Column(nullable = false, unique = true)
     @NotBlank
@@ -54,8 +54,8 @@ public class User implements UserDetails {
     }
 
     @Builder
-    public User(String username, String email, String password, Role role) {
-        this.username = username;
+    public User(String displayName, String email, String password, Role role) {
+        this.displayName = displayName;
         this.email = email;
         this.password = password;
         this.role = role;
@@ -64,5 +64,10 @@ public class User implements UserDetails {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of();
+    }
+
+    @Override
+    public String getUsername() {
+        return this.email;
     }
 }

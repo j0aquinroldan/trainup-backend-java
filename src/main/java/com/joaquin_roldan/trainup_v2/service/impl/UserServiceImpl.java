@@ -39,10 +39,10 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     public UserDTO updateUser(Long userId, UpdateUserRequest userRequest) {
         User user = findById(userId);
         String email = userRequest.email();
-        String name = userRequest.name();
+        String name = userRequest.displayName();
 
         if(name!=null){
-            user.setUsername(name);
+            user.setDisplayName(name);
         }
         if (email!=null && !email.equals(user.getEmail())){
             if(userRepo.existsByEmail(email)) throw new DuplicateEmailException("Email already in use");

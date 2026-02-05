@@ -7,7 +7,7 @@ public class UserMapper {
 
     public static User fromDTO(CreateUserDto userDto){
         return User.builder().
-                username(userDto.username())
+                displayName(userDto.displayName())
                 .email(userDto.email())
                 .password(userDto.password())
                 .role(Role.USER)
@@ -17,7 +17,7 @@ public class UserMapper {
     public static UserDTO toDTO(User user){
         return new UserDTO(
                 user.getId(),
-                user.getUsername(),
+                user.getDisplayName(),
                 user.getEmail(),
                 user.getRole()
         );
