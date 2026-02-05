@@ -17,6 +17,7 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
+import java.util.List;
 
 @Component
 @RequiredArgsConstructor
@@ -26,6 +27,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final TokenService tokenService;
     @Value("${application.security.cookie.name}")
     private String cookieName;
+
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getServletPath();
+        List<String> publicPaths = List.of("/auth/register", "/auth/login");
+        return publicPaths.contains(path);
+    }
 
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request,

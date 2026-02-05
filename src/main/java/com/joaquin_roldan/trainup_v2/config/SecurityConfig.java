@@ -1,7 +1,6 @@
 package com.joaquin_roldan.trainup_v2.config;
 
 import com.joaquin_roldan.trainup_v2.filters.JwtAuthenticationFilter;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -32,17 +31,12 @@ public class SecurityConfig {
         http.
                 authorizeHttpRequests(
                 auth->
-                        auth.requestMatchers("/auth/register", "/api/auth/login").permitAll()
+                        auth.requestMatchers("/auth/register", "/auth/login").permitAll()
                             .anyRequest().authenticated()
                 )
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-                .exceptionHandling(ex -> ex
-                        .authenticationEntryPoint((request, response, authException) ->
-                                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED)
-                        )
-                );
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
 
