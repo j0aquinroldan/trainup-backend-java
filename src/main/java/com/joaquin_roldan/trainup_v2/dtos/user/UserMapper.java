@@ -1,0 +1,25 @@
+package com.joaquin_roldan.trainup_v2.dtos.user;
+
+import com.joaquin_roldan.trainup_v2.model.Role;
+import com.joaquin_roldan.trainup_v2.model.User;
+
+public class UserMapper {
+
+    public static User fromDTO(CreateUserDto userDto){
+        return User.builder().
+                username(userDto.username())
+                .email(userDto.email())
+                .password(userDto.password())
+                .role(Role.USER)
+                .build();
+    }
+
+    public static UserDTO toDTO(User user){
+        return new UserDTO(
+                user.getId(),
+                user.getUsername(),
+                user.getEmail(),
+                user.getRole()
+        );
+    }
+}
