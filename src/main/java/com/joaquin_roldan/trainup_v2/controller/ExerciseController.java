@@ -6,6 +6,7 @@ import com.joaquin_roldan.trainup_v2.service.ExerciseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,6 +19,7 @@ public class ExerciseController {
     private final ExerciseService exerciseService;
 
     @PostMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<ExerciseDTO> create(@RequestBody ExerciseRequest exerciseRequest){
         ExerciseDTO exerciseDTO = exerciseService.create(exerciseRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(exerciseDTO);
@@ -36,12 +38,14 @@ public class ExerciseController {
     }
 
     @PatchMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<ExerciseDTO> update(@PathVariable Long id, @RequestBody ExerciseRequest exerciseRequest){
         ExerciseDTO exerciseDTO = exerciseService.update(id, exerciseRequest);
         return ResponseEntity.ok(exerciseDTO);
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id){
         exerciseService.delete(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
