@@ -23,13 +23,13 @@ public class UserController {
         return ResponseEntity.ok(user);
     }
 
-    @PatchMapping("/{id}")
-    public ResponseEntity<UserDTO> update(@PathVariable Long id, @RequestBody UpdateUserRequest user){ //el id sacarlo del token una vez implementado
-        UserDTO updatedUser = userService.updateUser(id, user);
+    @PatchMapping("/me")
+    public ResponseEntity<UserDTO> update(@AuthenticationPrincipal User user, @RequestBody UpdateUserRequest userRequest){
+        UserDTO updatedUser = userService.updateUser(user.getId(), userRequest);
         return ResponseEntity.ok(updatedUser);
     }
 
-    @GetMapping
+    @GetMapping("/me")
     public ResponseEntity<UserDTO> getCurrentUser(@AuthenticationPrincipal User user){
         return ResponseEntity.ok(UserMapper.toDTO(user));
     }
