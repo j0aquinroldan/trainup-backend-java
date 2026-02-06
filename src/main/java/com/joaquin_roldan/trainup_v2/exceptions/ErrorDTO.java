@@ -1,11 +1,11 @@
 package com.joaquin_roldan.trainup_v2.exceptions;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 public record ErrorDTO(
         String error,
         int status,
         String message,
-        LocalDateTime timestamp
+        Instant timestamp
 ) {
 }

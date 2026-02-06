@@ -96,6 +96,7 @@ public class RoutineServiceImpl implements RoutineService {
     }
 
     @Override
+    @Transactional
     public RoutineDTO updateExercise(Long routineID, Long exerciseID, UpdateRoutineExerciseRequest routineExerciseRequest) {
         Routine routine = findById(routineID);
         int sets =routineExerciseRequest.sets();
@@ -106,12 +107,10 @@ public class RoutineServiceImpl implements RoutineService {
         return RoutineDTO.from(routine);
     }
 
-
     @Override
+    @Transactional
     public void removeExercise(Long id, Long exerciseID) {
         Routine routine = findById(id);
         routine.removeExercise(exerciseID);
     }
-
-
 }
