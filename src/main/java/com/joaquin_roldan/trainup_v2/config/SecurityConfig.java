@@ -30,11 +30,23 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity  http, JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity  http,
+                                                   JwtAuthenticationFilter jwtAuthenticationFilter
+                                                   ) throws Exception {
         http.
                 authorizeHttpRequests(
                 auth->
-                        auth.requestMatchers("/auth/register", "/auth/login").permitAll()
+                        auth.requestMatchers(
+                                        "/auth/register",
+                                        "/auth/login",
+                                        "/v3/api-docs/**",
+                                        "/v3/api-docs.yaml",
+                                        "/swagger-ui/**",
+                                        "/swagger-ui.html",
+                                        "/webjars/**",
+                                        "/swagger-resources/**",
+                                        "/error"
+                                ).permitAll()
                             .anyRequest().authenticated()
                 )
                 .csrf(AbstractHttpConfigurer::disable)

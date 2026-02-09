@@ -31,7 +31,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getServletPath();
-        List<String> publicPaths = List.of("/auth/register", "/auth/login");
+        List<String> publicPaths = List.of(
+                "/auth/register",
+                "/auth/login",
+                "/v3/api-docs/**",
+                "/swagger-ui/**",
+                "/swagger-ui.html",
+                "/swagger-resources/**",
+                "/webjars/**"
+        );
         return publicPaths.contains(path);
     }
 
