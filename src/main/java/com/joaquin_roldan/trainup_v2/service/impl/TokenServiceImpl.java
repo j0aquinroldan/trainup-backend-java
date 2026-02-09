@@ -3,7 +3,6 @@ package com.joaquin_roldan.trainup_v2.service.impl;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.service.TokenService;
 import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
@@ -48,15 +47,11 @@ public class TokenServiceImpl implements TokenService {
 
     @Override
     public boolean validateToken(String token) {
-        try {
             Jwts.parser()
                     .verifyWith(getKey())
                     .build()
                     .parseSignedClaims(token);
             return true;
-        } catch (JwtException | IllegalArgumentException e) {
-            return false;
-        }
     }
 
     @Override

@@ -1,12 +1,14 @@
 package com.joaquin_roldan.trainup_v2.exceptions;
 
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.MalformedJwtException;
+import io.jsonwebtoken.security.SignatureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-
 import java.time.Instant;
 
 @ControllerAdvice
@@ -54,12 +56,36 @@ public class GlobalExceptionHandler {
                 .body(error);
     }
 
+    @ExceptionHandler(ExpiredJwtException.class)
+    public ResponseEntity<ErrorDTO> handleExpired(ExpiredJwtException ex) {
+        ErrorDTO error = new ErrorDTO(
+                "TOKEN_EXPIRED",
+                401,
+                "Expired token",
+                Instant.now());
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(error);
+    }
+
+    @ExceptionHandler({SignatureException.class,MalformedJwtException.class})
+    public ResponseEntity<ErrorDTO> handleMalformed(Exception ex) {
+        ErrorDTO error = new ErrorDTO(
+                "TOKEN_INVALID",
+                401,
+                "The token provided is corrupt or invalid",
+                Instant.now());
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(error);
+    }
+
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ErrorDTO> handleAuthentication(AuthenticationException ex) {
         ErrorDTO error = new ErrorDTO(
-                "UNAUTHORIZED",
+                "AUTH_REQUIRED",
                 401,
-                "You must log in first",
+                "Full authentication is required to access this resource",
                 Instant.now());
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
