@@ -6,6 +6,7 @@ public record ErrorDTO(
         String error,
         int status,
         String message,
-        Instant timestamp
+        Instant timestamp,
+        String path
 ) {
 }

@@ -9,96 +9,114 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.context.request.WebRequest;
+
 import java.time.Instant;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
-    public ResponseEntity<ErrorDTO> handleResourceNotFoundException(ResourceNotFoundException e){
+    public ResponseEntity<ErrorDTO> handleResourceNotFoundException(ResourceNotFoundException e, WebRequest request){
         ErrorDTO error = new ErrorDTO(
                 "NOT_FOUND",
                 404,
                 e.getMessage(),
-                Instant.now());
+                Instant.now(),
+                request.getDescription(false).replace("uri=", "")
+                );
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
     @ExceptionHandler(DuplicateEmailException.class)
-    public ResponseEntity<ErrorDTO> handleDuplicateEmailException(DuplicateEmailException e){
+    public ResponseEntity<ErrorDTO> handleDuplicateEmailException(DuplicateEmailException e, WebRequest request){
         ErrorDTO error = new ErrorDTO(
                 "DUPLICATE_EMAIL",
                 409,
                 e.getMessage(),
-                Instant.now());
+                Instant.now(),
+                request.getDescription(false).replace("uri=", "")
+        );
         return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
     }
 
     @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<ErrorDTO> handleBadRequestException(BadRequestException e){
+    public ResponseEntity<ErrorDTO> handleBadRequestException(BadRequestException e, WebRequest request){
         ErrorDTO error = new ErrorDTO(
                 "BAD_REQUEST",
                 400,
                 e.getMessage(),
-                Instant.now());
+                Instant.now(),
+                request.getDescription(false).replace("uri=", "")
+        );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
     @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<ErrorDTO> handleAccessDenied(AccessDeniedException e) {
+    public ResponseEntity<ErrorDTO> handleAccessDenied(AccessDeniedException e, WebRequest request) {
         ErrorDTO error = new ErrorDTO(
                 "FORBIDDEN",
                 403,
                 "You do not have permission to perform this operation",
-                Instant.now());
+                Instant.now(),
+                request.getDescription(false).replace("uri=", "")
+        );
         return ResponseEntity
                 .status(HttpStatus.FORBIDDEN)
                 .body(error);
     }
 
     @ExceptionHandler(ExpiredJwtException.class)
-    public ResponseEntity<ErrorDTO> handleExpired(ExpiredJwtException ex) {
+    public ResponseEntity<ErrorDTO> handleExpired(ExpiredJwtException e, WebRequest request) {
         ErrorDTO error = new ErrorDTO(
                 "TOKEN_EXPIRED",
                 401,
                 "Expired token",
-                Instant.now());
+                Instant.now(),
+                request.getDescription(false).replace("uri=", "")
+                );
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(error);
     }
 
     @ExceptionHandler({SignatureException.class,MalformedJwtException.class})
-    public ResponseEntity<ErrorDTO> handleMalformed(Exception ex) {
+    public ResponseEntity<ErrorDTO> handleMalformed(Exception e, WebRequest request) {
         ErrorDTO error = new ErrorDTO(
                 "TOKEN_INVALID",
                 401,
                 "The token provided is corrupt or invalid",
-                Instant.now());
+                Instant.now(),
+                request.getDescription(false).replace("uri=", "")
+        );
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(error);
     }
 
     @ExceptionHandler(AuthenticationException.class)
-    public ResponseEntity<ErrorDTO> handleAuthentication(AuthenticationException ex) {
+    public ResponseEntity<ErrorDTO> handleAuthentication(AuthenticationException e, WebRequest request) {
         ErrorDTO error = new ErrorDTO(
                 "AUTH_REQUIRED",
                 401,
                 "Full authentication is required to access this resource",
-                Instant.now());
+                Instant.now(),
+                request.getDescription(false).replace("uri=", "")
+        );
         return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(error);
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorDTO> handleException(Exception e){
+    public ResponseEntity<ErrorDTO> handleException(Exception e, WebRequest request){
         ErrorDTO error = new ErrorDTO(
                 "INTERNAL_ERROR",
                 500,
                 "Unexpected error",
-                Instant.now());
+                Instant.now(),
+                request.getDescription(false).replace("uri=", "")
+        );
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(error);
