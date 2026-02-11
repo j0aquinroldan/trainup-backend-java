@@ -4,7 +4,7 @@ import com.joaquin_roldan.trainup_v2.dtos.user.CreateUserDto;
 import com.joaquin_roldan.trainup_v2.dtos.user.UpdateUserRequest;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserMapper;
-import com.joaquin_roldan.trainup_v2.exceptions.DuplicateEmailException;
+import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.repository.UserRepository;
@@ -45,7 +45,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             user.setDisplayName(name);
         }
         if (email!=null && !email.equals(user.getEmail())){
-            if(userRepo.existsByEmail(email)) throw new DuplicateEmailException("Email already in use");
+            if(userRepo.existsByEmail(email)) throw new DuplicateFieldException("Email", email);
             user.setEmail(email);
         }
         return UserMapper.toDTO(user);
@@ -55,6 +55,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     @Transactional
     public User createUser(CreateUserDto createUserDto) {
         User user = UserMapper.fromDTO(createUserDto);
+        if(userRepo.existsByEmail(createUserDto.email())) throw new DuplicateFieldException("Email", createUserDto.email());
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepo.save(user);
     }

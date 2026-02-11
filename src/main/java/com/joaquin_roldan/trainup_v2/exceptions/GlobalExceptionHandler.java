@@ -28,10 +28,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
     }
 
-    @ExceptionHandler(DuplicateEmailException.class)
-    public ResponseEntity<ErrorDTO> handleDuplicateEmailException(DuplicateEmailException e, WebRequest request){
+    @ExceptionHandler(DuplicateFieldException.class)
+    public ResponseEntity<ErrorDTO> handleDuplicateEmailException(DuplicateFieldException e, WebRequest request){
         ErrorDTO error = new ErrorDTO(
-                "DUPLICATE_EMAIL",
+                "DUPLICATE_FIELD",
                 409,
                 e.getMessage(),
                 Instant.now(),
@@ -113,7 +113,7 @@ public class GlobalExceptionHandler {
         ErrorDTO error = new ErrorDTO(
                 "INTERNAL_ERROR",
                 500,
-                "Unexpected error",
+                e.getClass().toString(),
                 Instant.now(),
                 request.getDescription(false).replace("uri=", "")
         );

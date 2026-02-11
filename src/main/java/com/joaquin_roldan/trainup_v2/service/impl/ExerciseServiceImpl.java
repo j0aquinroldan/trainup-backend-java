@@ -2,6 +2,7 @@ package com.joaquin_roldan.trainup_v2.service.impl;
 
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseRequest;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseDTO;
+import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.Exercise;
 import com.joaquin_roldan.trainup_v2.repository.ExerciseRepository;
@@ -22,6 +23,7 @@ public class ExerciseServiceImpl implements ExerciseService {
     @Override
     @Transactional
     public ExerciseDTO create(ExerciseRequest exerciseRequest) {
+        if (exerciseRepo.existsByName(exerciseRequest.name())) throw new DuplicateFieldException("Name", exerciseRequest.name());
         Exercise exercise = exerciseRepo.save(exerciseRequest.toModel());
         return ExerciseDTO.from(exercise);
     }
@@ -49,7 +51,8 @@ public class ExerciseServiceImpl implements ExerciseService {
         String description = exerciseRequest.description();
         String muscle = exerciseRequest.muscle();
 
-        if (name!=null){
+        if (name!=null && !name.equals(exercise.getName())){
+            if (exerciseRepo.existsByName(name)) throw new DuplicateFieldException("Name", name);
             exercise.setName(name);
         }
         if (description!=null){
@@ -59,12 +62,15 @@ public class ExerciseServiceImpl implements ExerciseService {
             exercise.setMuscle(muscle);
         }
 
+        exerciseRepo.save(exercise);
+
         return ExerciseDTO.from(exercise);
     }
 
     @Override
     @Transactional
     public void delete(Long id) {
+        if (!exerciseRepo.existsById(id)) throw new ResourceNotFoundException("Exercise not found with id: " + id);
         exerciseRepo.deleteById(id);
     }
 }
