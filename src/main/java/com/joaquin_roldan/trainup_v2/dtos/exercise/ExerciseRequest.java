@@ -2,7 +2,9 @@ package com.joaquin_roldan.trainup_v2.dtos.exercise;
 
 import com.joaquin_roldan.trainup_v2.model.Exercise;
 import jakarta.validation.constraints.*;
+import lombok.Builder;
 
+@Builder
 public record ExerciseRequest(
         @NotBlank(message = "Name is required")
         @Size(min = 3, max = 100, message = "Name must be between 3 and 100 characters")

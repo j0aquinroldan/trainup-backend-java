@@ -7,7 +7,9 @@ import lombok.*;
 @Table(name="exercises")
 @Getter
 @Setter
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@Builder
 public class Exercise {
 
     @Id
@@ -20,7 +22,6 @@ public class Exercise {
     private String description;
     private String muscle;
 
-    @Builder
     public Exercise(String name, String description, String muscle) {
         this.name = name;
         this.description = description;
