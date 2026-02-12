@@ -7,7 +7,9 @@ import lombok.*;
 @Table(name="routine_exercises")
 @Getter
 @Setter
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@Builder
 public class RoutineExercise {
 
     @Id
