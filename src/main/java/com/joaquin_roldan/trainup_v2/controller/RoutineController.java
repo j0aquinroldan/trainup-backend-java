@@ -4,6 +4,7 @@ package com.joaquin_roldan.trainup_v2.controller;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.CreateRoutineExerciseRequest;
+import com.joaquin_roldan.trainup_v2.dtos.routineExercise.RoutineExerciseDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.UpdateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.service.RoutineService;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ public class RoutineController {
 
     @PostMapping
     @PreAuthorize("hasAuthority('ADMIN')")
+    @SuppressWarnings("XSS")
     public ResponseEntity<RoutineDTO> create(@RequestBody RoutineRequest routineRequest){
         RoutineDTO routine = routineService.create(routineRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(routine);
@@ -63,9 +65,9 @@ public class RoutineController {
 
     @PatchMapping("/{id}/exercises/{exerciseID}")
     @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<RoutineDTO> updateExercise(@PathVariable Long id, @PathVariable Long exerciseID, @RequestBody UpdateRoutineExerciseRequest routineExerciseRequest){
-        RoutineDTO routine = routineService.updateExercise(id, exerciseID, routineExerciseRequest);
-        return ResponseEntity.ok(routine);
+    public ResponseEntity<RoutineExerciseDTO> updateExercise(@PathVariable Long id, @PathVariable Long exerciseID, @RequestBody UpdateRoutineExerciseRequest routineExerciseRequest){
+        RoutineExerciseDTO exercise = routineService.updateExercise(id, exerciseID, routineExerciseRequest);
+        return ResponseEntity.ok(exercise);
     }
 
     @DeleteMapping("/{id}/exercises/{exerciseID}")

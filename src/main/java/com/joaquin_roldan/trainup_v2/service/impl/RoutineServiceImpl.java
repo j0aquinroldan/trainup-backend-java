@@ -1,16 +1,21 @@
 package com.joaquin_roldan.trainup_v2.service.impl;
 
+import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineMapper;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.CreateRoutineExerciseRequest;
+import com.joaquin_roldan.trainup_v2.dtos.routineExercise.RoutineExerciseDTO;
+import com.joaquin_roldan.trainup_v2.dtos.routineExercise.RoutineExerciseMapper;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.UpdateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.exceptions.BadRequestException;
+import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.Difficulty;
 import com.joaquin_roldan.trainup_v2.model.Exercise;
 import com.joaquin_roldan.trainup_v2.model.Routine;
 import com.joaquin_roldan.trainup_v2.model.RoutineExercise;
 import com.joaquin_roldan.trainup_v2.repository.ExerciseRepository;
+import com.joaquin_roldan.trainup_v2.repository.RoutineExerciseRepository;
 import com.joaquin_roldan.trainup_v2.repository.RoutineRepository;
 import com.joaquin_roldan.trainup_v2.service.RoutineService;
 import lombok.RequiredArgsConstructor;
@@ -26,23 +31,25 @@ public class RoutineServiceImpl implements RoutineService {
 
     private final RoutineRepository routineRepo;
     private final ExerciseRepository exerciseRepo;
+    private final RoutineExerciseRepository routineExerciseRepository;
 
     @Override
     @Transactional
     public RoutineDTO create(RoutineRequest routineRequest) {
-        Routine routine = routineRepo.save(routineRequest.toModel());
-        return RoutineDTO.from(routine);
+        if (routineRepo.existsByName(routineRequest.name())) throw new DuplicateFieldException("Name", routineRequest.name());
+        Routine routine = routineRepo.save(RoutineMapper.fromDTO(routineRequest));
+        return RoutineMapper.toDTO(routine);
     }
 
     @Override
     public List<RoutineDTO> getAll() { //implementar paginado despues
-        return routineRepo.findAll().stream().map(RoutineDTO::from).toList();
+        return routineRepo.findAll().stream().map(RoutineMapper::toDTO).toList();
     }
 
     @Override
     public RoutineDTO getByID(Long id) {
         Routine routine = findById(id);
-        return RoutineDTO.from(routine);
+        return RoutineMapper.toDTO(routine);
     }
 
     private Routine findById(Long id) {
@@ -53,7 +60,9 @@ public class RoutineServiceImpl implements RoutineService {
     @Transactional
     public RoutineDTO update(Long id, RoutineRequest routineRequest) {
         Routine routine = findById(id);
-        if (routineRequest.name()!=null ){
+        String name = routineRequest.name();
+        if (name!=null && !name.equals(routine.getName())){
+            if (routineRepo.existsByName(name)) throw new DuplicateFieldException("Name", name);
             routine.setName(routineRequest.name());
         }
         if (routineRequest.description()!=null ){
@@ -65,12 +74,14 @@ public class RoutineServiceImpl implements RoutineService {
         if (routineRequest.difficulty()!=null ){
             routine.setDifficulty(routineRequest.difficulty());
         }
-        return RoutineDTO.from(routineRepo.save(routine));
+        routineRepo.save(routine);
+        return RoutineMapper.toDTO(routine);
     }
 
     @Override
     @Transactional
     public void delete(Long id) {
+        if (!routineRepo.existsById(id)) throw new ResourceNotFoundException("Routine not found with id: " + id);
         routineRepo.deleteById(id);
     }
 
@@ -84,7 +95,7 @@ public class RoutineServiceImpl implements RoutineService {
     public RoutineDTO addExercise(Long routineID, CreateRoutineExerciseRequest routineExerciseRequest) {
         Routine routine = findById(routineID);
         Exercise exercise = exerciseRepo.findById(routineExerciseRequest.exerciseID()).orElseThrow(
-                ()-> new BadRequestException("Exercise with ID " + routineExerciseRequest.exerciseID() + " does not exist"));
+                ()-> new BadRequestException("Exercise with ID '" + routineExerciseRequest.exerciseID() + "' does not exist"));
         int sets = routineExerciseRequest.sets();
         int reps = routineExerciseRequest.reps();
         int order = routineExerciseRequest.orderInRoutine();
@@ -92,25 +103,37 @@ public class RoutineServiceImpl implements RoutineService {
         RoutineExercise routineExercise= new RoutineExercise(routine,exercise,reps,sets,order);
 
         routine.addExercise(routineExercise);
-        return RoutineDTO.from(routine);
+        routineRepo.save(routine);
+        return RoutineMapper.toDTO(routine);
     }
 
     @Override
     @Transactional
-    public RoutineDTO updateExercise(Long routineID, Long exerciseID, UpdateRoutineExerciseRequest routineExerciseRequest) {
-        Routine routine = findById(routineID);
-        int sets =routineExerciseRequest.sets();
-        int reps =routineExerciseRequest.reps();
-        int order =routineExerciseRequest.orderInRoutine();
+    public RoutineExerciseDTO updateExercise(Long routineID, Long routineExerciseID, UpdateRoutineExerciseRequest routineExerciseRequest) {
+        RoutineExercise exercise = routineExerciseRepository.findByIdAndRoutineId(routineExerciseID, routineID)
+                .orElseThrow(
+                        ()-> new ResourceNotFoundException("Exercise with id '" +routineExerciseID + "' not found or does not belong to routine " + routineID)
+                );
+        Integer sets =routineExerciseRequest.sets();
+        Integer reps =routineExerciseRequest.reps();
+        Integer order =routineExerciseRequest.orderInRoutine();
 
-        routine.updateExercise(exerciseID, sets, reps, order);
-        return RoutineDTO.from(routine);
+        if (sets != null) exercise.setSets(sets);
+        if (reps != null) exercise.setReps(reps);
+        if (order != null) exercise.setOrderInRoutine(order);
+
+        routineExerciseRepository.save(exercise);
+        return RoutineExerciseMapper.toDTO(exercise);
     }
 
     @Override
     @Transactional
-    public void removeExercise(Long id, Long exerciseID) {
-        Routine routine = findById(id);
-        routine.removeExercise(exerciseID);
+    public void removeExercise(Long routineID, Long routineExerciseID) {
+        boolean exists = routineExerciseRepository.existsByIdAndRoutineId(routineExerciseID, routineID);
+
+        if (!exists) throw new ResourceNotFoundException(
+                "Exercise with id '" +routineExerciseID + "' not found or does not belong to routine " + routineID);
+
+        routineExerciseRepository.deleteById(routineExerciseID);
     }
 }
