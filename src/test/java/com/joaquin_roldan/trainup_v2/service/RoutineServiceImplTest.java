@@ -275,6 +275,8 @@ public class RoutineServiceImplTest {
         assertEquals(mockExercise, mockRoutine.getExercises().get(0).getExercise());
         assertEquals(mockRoutine, mockRoutine.getExercises().get(0).getRoutine());
 
+        assertEquals(mockExercise.getName(), routineDTO.exercises().get(0).exercise().name());
+
         verify(routineRepo, times(1)).findById(1L);
         verify(exerciseRepo, times(1)).findById(1L);
         verify(routineRepo, times(1)).save(mockRoutine);
