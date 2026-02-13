@@ -1,5 +1,6 @@
 package com.joaquin_roldan.trainup_v2.dtos.user;
 
+import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingMapper;
 import com.joaquin_roldan.trainup_v2.model.Role;
 import com.joaquin_roldan.trainup_v2.model.User;
 
@@ -19,7 +20,8 @@ public class UserMapper {
                 user.getId(),
                 user.getDisplayName(),
                 user.getEmail(),
-                user.getRole()
+                user.getRole(),
+                user.getFollowedRoutines().stream().map(RoutineTrackingMapper::toDTO).toList()
         );
     }
 }
