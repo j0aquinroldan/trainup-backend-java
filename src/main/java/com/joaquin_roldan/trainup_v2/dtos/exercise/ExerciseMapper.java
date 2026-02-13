@@ -11,4 +11,12 @@ public class ExerciseMapper {
                 exercise.getDescription(),
                 exercise.getMuscle());
     }
+
+    public static Exercise fromDTO(ExerciseRequest request){
+        return Exercise.builder()
+                .name(request.name())
+                .description(request.description())
+                .muscle(request.muscle())
+                .build();
+    }
 }
