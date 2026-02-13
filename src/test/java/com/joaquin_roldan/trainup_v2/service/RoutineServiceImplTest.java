@@ -59,6 +59,7 @@ public class RoutineServiceImplTest {
 
         assertNotNull(result);
         assertEquals("routine1", result.name());
+        assertEquals(1L, result.id());
         verify(routineRepo, times(1)).save(any(Routine.class));
     }
 
