@@ -5,6 +5,7 @@ import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserMapper;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -24,7 +25,7 @@ public class UserController {
     }
 
     @PatchMapping("/me")
-    public ResponseEntity<UserDTO> update(@AuthenticationPrincipal User user, @RequestBody UpdateUserRequest userRequest){
+    public ResponseEntity<UserDTO> update(@AuthenticationPrincipal User user, @Valid  @RequestBody UpdateUserRequest userRequest){
         UserDTO updatedUser = userService.updateUser(user.getId(), userRequest);
         return ResponseEntity.ok(updatedUser);
     }

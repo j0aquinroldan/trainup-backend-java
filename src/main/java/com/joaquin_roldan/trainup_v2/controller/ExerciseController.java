@@ -3,6 +3,7 @@ package com.joaquin_roldan.trainup_v2.controller;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseRequest;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseDTO;
 import com.joaquin_roldan.trainup_v2.service.ExerciseService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,7 +21,7 @@ public class ExerciseController {
 
     @PostMapping
     @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<ExerciseDTO> create(@RequestBody ExerciseRequest exerciseRequest){
+    public ResponseEntity<ExerciseDTO> create(@Valid  @RequestBody ExerciseRequest exerciseRequest){
         ExerciseDTO exerciseDTO = exerciseService.create(exerciseRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(exerciseDTO);
     }
@@ -39,7 +40,7 @@ public class ExerciseController {
 
     @PatchMapping("/{id}")
     @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<ExerciseDTO> update(@PathVariable Long id, @RequestBody ExerciseRequest exerciseRequest){
+    public ResponseEntity<ExerciseDTO> update(@PathVariable Long id, @Valid @RequestBody ExerciseRequest exerciseRequest){
         ExerciseDTO exerciseDTO = exerciseService.update(id, exerciseRequest);
         return ResponseEntity.ok(exerciseDTO);
     }
