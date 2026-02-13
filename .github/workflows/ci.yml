@@ -28,7 +28,7 @@ jobs:
           cache: maven
 
       - name: Start PostgreSQL
-        run: docker-compose up -d db
+        run: docker compose up -d db
 
       - name: Wait PostgreSQL
         run: sleep 10
