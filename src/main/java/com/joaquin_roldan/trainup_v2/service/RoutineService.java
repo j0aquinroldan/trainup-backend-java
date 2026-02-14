@@ -3,6 +3,7 @@ package com.joaquin_roldan.trainup_v2.service;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.CreateRoutineExerciseRequest;
+import com.joaquin_roldan.trainup_v2.dtos.routineExercise.RoutineExerciseDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.UpdateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.model.Difficulty;
 
@@ -23,7 +24,7 @@ public interface RoutineService {
 
     RoutineDTO addExercise(Long routineID, CreateRoutineExerciseRequest routineExercise);
 
-    RoutineDTO updateExercise(Long routineID, Long exerciseID, UpdateRoutineExerciseRequest routineExerciseRequest);
+    RoutineExerciseDTO updateExercise(Long routineID, Long exerciseID, UpdateRoutineExerciseRequest routineExerciseRequest);
 
     void removeExercise(Long id, Long exerciseID);
 }

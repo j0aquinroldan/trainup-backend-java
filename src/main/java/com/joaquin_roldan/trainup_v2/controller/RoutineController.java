@@ -4,8 +4,10 @@ package com.joaquin_roldan.trainup_v2.controller;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.CreateRoutineExerciseRequest;
+import com.joaquin_roldan.trainup_v2.dtos.routineExercise.RoutineExerciseDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.UpdateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.service.RoutineService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,7 +25,7 @@ public class RoutineController {
 
     @PostMapping
     @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<RoutineDTO> create(@RequestBody RoutineRequest routineRequest){
+    public ResponseEntity<RoutineDTO> create(@Valid @RequestBody RoutineRequest routineRequest){
         RoutineDTO routine = routineService.create(routineRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(routine);
     }
@@ -42,7 +44,7 @@ public class RoutineController {
 
     @PatchMapping("/{id}")
     @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<RoutineDTO> update(@PathVariable Long id, @RequestBody RoutineRequest routineRequest){
+    public ResponseEntity<RoutineDTO> update(@PathVariable Long id, @Valid @RequestBody RoutineRequest routineRequest){
         RoutineDTO updatedRoutine = routineService.update(id, routineRequest);
         return ResponseEntity.ok(updatedRoutine);
     }
@@ -56,21 +58,21 @@ public class RoutineController {
 
     @PostMapping("/{id}/exercises")
     @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<RoutineDTO> addExercise(@PathVariable Long id, @RequestBody CreateRoutineExerciseRequest routineExerciseRequest){
+    public ResponseEntity<RoutineDTO> addExercise(@PathVariable Long id, @Valid @RequestBody CreateRoutineExerciseRequest routineExerciseRequest){
         RoutineDTO routine = routineService.addExercise(id, routineExerciseRequest);
         return ResponseEntity.status(HttpStatus.CREATED).body(routine);
     }
 
     @PatchMapping("/{id}/exercises/{exerciseID}")
     @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<RoutineDTO> updateExercise(@PathVariable Long id, @PathVariable Long exerciseID, @RequestBody UpdateRoutineExerciseRequest routineExerciseRequest){
-        RoutineDTO routine = routineService.updateExercise(id, exerciseID, routineExerciseRequest);
-        return ResponseEntity.ok(routine);
+    public ResponseEntity<RoutineExerciseDTO> updateExercise(@PathVariable Long id, @PathVariable Long exerciseID, @Valid @RequestBody UpdateRoutineExerciseRequest routineExerciseRequest){
+        RoutineExerciseDTO exercise = routineService.updateExercise(id, exerciseID, routineExerciseRequest);
+        return ResponseEntity.ok(exercise);
     }
 
     @DeleteMapping("/{id}/exercises/{exerciseID}")
     @PreAuthorize("hasAuthority('ADMIN')")
-    public ResponseEntity<Void> removeExercise(@PathVariable Long id, @PathVariable Long exerciseID){
+    public ResponseEntity<Void> removeExercise(@PathVariable Long id, @Valid @PathVariable Long exerciseID){
         routineService.removeExercise(id, exerciseID);
         return ResponseEntity.noContent().build();
     }

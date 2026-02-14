@@ -18,7 +18,9 @@ import java.util.Set;
 @Table(name="users")
 @Getter
 @Setter
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@Builder
 public class User implements UserDetails {
 
     @Id
@@ -40,13 +42,15 @@ public class User implements UserDetails {
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
-    private Role role;
+    @Builder.Default
+    private Role role = Role.USER;
 
     @Column(name="created_at", nullable=false, updatable = false)
     @Setter(AccessLevel.NONE)
     private LocalDateTime createdAt;
 
     @OneToMany(mappedBy = "user")
+    @Builder.Default
     private Set<RoutineTracking> followedRoutines = new HashSet<>();
 
     @PrePersist

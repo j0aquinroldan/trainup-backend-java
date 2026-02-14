@@ -1,7 +1,9 @@
 package com.joaquin_roldan.trainup_v2.service.impl;
 
+import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseMapper;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseRequest;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseDTO;
+import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.Exercise;
 import com.joaquin_roldan.trainup_v2.repository.ExerciseRepository;
@@ -22,14 +24,15 @@ public class ExerciseServiceImpl implements ExerciseService {
     @Override
     @Transactional
     public ExerciseDTO create(ExerciseRequest exerciseRequest) {
-        Exercise exercise = exerciseRepo.save(exerciseRequest.toModel());
-        return ExerciseDTO.from(exercise);
+        if (exerciseRepo.existsByName(exerciseRequest.name())) throw new DuplicateFieldException("Name", exerciseRequest.name());
+        Exercise exercise = exerciseRepo.save(ExerciseMapper.fromDTO(exerciseRequest));
+        return ExerciseMapper.toDTO(exercise);
     }
 
     @Override
     public ExerciseDTO getByID(Long id) {
         Exercise exercise = findByID(id);
-        return ExerciseDTO.from(exercise);
+        return ExerciseMapper.toDTO(exercise);
     }
 
     private Exercise findByID(Long id){
@@ -38,7 +41,7 @@ public class ExerciseServiceImpl implements ExerciseService {
 
     @Override
     public List<ExerciseDTO> getAll() {
-        return exerciseRepo.findAll().stream().map(ExerciseDTO::from).toList();
+        return exerciseRepo.findAll().stream().map(ExerciseMapper::toDTO).toList();
     }
 
     @Override
@@ -49,7 +52,8 @@ public class ExerciseServiceImpl implements ExerciseService {
         String description = exerciseRequest.description();
         String muscle = exerciseRequest.muscle();
 
-        if (name!=null){
+        if (name!=null && !name.equals(exercise.getName())){
+            if (exerciseRepo.existsByName(name)) throw new DuplicateFieldException("Name", name);
             exercise.setName(name);
         }
         if (description!=null){
@@ -59,12 +63,15 @@ public class ExerciseServiceImpl implements ExerciseService {
             exercise.setMuscle(muscle);
         }
 
-        return ExerciseDTO.from(exercise);
+        exerciseRepo.save(exercise);
+
+        return ExerciseMapper.toDTO(exercise);
     }
 
     @Override
     @Transactional
     public void delete(Long id) {
+        if (!exerciseRepo.existsById(id)) throw new ResourceNotFoundException("Exercise not found with id: " + id);
         exerciseRepo.deleteById(id);
     }
 }

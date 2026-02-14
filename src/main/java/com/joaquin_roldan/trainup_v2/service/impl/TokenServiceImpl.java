@@ -1,5 +1,6 @@
 package com.joaquin_roldan.trainup_v2.service.impl;
 
+import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.service.TokenService;
 import io.jsonwebtoken.Claims;
@@ -25,15 +26,15 @@ public class TokenServiceImpl implements TokenService {
     private int expirationTime;
 
     @Override
-    public String generateToken(User user) {
-        return generateToken( Map.of("role", user.getRole()),user);
+    public String generateToken(UserDTO user) {
+        return generateToken( Map.of("role", user.role()),user);
     }
 
-    public String generateToken(Map<String, Object> extraClaims, User user){
+    public String generateToken(Map<String, Object> extraClaims, UserDTO user){
         Instant now = Instant.now();
         Instant expiryDate = now.plus(Duration.ofMinutes(expirationTime));
         return Jwts.builder()
-                .subject(user.getEmail())
+                .subject(user.email())
                 .claims(extraClaims)
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(expiryDate))

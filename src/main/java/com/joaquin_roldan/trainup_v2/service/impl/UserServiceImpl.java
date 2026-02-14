@@ -4,7 +4,7 @@ import com.joaquin_roldan.trainup_v2.dtos.user.CreateUserDto;
 import com.joaquin_roldan.trainup_v2.dtos.user.UpdateUserRequest;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserMapper;
-import com.joaquin_roldan.trainup_v2.exceptions.DuplicateEmailException;
+import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.repository.UserRepository;
@@ -41,31 +41,33 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         String email = userRequest.email();
         String name = userRequest.displayName();
 
-        if(name!=null){
+        if(name!=null && !name.isBlank()){
             user.setDisplayName(name);
         }
-        if (email!=null && !email.equals(user.getEmail())){
-            if(userRepo.existsByEmail(email)) throw new DuplicateEmailException("Email already in use");
+        if (email!=null && !email.isBlank() && !email.equals(user.getEmail())){
+            if(userRepo.existsByEmail(email)) throw new DuplicateFieldException("Email", email);
             user.setEmail(email);
         }
         return UserMapper.toDTO(user);
     }
 
-    @Override
     @Transactional
-    public User createUser(CreateUserDto createUserDto) {
+    @Override
+    public UserDTO createUser(CreateUserDto createUserDto) {
+        if(userRepo.existsByEmail(createUserDto.email())) throw new DuplicateFieldException("Email", createUserDto.email());
         User user = UserMapper.fromDTO(createUserDto);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        return userRepo.save(user);
+        return UserMapper.toDTO(userRepo.save(user));
     }
 
     @Override
-    public User findByEmail(String email) {
-        return userRepo.findByEmail(email).orElseThrow(()->new ResourceNotFoundException("User not found with email: "+email));
+    public UserDTO findByEmail(String email) {
+        User user = userRepo.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + email));
+        return UserMapper.toDTO(user);
     }
 
     @Override
     public UserDetails loadUserByUsername(String username)  {
-        return findByEmail(username);
+        return userRepo.findByEmail(username).orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + username));
     }
 }
