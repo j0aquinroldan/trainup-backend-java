@@ -31,7 +31,7 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    public String createUser(CreateUserDto createUserDto) {
+    public String register(CreateUserDto createUserDto) {
         UserDTO user = userService.createUser(createUserDto);
         return tokenService.generateToken(user);
     }
