@@ -14,10 +14,12 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
 import java.util.Optional;
@@ -56,15 +58,18 @@ public class UserServiceImplTest {
     @Test
     void createUser_returnsDTO_WhenDataIsValid(){
 
-        when(userRepo.existsByEmail("user@mail.com")).thenReturn(false);
         when(encoder.encode(any(String.class))).thenReturn("123");
-        when(userRepo.save(any(User.class))).thenReturn(defaultUser());
+        when(userRepo.saveAndFlush(any(User.class))).thenAnswer(
+                invocation -> {
+                    User user = invocation.getArgument(0);
+                    ReflectionTestUtils.setField(user, "id", 1L);
+                    return user;
+                });
 
         UserDTO result = userServiceImpl.createUser(defaultUserRequest());
 
-        verify(userRepo, times(1)).existsByEmail("user@mail.com");
         verify(encoder, times(1)).encode(any(String.class));
-        verify(userRepo, times(1)).save(any(User.class));
+        verify(userRepo, times(1)).saveAndFlush(any(User.class));
 
         assertEquals(1L,result.id());
         assertEquals("user",result.displayName());
@@ -75,15 +80,13 @@ public class UserServiceImplTest {
 
     @Test
     void createUser_shouldThrowDuplicateFieldException_whenEmailAlreadyExists(){
-
-        when(userRepo.existsByEmail("user@mail.com")).thenReturn(true);
-
+        when(userRepo.saveAndFlush(any())).thenThrow(DataIntegrityViolationException.class);
 
         DuplicateFieldException ex = assertThrows(
                 DuplicateFieldException.class,
                 ()-> userServiceImpl.createUser(defaultUserRequest()));
 
-        verify(userRepo, times(1)).existsByEmail("user@mail.com");
+        verify(userRepo, times(1)).saveAndFlush(any());
         verifyNoMoreInteractions(userRepo);
 
         assertEquals("Email 'user@mail.com' already in use",ex.getMessage());
