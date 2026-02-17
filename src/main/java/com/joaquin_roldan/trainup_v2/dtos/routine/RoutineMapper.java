@@ -2,6 +2,7 @@ package com.joaquin_roldan.trainup_v2.dtos.routine;
 
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.RoutineExerciseMapper;
 import com.joaquin_roldan.trainup_v2.model.Routine;
+import org.springframework.web.util.HtmlUtils;
 
 public class RoutineMapper {
 
@@ -17,9 +18,9 @@ public class RoutineMapper {
     public static RoutineDTO toDTO(Routine routine){
         return new RoutineDTO(
                 routine.getId(),
-                routine.getName(),
-                routine.getDescription(),
-                routine.getCategory(),
+                HtmlUtils.htmlEscape(routine.getName()),
+                HtmlUtils.htmlEscape(routine.getDescription()),
+                HtmlUtils.htmlEscape(routine.getCategory()),
                 routine.getDifficulty(),
                 routine.getExercises()
                         .stream()
