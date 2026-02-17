@@ -6,7 +6,6 @@ import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
 import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
 import com.joaquin_roldan.trainup_v2.model.Role;
 import com.joaquin_roldan.trainup_v2.model.User;
-import com.joaquin_roldan.trainup_v2.repository.UserRepository;
 import com.joaquin_roldan.trainup_v2.service.impl.AuthServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,8 +28,6 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class AuthServiceImplTest {
 
-    @Mock
-    private UserRepository userRepository;
 
     @Mock
     private UserService userService;
@@ -67,15 +64,6 @@ class AuthServiceImplTest {
                 .build();
     }
 
-    private static UserDTO defaultUserDTO() {
-        return new UserDTO(1L,
-                "user",
-                "user@mail.com",
-                Role.USER,
-                List.of());
-    }
-
-    // Tests de register
     @Test
     void register_shouldRegisterNewUser() {
         CreateUserDto req =defaultUserRequest();
@@ -109,7 +97,6 @@ class AuthServiceImplTest {
     }
 
 
-    // Tests de login
     @Test
     void login_shouldLoginSuccessfully_WithValidCredentials() {
         User user = defaultUser();
