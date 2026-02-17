@@ -19,6 +19,7 @@ import com.joaquin_roldan.trainup_v2.repository.RoutineExerciseRepository;
 import com.joaquin_roldan.trainup_v2.repository.RoutineRepository;
 import com.joaquin_roldan.trainup_v2.service.RoutineService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,8 +37,12 @@ public class RoutineServiceImpl implements RoutineService {
     @Override
     @Transactional
     public RoutineDTO create(RoutineRequest routineRequest) {
-        if (routineRepo.existsByName(routineRequest.name())) throw new DuplicateFieldException("Name", routineRequest.name());
-        Routine routine = routineRepo.save(RoutineMapper.fromDTO(routineRequest));
+        Routine routine = RoutineMapper.fromDTO(routineRequest);
+        try {
+            routine = routineRepo.saveAndFlush(routine);
+        } catch (DataIntegrityViolationException e) {
+            throw new DuplicateFieldException("Name", routineRequest.name());
+        }
         return RoutineMapper.toDTO(routine);
     }
 
@@ -62,7 +67,6 @@ public class RoutineServiceImpl implements RoutineService {
         Routine routine = findById(id);
         String name = routineRequest.name();
         if (name!=null && !name.equals(routine.getName())){
-            if (routineRepo.existsByName(name)) throw new DuplicateFieldException("Name", name);
             routine.setName(routineRequest.name());
         }
         if (routineRequest.description()!=null ){
@@ -74,7 +78,11 @@ public class RoutineServiceImpl implements RoutineService {
         if (routineRequest.difficulty()!=null ){
             routine.setDifficulty(routineRequest.difficulty());
         }
-        routineRepo.save(routine);
+        try {
+            routineRepo.saveAndFlush(routine);
+        } catch (DataIntegrityViolationException e) {
+            throw new DuplicateFieldException("Name", name);
+        }
         return RoutineMapper.toDTO(routine);
     }
 
