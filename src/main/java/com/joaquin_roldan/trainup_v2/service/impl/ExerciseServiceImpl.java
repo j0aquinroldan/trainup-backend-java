@@ -9,6 +9,7 @@ import com.joaquin_roldan.trainup_v2.model.Exercise;
 import com.joaquin_roldan.trainup_v2.repository.ExerciseRepository;
 import com.joaquin_roldan.trainup_v2.service.ExerciseService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,8 +25,12 @@ public class ExerciseServiceImpl implements ExerciseService {
     @Override
     @Transactional
     public ExerciseDTO create(ExerciseRequest exerciseRequest) {
-        if (exerciseRepo.existsByName(exerciseRequest.name())) throw new DuplicateFieldException("Name", exerciseRequest.name());
-        Exercise exercise = exerciseRepo.save(ExerciseMapper.fromDTO(exerciseRequest));
+        Exercise exercise = ExerciseMapper.fromDTO(exerciseRequest);
+        try {
+            exercise = exerciseRepo.saveAndFlush(exercise);
+        } catch (DataIntegrityViolationException e) {
+            throw new DuplicateFieldException("Name", exerciseRequest.name());
+        }
         return ExerciseMapper.toDTO(exercise);
     }
 
@@ -53,7 +58,6 @@ public class ExerciseServiceImpl implements ExerciseService {
         String muscle = exerciseRequest.muscle();
 
         if (name!=null && !name.equals(exercise.getName())){
-            if (exerciseRepo.existsByName(name)) throw new DuplicateFieldException("Name", name);
             exercise.setName(name);
         }
         if (description!=null){
@@ -63,7 +67,11 @@ public class ExerciseServiceImpl implements ExerciseService {
             exercise.setMuscle(muscle);
         }
 
-        exerciseRepo.save(exercise);
+        try {
+            exerciseRepo.saveAndFlush(exercise);
+        } catch (Exception e) {
+            throw new DuplicateFieldException("Name", exerciseRequest.name());
+        }
 
         return ExerciseMapper.toDTO(exercise);
     }

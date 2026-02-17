@@ -12,6 +12,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
+
 import java.util.List;
 import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
@@ -32,20 +34,20 @@ public class ExerciseServiceImplTest {
         ExerciseRequest exerciseRequest = new ExerciseRequest("exercise1", "exercise for biceps", "biceps");
         Exercise mockExercise = Exercise.builder().id(1L).name("exercise1").description( "exercise for biceps").muscle("biceps").build();
 
-        when(exerciseRepo.save(any(Exercise.class))).thenReturn(mockExercise);
+        when(exerciseRepo.saveAndFlush(any(Exercise.class))).thenReturn(mockExercise);
 
         ExerciseDTO result = exerciseService.create(exerciseRequest);
 
         assertNotNull(result);
         assertEquals("exercise1", result.name());
-        verify(exerciseRepo, times(1)).save(any(Exercise.class));
+        verify(exerciseRepo, times(1)).saveAndFlush(any(Exercise.class));
     }
 
     @Test
     void create_shouldThrowDuplicateFieldException_WhenNameAlreadyExists(){
         ExerciseRequest exerciseRequest = new ExerciseRequest("exercise1", "exercise for biceps", "biceps");
 
-        when(exerciseRepo.existsByName("exercise1")).thenReturn(true);
+        when(exerciseRepo.saveAndFlush(any())).thenThrow(DataIntegrityViolationException.class);
 
         DuplicateFieldException ex = assertThrows(
                 DuplicateFieldException.class,
@@ -100,7 +102,6 @@ public class ExerciseServiceImplTest {
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().name("new name").build();
 
         when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
-        when(exerciseRepo.existsByName("new name")).thenReturn(false);
 
         exerciseService.update(1L, exerciseRequest);
 
@@ -109,8 +110,7 @@ public class ExerciseServiceImplTest {
         assertEquals("old desc", mockExercise.getDescription());
         assertEquals("old muscle", mockExercise.getMuscle());
         verify(exerciseRepo, times(1)).findById(1L);
-        verify(exerciseRepo, times(1)).existsByName("new name");
-        verify(exerciseRepo, times(1)).save(mockExercise);
+        verify(exerciseRepo, times(1)).saveAndFlush(mockExercise);
     }
 
     @Test
@@ -127,8 +127,7 @@ public class ExerciseServiceImplTest {
         assertEquals("old desc", mockExercise.getDescription());
         assertEquals("old muscle", mockExercise.getMuscle());
         verify(exerciseRepo, times(1)).findById(1L);
-        verify(exerciseRepo, never()).existsByName(any());
-        verify(exerciseRepo, times(1)).save(mockExercise);
+        verify(exerciseRepo, times(1)).saveAndFlush(mockExercise);
     }
 
 
@@ -138,15 +137,14 @@ public class ExerciseServiceImplTest {
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().name("new name").build();
 
         when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
-        when(exerciseRepo.existsByName("new name")).thenReturn(true);
+        when(exerciseRepo.saveAndFlush(any())).thenThrow(DataIntegrityViolationException.class);
 
         DuplicateFieldException ex = assertThrows( DuplicateFieldException.class ,
                 ()->  exerciseService.update(1L, exerciseRequest));
 
         assertEquals("Name 'new name' already in use", ex.getMessage());
         verify(exerciseRepo, times(1)).findById(1L);
-        verify(exerciseRepo, times(1)).existsByName(any());
-        verify(exerciseRepo, never()).save(any());
+        verify(exerciseRepo, times(1)).saveAndFlush(any());
     }
 
     @Test
@@ -162,8 +160,7 @@ public class ExerciseServiceImplTest {
         assertEquals("new desc", mockExercise.getDescription());
         assertEquals("old muscle", mockExercise.getMuscle());
         verify(exerciseRepo, times(1)).findById(1L);
-        verify(exerciseRepo, never()).existsByName(any());
-        verify(exerciseRepo, times(1)).save(mockExercise);
+        verify(exerciseRepo, times(1)).saveAndFlush(mockExercise);
     }
 
     @Test
@@ -179,8 +176,7 @@ public class ExerciseServiceImplTest {
         assertEquals("old desc", mockExercise.getDescription());
         assertEquals("new muscle", mockExercise.getMuscle());
         verify(exerciseRepo, times(1)).findById(1L);
-        verify(exerciseRepo, never()).existsByName(any());
-        verify(exerciseRepo, times(1)).save(mockExercise);
+        verify(exerciseRepo, times(1)).saveAndFlush(mockExercise);
     }
 
     @Test
@@ -195,7 +191,7 @@ public class ExerciseServiceImplTest {
         );
 
         assertEquals("Exercise not found with id: 1", ex.getMessage());
-        verify(exerciseRepo, never()).save(any());
+        verify(exerciseRepo, never()).saveAndFlush(any());
     }
 
 
