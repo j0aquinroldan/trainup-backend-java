@@ -10,7 +10,6 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.util.HtmlUtils;
 
 import java.time.Instant;
@@ -88,6 +87,20 @@ public class GlobalExceptionHandler {
                 "TOKEN_INVALID",
                 401,
                 "The token provided is corrupt or invalid",
+                Instant.now(),
+                HtmlUtils.htmlEscape(request.getRequestURI())
+        );
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(error);
+    }
+
+    @ExceptionHandler(MissingTokenException.class)
+    public ResponseEntity<ErrorDTO> handleMissingTokenException(MissingTokenException e, HttpServletRequest request) {
+        ErrorDTO error = new ErrorDTO(
+                "TOKEN_MISSING",
+                401,
+                e.getMessage(),
                 Instant.now(),
                 HtmlUtils.htmlEscape(request.getRequestURI())
         );
