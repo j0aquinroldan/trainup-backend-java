@@ -10,6 +10,7 @@ import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.repository.UserRepository;
 import com.joaquin_roldan.trainup_v2.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -54,10 +55,15 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     @Transactional
     @Override
     public UserDTO createUser(CreateUserDto createUserDto) {
-        if(userRepo.existsByEmail(createUserDto.email())) throw new DuplicateFieldException("Email", createUserDto.email());
         User user = UserMapper.fromDTO(createUserDto);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        return UserMapper.toDTO(userRepo.save(user));
+
+        try {
+            userRepo.saveAndFlush(user);
+        } catch (DataIntegrityViolationException e) {
+            throw new DuplicateFieldException("Email", createUserDto.email());
+        }
+        return UserMapper.toDTO(user);
     }
 
     @Override

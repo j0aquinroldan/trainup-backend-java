@@ -22,6 +22,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import java.util.List;
 import java.util.Optional;
@@ -53,21 +54,21 @@ public class RoutineServiceImplTest {
         RoutineRequest routineRequest = new RoutineRequest("routine1","old description", "old category", Difficulty.EASY);
         Routine mockRoutine = createDefaultRoutine();
 
-        when(routineRepo.save(any(Routine.class))).thenReturn(mockRoutine);
+        when(routineRepo.saveAndFlush(any(Routine.class))).thenReturn(mockRoutine);
 
         RoutineDTO result = routineService.create(routineRequest);
 
         assertNotNull(result);
         assertEquals("routine1", result.name());
         assertEquals(1L, result.id());
-        verify(routineRepo, times(1)).save(any(Routine.class));
+        verify(routineRepo, times(1)).saveAndFlush(any(Routine.class));
     }
 
     @Test
     void create_shouldThrowDuplicateFieldException_WhenNameAlreadyExists(){
         RoutineRequest routineRequest = new RoutineRequest("routine1","old description", "old category", Difficulty.EASY);
 
-        when(routineRepo.existsByName("routine1")).thenReturn(true);
+        when(routineRepo.saveAndFlush(any())).thenThrow(DataIntegrityViolationException.class);
 
         DuplicateFieldException ex = assertThrows(
                 DuplicateFieldException.class,
@@ -75,7 +76,7 @@ public class RoutineServiceImplTest {
         );
 
         assertEquals("Name 'routine1' already in use", ex.getMessage());
-        verify(routineRepo, never()).save(any());
+        verify(routineRepo, times(1)).saveAndFlush(any());
     }
 
 
@@ -122,7 +123,6 @@ public class RoutineServiceImplTest {
         RoutineRequest routineRequest = RoutineRequest.builder().name("new name").build();
 
         when(routineRepo.findById(1L)).thenReturn(Optional.ofNullable(mockRoutine));
-        when(routineRepo.existsByName("new name")).thenReturn(false);
 
         routineService.update(1L, routineRequest);
 
@@ -132,8 +132,7 @@ public class RoutineServiceImplTest {
         assertEquals("old category", mockRoutine.getCategory());
         assertEquals(Difficulty.EASY, mockRoutine.getDifficulty());
         verify(routineRepo, times(1)).findById(1L);
-        verify(routineRepo, times(1)).existsByName("new name");
-        verify(routineRepo, times(1)).save(mockRoutine);
+        verify(routineRepo, times(1)).saveAndFlush(mockRoutine);
     }
 
     @Test
@@ -151,8 +150,7 @@ public class RoutineServiceImplTest {
         assertEquals("old category", mockRoutine.getCategory());
         assertEquals(Difficulty.EASY, mockRoutine.getDifficulty());
         verify(routineRepo, times(1)).findById(1L);
-        verify(routineRepo, never()).existsByName(any());
-        verify(routineRepo, times(1)).save(mockRoutine);
+        verify(routineRepo, times(1)).saveAndFlush(mockRoutine);
     }
 
 
@@ -162,15 +160,14 @@ public class RoutineServiceImplTest {
         RoutineRequest routineRequest = RoutineRequest.builder().name("new name").build();
 
         when(routineRepo.findById(1L)).thenReturn(Optional.ofNullable(mockRoutine));
-        when(routineRepo.existsByName("new name")).thenReturn(true);
+        when(routineRepo.saveAndFlush(any())).thenThrow(DataIntegrityViolationException.class);
 
         DuplicateFieldException ex = assertThrows( DuplicateFieldException.class ,
                 ()->  routineService.update(1L, routineRequest));
 
         assertEquals("Name 'new name' already in use", ex.getMessage());
         verify(routineRepo, times(1)).findById(1L);
-        verify(routineRepo, times(1)).existsByName(any());
-        verify(routineRepo, never()).save(any());
+        verify(routineRepo, times(1)).saveAndFlush(any());
     }
 
     @Test
@@ -187,8 +184,7 @@ public class RoutineServiceImplTest {
         assertEquals("old category", mockRoutine.getCategory());
         assertEquals(Difficulty.EASY, mockRoutine.getDifficulty());
         verify(routineRepo, times(1)).findById(1L);
-        verify(routineRepo, never()).existsByName(any());
-        verify(routineRepo, times(1)).save(mockRoutine);
+        verify(routineRepo, times(1)).saveAndFlush(mockRoutine);
     }
 
     @Test
@@ -205,8 +201,7 @@ public class RoutineServiceImplTest {
         assertEquals("new category", mockRoutine.getCategory());
         assertEquals(Difficulty.EASY, mockRoutine.getDifficulty());
         verify(routineRepo, times(1)).findById(1L);
-        verify(routineRepo, never()).existsByName(any());
-        verify(routineRepo, times(1)).save(mockRoutine);
+        verify(routineRepo, times(1)).saveAndFlush(mockRoutine);
     }
 
     @Test
@@ -223,8 +218,7 @@ public class RoutineServiceImplTest {
         assertEquals("old category", mockRoutine.getCategory());
         assertEquals(Difficulty.HARD, mockRoutine.getDifficulty());
         verify(routineRepo, times(1)).findById(1L);
-        verify(routineRepo, never()).existsByName(any());
-        verify(routineRepo, times(1)).save(mockRoutine);
+        verify(routineRepo, times(1)).saveAndFlush(mockRoutine);
     }
 
 

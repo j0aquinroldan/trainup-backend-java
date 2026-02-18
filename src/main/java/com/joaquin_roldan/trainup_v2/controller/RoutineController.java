@@ -23,6 +23,7 @@ public class RoutineController {
 
     private final RoutineService routineService;
 
+    @SuppressWarnings("JvmTaintAnalysis")
     @PostMapping
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<RoutineDTO> create(@Valid @RequestBody RoutineRequest routineRequest){
@@ -56,6 +57,7 @@ public class RoutineController {
         return ResponseEntity.noContent().build();
     }
 
+    @SuppressWarnings("JvmTaintAnalysis")
     @PostMapping("/{id}/exercises")
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<RoutineDTO> addExercise(@PathVariable Long id, @Valid @RequestBody CreateRoutineExerciseRequest routineExerciseRequest){

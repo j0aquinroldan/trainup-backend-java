@@ -46,7 +46,7 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<Void> register(@RequestBody @Valid CreateUserDto createUserDto, HttpServletResponse response) {
-        String token = authService.createUser(createUserDto);
+        String token = authService.register(createUserDto);
         response.addCookie(createTokenCookie(token, maxAge));
         return ResponseEntity.ok().build();
     }

@@ -3,6 +3,8 @@ package com.joaquin_roldan.trainup_v2.service.impl;
 import com.joaquin_roldan.trainup_v2.dtos.user.CreateUserDto;
 import com.joaquin_roldan.trainup_v2.dtos.user.LoginRequestDTO;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
+import com.joaquin_roldan.trainup_v2.dtos.user.UserMapper;
+import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.service.AuthService;
 import com.joaquin_roldan.trainup_v2.service.TokenService;
 import com.joaquin_roldan.trainup_v2.service.UserService;
@@ -25,13 +27,13 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public String login(LoginRequestDTO loginRequestDTO) {
             final Authentication authRequest = new UsernamePasswordAuthenticationToken(loginRequestDTO.email(), loginRequestDTO.password());
-            authManager.authenticate(authRequest);
-            UserDTO user = userService.findByEmail(loginRequestDTO.email());
-            return tokenService.generateToken(user);
+            Authentication auth = authManager.authenticate(authRequest);
+            User user = (User) auth.getPrincipal();
+            return tokenService.generateToken(UserMapper.toDTO(user));
     }
 
     @Override
-    public String createUser(CreateUserDto createUserDto) {
+    public String register(CreateUserDto createUserDto) {
         UserDTO user = userService.createUser(createUserDto);
         return tokenService.generateToken(user);
     }

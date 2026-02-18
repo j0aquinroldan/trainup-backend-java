@@ -19,6 +19,7 @@ public class ExerciseController {
 
     private final ExerciseService exerciseService;
 
+    @SuppressWarnings("JvmTaintAnalysis")
     @PostMapping
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<ExerciseDTO> create(@Valid  @RequestBody ExerciseRequest exerciseRequest){

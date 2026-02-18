@@ -1,13 +1,12 @@
 package com.joaquin_roldan.trainup_v2.service.impl;
 
 import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
-import com.joaquin_roldan.trainup_v2.model.User;
+import com.joaquin_roldan.trainup_v2.exceptions.MissingTokenException;
 import com.joaquin_roldan.trainup_v2.service.TokenService;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import javax.crypto.SecretKey;
 import java.time.Duration;
@@ -30,7 +29,7 @@ public class TokenServiceImpl implements TokenService {
         return generateToken( Map.of("role", user.role()),user);
     }
 
-    public String generateToken(Map<String, Object> extraClaims, UserDTO user){
+    private String generateToken(Map<String, Object> extraClaims, UserDTO user){
         Instant now = Instant.now();
         Instant expiryDate = now.plus(Duration.ofMinutes(expirationTime));
         return Jwts.builder()
@@ -47,12 +46,12 @@ public class TokenServiceImpl implements TokenService {
     }
 
     @Override
-    public boolean validateToken(String token) {
-            Jwts.parser()
-                    .verifyWith(getKey())
-                    .build()
-                    .parseSignedClaims(token);
-            return true;
+    public void validateToken(String token) {
+        if (token==null) throw new MissingTokenException("Missing token on authentication");
+        Jwts.parser()
+            .verifyWith(getKey())
+            .build()
+            .parseSignedClaims(token);
     }
 
     @Override
@@ -60,30 +59,16 @@ public class TokenServiceImpl implements TokenService {
         return extractClaim(token, Claims::getSubject);
     }
 
-    public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
+    private <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
         final Claims claims = extractAllClaims(token);
         return claimsResolver.apply(claims);
     }
 
-    private Claims extractAllClaims(String token) {
+    private Claims extractAllClaims(String token){
         return Jwts.parser()
                 .verifyWith(getKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-    }
-
-    @Override
-    public boolean isTokenValid(String token, UserDetails userDetails) {
-        final String email = extractEmail(token);
-        return (email.equals(userDetails.getUsername())) && !isTokenExpired(token);
-    }
-
-    private boolean isTokenExpired(String token) {
-        return extractExpiration(token).before(new Date());
-    }
-
-    private Date extractExpiration(String token) {
-        return extractClaim(token, Claims::getExpiration);
     }
 }

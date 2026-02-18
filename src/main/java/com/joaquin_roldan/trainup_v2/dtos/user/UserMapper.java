@@ -3,6 +3,7 @@ package com.joaquin_roldan.trainup_v2.dtos.user;
 import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingMapper;
 import com.joaquin_roldan.trainup_v2.model.Role;
 import com.joaquin_roldan.trainup_v2.model.User;
+import org.springframework.web.util.HtmlUtils;
 
 public class UserMapper {
 
@@ -18,8 +19,8 @@ public class UserMapper {
     public static UserDTO toDTO(User user){
         return new UserDTO(
                 user.getId(),
-                user.getDisplayName(),
-                user.getEmail(),
+                HtmlUtils.htmlEscape(user.getDisplayName()),
+                HtmlUtils.htmlEscape(user.getEmail()),
                 user.getRole(),
                 user.getFollowedRoutines().stream().map(RoutineTrackingMapper::toDTO).toList()
         );
