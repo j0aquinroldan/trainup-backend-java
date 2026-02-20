@@ -53,18 +53,19 @@ public class RoutineServiceImpl implements RoutineService {
 
     @Override
     public RoutineDTO getByID(Long id) {
-        Routine routine = findById(id);
+        Routine routine = findEntityByID(id);
         return RoutineMapper.toDTO(routine);
     }
 
-    private Routine findById(Long id) {
+    @Override
+    public Routine findEntityByID(Long id) {
         return routineRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Routine not found with id: " + id));
     }
 
     @Override
     @Transactional
     public RoutineDTO update(Long id, RoutineRequest routineRequest) {
-        Routine routine = findById(id);
+        Routine routine = findEntityByID(id);
         String name = routineRequest.name();
         if (name!=null && !name.equals(routine.getName())){
             routine.setName(routineRequest.name());
@@ -101,7 +102,7 @@ public class RoutineServiceImpl implements RoutineService {
     @Override
     @Transactional
     public RoutineDTO addExercise(Long routineID, CreateRoutineExerciseRequest routineExerciseRequest) {
-        Routine routine = findById(routineID);
+        Routine routine = findEntityByID(routineID);
         Exercise exercise = exerciseRepo.findById(routineExerciseRequest.exerciseID()).orElseThrow(
                 ()-> new BadRequestException("Exercise with ID '" + routineExerciseRequest.exerciseID() + "' does not exist"));
         int sets = routineExerciseRequest.sets();
@@ -136,7 +137,7 @@ public class RoutineServiceImpl implements RoutineService {
 
     @Override
     @Transactional
-    public void removeExercise(Long routineID, Long routineExerciseID) {
+    public void removeExercise(Long routineID, Long routineExerciseID) { // cambiar a query para borrar
         boolean exists = routineExerciseRepository.existsByIdAndRoutineId(routineExerciseID, routineID);
 
         if (!exists) throw new ResourceNotFoundException(

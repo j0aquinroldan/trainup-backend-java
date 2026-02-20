@@ -27,18 +27,19 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Override
     public UserDTO getByID(Long id) {
-        User user = findById(id);
+        User user = findEntityByID(id);
         return UserMapper.toDTO(user);
     }
 
-    private User findById(Long id) {
+    @Override
+    public User findEntityByID(Long id) {
         return userRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
     }
 
     @Override
     @Transactional
     public UserDTO updateUser(Long userId, UpdateUserRequest userRequest) {
-        User user = findById(userId);
+        User user = findEntityByID(userId);
         String email = userRequest.email();
         String name = userRequest.displayName();
 

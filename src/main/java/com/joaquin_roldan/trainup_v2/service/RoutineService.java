@@ -6,6 +6,7 @@ import com.joaquin_roldan.trainup_v2.dtos.routineExercise.CreateRoutineExerciseR
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.RoutineExerciseDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.UpdateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.model.Difficulty;
+import com.joaquin_roldan.trainup_v2.model.Routine;
 
 import java.util.List;
 
@@ -15,6 +16,8 @@ public interface RoutineService {
     List<RoutineDTO> getAll();
 
     RoutineDTO getByID(Long id);
+
+    Routine findEntityByID(Long id);
 
     RoutineDTO update(Long id, RoutineRequest routineRequest);
 
