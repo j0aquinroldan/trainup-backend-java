@@ -33,6 +33,7 @@ public class RoutineTrackingServiceImpl implements RoutineTrackingService {
         RoutineTracking routineTracking = new RoutineTracking(routine, user);
         user.followRoutine(routineTracking);
 
+        routineTrackingRepository.save(routineTracking);
         userRepo.saveAndFlush(user);
 
         return RoutineTrackingMapper.toDTO(routineTracking);
