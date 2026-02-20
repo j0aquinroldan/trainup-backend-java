@@ -49,7 +49,7 @@ public class User implements UserDetails {
     @Setter(AccessLevel.NONE)
     private LocalDateTime createdAt;
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     @Builder.Default
     private Set<RoutineTracking> followedRoutines = new HashSet<>();
 
@@ -74,5 +74,10 @@ public class User implements UserDetails {
     @Override
     public String getUsername() {
         return this.email;
+    }
+
+    public void followRoutine(RoutineTracking routine){
+        routine.setUser(this);
+        this.followedRoutines.add(routine);
     }
 }
