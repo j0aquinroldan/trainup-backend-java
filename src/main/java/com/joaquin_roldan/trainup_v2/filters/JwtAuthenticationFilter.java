@@ -14,6 +14,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
+import org.springframework.util.AntPathMatcher;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 import java.util.List;
@@ -25,6 +26,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final TokenService tokenService;
     private final String cookieName;
     private final HandlerExceptionResolver resolver;
+    private final AntPathMatcher pathMatcher = new AntPathMatcher();
+    private final List<String> publicPaths = List.of(
+            "/auth/register",
+            "/auth/login",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
+            "/swagger-ui.html",
+            "/swagger-resources/**",
+            "/webjars/**"
+    );
 
     public JwtAuthenticationFilter(UserService userService,
                                    TokenService tokenService,
@@ -39,16 +50,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getServletPath();
-        List<String> publicPaths = List.of(
-                "/auth/register",
-                "/auth/login",
-                "/v3/api-docs/**",
-                "/swagger-ui/**",
-                "/swagger-ui.html",
-                "/swagger-resources/**",
-                "/webjars/**"
-        );
-        return publicPaths.contains(path);
+        return publicPaths.stream()
+                .anyMatch(p -> pathMatcher.match(p, path));
     }
 
     @Override
