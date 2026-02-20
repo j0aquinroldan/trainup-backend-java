@@ -18,4 +18,6 @@ public interface UserService {
     UserDTO findByEmail(String email);
 
     UserDetails loadUserByUsername(String email);
+
+    UserDTO currentUser(User user);
 }

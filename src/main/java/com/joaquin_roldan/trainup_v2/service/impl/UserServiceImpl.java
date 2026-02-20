@@ -77,4 +77,9 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     public UserDetails loadUserByUsername(String username)  {
         return userRepo.findByEmail(username).orElseThrow(() -> new ResourceNotFoundException("User not found with email: " + username));
     }
+
+    @Override
+    public UserDTO currentUser(User user) {
+        return UserMapper.toDTO(user);
+    }
 }
