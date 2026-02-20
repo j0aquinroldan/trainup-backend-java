@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 
 @Entity
@@ -20,7 +21,7 @@ public class RoutineTracking {
 
     @ManyToOne
     @JoinColumn(name="user_id")
-    @Setter(AccessLevel.NONE)
+//    @Setter(AccessLevel.NONE)
     private User user;
 
     @ManyToOne
@@ -32,6 +33,9 @@ public class RoutineTracking {
 
     private LocalDateTime completionDate;
 
+    @OneToMany(mappedBy = "routineTracking", cascade = CascadeType.ALL)
+    private List<ExerciseTracking> exercises;
+
     private boolean completed=false;
 
     @Builder
@@ -39,6 +43,7 @@ public class RoutineTracking {
         this.routine = routine;
         this.user = user;
         this.startDate = LocalDateTime.now();
+        this.exercises = routine.getExercises().stream().map(e-> new ExerciseTracking(this, e)).toList();
     }
 
     public void complete(){
