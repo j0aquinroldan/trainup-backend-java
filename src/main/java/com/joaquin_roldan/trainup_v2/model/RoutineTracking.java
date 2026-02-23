@@ -36,7 +36,7 @@ public class RoutineTracking {
     @OneToMany(mappedBy = "routineTracking", cascade = CascadeType.ALL)
     private List<ExerciseTracking> exercises;
 
-    private boolean completed=false;
+    private WorkoutStatus completed=WorkoutStatus.PENDING;
 
     @Builder
     public RoutineTracking(Routine routine, User user) {
@@ -48,6 +48,6 @@ public class RoutineTracking {
 
     public void complete(){
         this.completionDate=LocalDateTime.now();
-        this.completed=true;
+        this.completed=WorkoutStatus.COMPLETED;
     }
 }
