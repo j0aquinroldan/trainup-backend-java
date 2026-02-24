@@ -1,0 +1,92 @@
+package com.joaquin_roldan.trainup_v2.service;
+
+import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingDTO;
+import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
+import com.joaquin_roldan.trainup_v2.model.*;
+import com.joaquin_roldan.trainup_v2.repository.RoutineTrackingRepository;
+import com.joaquin_roldan.trainup_v2.repository.UserRepository;
+import com.joaquin_roldan.trainup_v2.service.impl.RoutineTrackingServiceImpl;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class RoutineTrackingServiceImplTest {
+
+    @Mock
+    private RoutineTrackingRepository routineTrackingRepository;
+    @Mock
+    private UserService userService;
+    @Mock
+    private RoutineService routineService;
+    @Mock
+    private UserRepository userRepository;
+
+    @InjectMocks
+    private RoutineTrackingServiceImpl routineTrackingService;
+
+    @Test
+    void create_throwsException_whenUserNotExists(){
+        when(userService.findEntityByID(1L)).thenThrow(ResourceNotFoundException.class);
+
+        assertThrows(ResourceNotFoundException.class, ()-> routineTrackingService.create(1L,2L));
+    }
+
+    @Test
+    void create_throwsException_whenRoutineNotExists(){
+        when(userService.findEntityByID(1L)).thenReturn(mock(User.class));
+        when(routineService.findEntityByID(2L)).thenThrow(ResourceNotFoundException.class);
+
+        assertThrows(ResourceNotFoundException.class, ()-> routineTrackingService.create(1L,2L));
+    }
+
+
+    @Test
+    void create_(){
+        Routine routine = Routine.builder().id(2L).name("rut").description("desc").category("cat").build();
+        User user = User.builder().id(1L).displayName("test").build();
+        when(userService.findEntityByID(1L)).thenReturn(user);
+        when(routineService.findEntityByID(2L)).thenReturn(routine);
+
+        RoutineTrackingDTO result = routineTrackingService.create(1L,2L);
+
+        assertEquals(routine.getId(), result.routine().id());
+        assertEquals(routine.getName(), result.routine().name());
+        assertFalse(user.getFollowedRoutines().isEmpty());
+        verify(userRepository, times(1)).saveAndFlush(any(User.class));
+        verify(routineTrackingRepository, times(1)).save(any(RoutineTracking.class));
+    }
+
+
+    @Test
+    void remove_throwsResourceNotFoundException_whenNotExists(){
+        when(routineTrackingRepository.deleteByIdAndUserId(1L,1L)).thenReturn(0);
+
+        assertThrows(ResourceNotFoundException.class, ()-> routineTrackingService.remove(1L,1L));
+        verify(routineTrackingRepository,times(1)).deleteByIdAndUserId(1L,1L);
+    }
+
+    @Test
+    void remove_removes_whenIdAndUserAreValid(){
+        when(routineTrackingRepository.deleteByIdAndUserId(1L,1L)).thenReturn(1);
+
+        assertDoesNotThrow(()-> routineTrackingService.remove(1L,1L));
+        verify(routineTrackingRepository,times(1)).deleteByIdAndUserId(1L,1L);
+    }
+
+    @Test
+    void updateStatus_(){
+        RoutineTracking routineTracking = mock(RoutineTracking.class);
+
+        routineTrackingService.updateStatus(routineTracking);
+
+        verify(routineTracking, times(1)).updateStatus();
+        verify(routineTrackingRepository, times(1)).save(routineTracking);
+    }
+}
