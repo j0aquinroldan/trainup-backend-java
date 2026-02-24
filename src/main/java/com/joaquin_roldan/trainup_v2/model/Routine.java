@@ -21,10 +21,13 @@ public class Routine {
     @Setter(AccessLevel.NONE)
     private Long id;
 
-    @Column(unique = true)
+    @Column(unique = true, nullable = false)
     private String name;
 
+    @Column(nullable = false)
     private String description;
+
+    @Column(nullable = false)
     private String category;
     @Enumerated(EnumType.STRING)
     private Difficulty difficulty;
