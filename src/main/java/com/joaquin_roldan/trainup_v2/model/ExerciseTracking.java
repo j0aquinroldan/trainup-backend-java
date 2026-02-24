@@ -3,6 +3,7 @@ package com.joaquin_roldan.trainup_v2.model;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Getter
@@ -21,15 +22,11 @@ public class ExerciseTracking {
     @JoinColumn(name = "routine_exercise_id")
     private RoutineExercise routineExercise;
 
+    @Setter
     private boolean completed=false;
 
     ExerciseTracking(RoutineTracking routineTracking, RoutineExercise routineExercise){
         this.routineTracking = routineTracking;
         this.routineExercise = routineExercise;
     }
-
-    void complete(){
-        completed = true;
-    }
-
 }

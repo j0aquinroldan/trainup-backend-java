@@ -44,4 +44,10 @@ public class RoutineTrackingServiceImpl implements RoutineTrackingService {
         int deleted = routineTrackingRepository.deleteByIdAndUserId(id, userID);
         if (deleted == 0) throw new ResourceNotFoundException("Routine with id '" +id  + "' not found or is not followed by user " + userID);
     }
+
+    @Override
+    public void updateStatus(RoutineTracking routineTracking) {
+        routineTracking.updateStatus();
+        routineTrackingRepository.save(routineTracking);
+    }
 }

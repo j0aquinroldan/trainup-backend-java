@@ -36,7 +36,7 @@ public class RoutineTracking {
     @OneToMany(mappedBy = "routineTracking", cascade = CascadeType.ALL)
     private List<ExerciseTracking> exercises;
 
-    private WorkoutStatus completed=WorkoutStatus.PENDING;
+    private WorkoutStatus status =WorkoutStatus.PENDING;
 
     @Builder
     public RoutineTracking(Routine routine, User user) {
@@ -46,8 +46,15 @@ public class RoutineTracking {
         this.exercises = routine.getExercises().stream().map(e-> new ExerciseTracking(this, e)).toList();
     }
 
-    public void complete(){
+    public void updateStatus(){
+        for(ExerciseTracking exercise:exercises){
+            if (exercise.isCompleted()) {
+                status = WorkoutStatus.IN_PROGRESS;
+            }else {
+                return;
+            }
+        }
         this.completionDate=LocalDateTime.now();
-        this.completed=WorkoutStatus.COMPLETED;
+        this.status =WorkoutStatus.COMPLETED;
     }
 }
