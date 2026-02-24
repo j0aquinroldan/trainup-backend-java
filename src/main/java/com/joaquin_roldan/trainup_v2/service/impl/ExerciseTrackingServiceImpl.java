@@ -34,7 +34,7 @@ public class ExerciseTrackingServiceImpl implements ExerciseTrackingService {
 
     private ExerciseTracking getExerciseTracking(Long id) {
         return exerciseTrackingRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Exercise tracking with id '" + id + "' not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Exercise tracking not found with id " + id));
     }
 
 }
