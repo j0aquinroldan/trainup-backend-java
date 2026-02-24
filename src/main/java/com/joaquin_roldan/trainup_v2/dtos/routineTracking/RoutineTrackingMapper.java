@@ -11,7 +11,7 @@ public class RoutineTrackingMapper {
                 RoutineMapper.toDTO(routineTracking.getRoutine()),
                 routineTracking.getStartDate(),
                 routineTracking.getCompletionDate(),
-                routineTracking.isCompleted()
+                routineTracking.getStatus()
         );
     }
 }
