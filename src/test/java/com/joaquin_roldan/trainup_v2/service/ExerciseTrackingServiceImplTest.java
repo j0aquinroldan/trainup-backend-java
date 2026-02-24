@@ -1,0 +1,73 @@
+package com.joaquin_roldan.trainup_v2.service;
+
+import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
+import com.joaquin_roldan.trainup_v2.model.ExerciseTracking;
+import com.joaquin_roldan.trainup_v2.repository.ExerciseTrackingRepository;
+import com.joaquin_roldan.trainup_v2.service.impl.ExerciseTrackingServiceImpl;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class ExerciseTrackingServiceImplTest {
+
+    @Mock
+    private ExerciseTrackingRepository exerciseTrackingRepository;
+
+    @Mock
+    private RoutineTrackingService routineTrackingService;
+
+    @InjectMocks
+    private ExerciseTrackingServiceImpl exerciseTrackingService;
+
+
+    @Test
+    void complete_throwsResourceNotFoundException_whenExerciseTrackingNotExists(){
+        when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.empty());
+        ResourceNotFoundException ex = assertThrows(ResourceNotFoundException.class, ()-> exerciseTrackingService.complete(1L));
+        assertEquals("Exercise tracking not found with id 1", ex.getMessage());
+        verifyNoInteractions(routineTrackingService);
+
+    }
+
+    @Test
+    void complete_marksExerciseTrackingAsCompleted(){
+        ExerciseTracking exerciseTracking = mock(ExerciseTracking.class);
+        when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.of(exerciseTracking));
+        exerciseTrackingService.complete(1L);
+
+        verify(exerciseTrackingRepository, times(1)).findById(1L);
+        verify(exerciseTracking, times(1)).setCompleted(true);
+        verify(routineTrackingService, times(1)).updateStatus(any());
+    }
+
+    @Test
+    void uncomplete_throwsResourceNotFoundException_whenExerciseTrackingNotExists(){
+        when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.empty());
+        ResourceNotFoundException ex = assertThrows(ResourceNotFoundException.class, ()-> exerciseTrackingService.uncomplete(1L));
+        assertEquals("Exercise tracking not found with id 1", ex.getMessage());
+        verifyNoInteractions(routineTrackingService);
+    }
+
+    @Test
+    void uncomplete_marksExerciseTrackingAsUncompleted(){
+        ExerciseTracking exerciseTracking = mock(ExerciseTracking.class);
+        when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.of(exerciseTracking));
+        exerciseTrackingService.uncomplete(1L);
+
+        verify(exerciseTrackingRepository, times(1)).findById(1L);
+        verify(exerciseTracking, times(1)).setCompleted(false);
+        verify(routineTrackingService, times(1)).updateStatus(any());
+    }
+
+
+
+}
