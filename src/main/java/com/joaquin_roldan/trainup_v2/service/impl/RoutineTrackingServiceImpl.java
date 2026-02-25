@@ -6,6 +6,7 @@ import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.Routine;
 import com.joaquin_roldan.trainup_v2.model.RoutineTracking;
 import com.joaquin_roldan.trainup_v2.model.User;
+import com.joaquin_roldan.trainup_v2.model.WorkoutStatus;
 import com.joaquin_roldan.trainup_v2.repository.RoutineTrackingRepository;
 import com.joaquin_roldan.trainup_v2.repository.UserRepository;
 import com.joaquin_roldan.trainup_v2.service.RoutineService;
@@ -14,6 +15,8 @@ import com.joaquin_roldan.trainup_v2.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @Transactional
@@ -49,5 +52,12 @@ public class RoutineTrackingServiceImpl implements RoutineTrackingService {
     public void updateStatus(RoutineTracking routineTracking) {
         routineTracking.updateStatus();
         routineTrackingRepository.save(routineTracking);
+    }
+
+    @Override
+    public List<RoutineTrackingDTO> getRoutinesByUser(Long userId, List<WorkoutStatus> statuses) {
+        if (statuses == null || statuses.isEmpty())
+            return routineTrackingRepository.findRoutineTrackingsByUserId(userId).stream().map(RoutineTrackingMapper::toDTO).toList();
+        return routineTrackingRepository.findRoutineTrackingsByUserIdAndStatusIn(userId, statuses);
     }
 }
