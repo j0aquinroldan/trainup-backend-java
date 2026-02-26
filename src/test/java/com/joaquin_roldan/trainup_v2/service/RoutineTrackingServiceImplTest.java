@@ -11,7 +11,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -63,7 +63,6 @@ public class RoutineTrackingServiceImplTest {
         verify(routineTrackingRepository, times(1)).save(any(RoutineTracking.class));
     }
 
-
     @Test
     void remove_throwsResourceNotFoundException_whenNotExists(){
         when(routineTrackingRepository.deleteByIdAndUserId(1L,1L)).thenReturn(0);
@@ -88,5 +87,29 @@ public class RoutineTrackingServiceImplTest {
 
         verify(routineTracking, times(1)).updateStatus();
         verify(routineTrackingRepository, times(1)).save(routineTracking);
+    }
+
+    @Test
+    void getRoutinesByUser_returnsAll_whenStatusesIsNull(){
+        routineTrackingService.getRoutinesByUser(1L, null);
+
+        verify(routineTrackingRepository, times(1)).findRoutineTrackingsByUserId(1L);
+        verify(routineTrackingRepository, never()).findRoutineTrackingsByUserIdAndStatusIn(eq(1L),any());
+    }
+
+    @Test
+    void getRoutinesByUser_returnsAll_whenStatusesIsEmpty(){
+        routineTrackingService.getRoutinesByUser(1L, List.of());
+
+        verify(routineTrackingRepository, times(1)).findRoutineTrackingsByUserId(1L);
+        verify(routineTrackingRepository, never()).findRoutineTrackingsByUserIdAndStatusIn(eq(1L),any());
+    }
+
+    @Test
+    void getRoutinesByUser_returnsOnlyCompleted_whenStatusIsProvided(){
+        routineTrackingService.getRoutinesByUser(1L, List.of(WorkoutStatus.COMPLETED));
+
+        verify(routineTrackingRepository, never()).findRoutineTrackingsByUserId(1L);
+        verify(routineTrackingRepository, times(1)).findRoutineTrackingsByUserIdAndStatusIn(eq(1L),any());
     }
 }
