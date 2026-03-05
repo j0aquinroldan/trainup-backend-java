@@ -29,4 +29,12 @@ public class RoutineMapper {
         );
     }
 
+    public static SimpleRoutineDTO toSimpleRoutineDTO(Routine routine) {
+        return new SimpleRoutineDTO(
+                routine.getId(),
+                routine.getName(),
+                routine.getCategory(),
+                routine.getDifficulty()
+        );
+    }
 }

@@ -14,4 +14,12 @@ public class RoutineTrackingMapper {
                 routineTracking.getStatus()
         );
     }
+
+    public static SimpleRoutineTrackingDTO toSimpleRoutineTrackingDTO(RoutineTracking routineTracking) {
+        return new SimpleRoutineTrackingDTO(
+                routineTracking.getId(),
+                RoutineMapper.toSimpleRoutineDTO(routineTracking.getRoutine()),
+                routineTracking.getStatus()
+        );
+    }
 }

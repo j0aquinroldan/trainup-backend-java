@@ -25,4 +25,14 @@ public class UserMapper {
                 user.getFollowedRoutines().stream().map(RoutineTrackingMapper::toDTO).toList()
         );
     }
+
+    public static UserProfileDTO toProfileDTO(User user) {
+        return new UserProfileDTO(
+                user.getId(),
+                user.getDisplayName(),
+                user.getEmail(),
+                user.getRole(),
+                user.getFollowedRoutines().stream().map(RoutineTrackingMapper::toSimpleRoutineTrackingDTO).toList()
+        );
+    }
 }
