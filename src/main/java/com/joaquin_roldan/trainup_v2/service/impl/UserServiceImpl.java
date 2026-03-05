@@ -1,9 +1,6 @@
 package com.joaquin_roldan.trainup_v2.service.impl;
 
-import com.joaquin_roldan.trainup_v2.dtos.user.CreateUserDto;
-import com.joaquin_roldan.trainup_v2.dtos.user.UpdateUserRequest;
-import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
-import com.joaquin_roldan.trainup_v2.dtos.user.UserMapper;
+import com.joaquin_roldan.trainup_v2.dtos.user.*;
 import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.User;
@@ -79,7 +76,8 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
-    public UserDTO currentUser(User user) {
-        return UserMapper.toDTO(user);
+    public UserProfileDTO currentUser(User user) {
+        User userBD = userRepo.findByIdWithRoutines(user.getId()).orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + user.getId()));
+        return UserMapper.toProfileDTO(userBD);
     }
 }

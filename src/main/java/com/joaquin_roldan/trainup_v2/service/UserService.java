@@ -3,6 +3,7 @@ package com.joaquin_roldan.trainup_v2.service;
 import com.joaquin_roldan.trainup_v2.dtos.user.CreateUserDto;
 import com.joaquin_roldan.trainup_v2.dtos.user.UpdateUserRequest;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
+import com.joaquin_roldan.trainup_v2.dtos.user.UserProfileDTO;
 import com.joaquin_roldan.trainup_v2.model.User;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -19,5 +20,5 @@ public interface UserService {
 
     UserDetails loadUserByUsername(String email);
 
-    UserDTO currentUser(User user);
+    UserProfileDTO currentUser(User user);
 }

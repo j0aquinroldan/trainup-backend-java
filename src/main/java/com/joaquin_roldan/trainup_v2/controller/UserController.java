@@ -2,6 +2,7 @@ package com.joaquin_roldan.trainup_v2.controller;
 
 import com.joaquin_roldan.trainup_v2.dtos.user.UpdateUserRequest;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
+import com.joaquin_roldan.trainup_v2.dtos.user.UserProfileDTO;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.service.UserService;
 import jakarta.validation.Valid;
@@ -30,7 +31,8 @@ public class UserController {
     }
 
     @GetMapping("/me")
-    public ResponseEntity<UserDTO> getCurrentUser(@AuthenticationPrincipal User user){
-        return ResponseEntity.ok(userService.getByID(user.getId()));
+    public ResponseEntity<UserProfileDTO> getCurrentUser(@AuthenticationPrincipal User user){
+//        return ResponseEntity.ok(userService.getByID(user.getId()));
+        return ResponseEntity.ok(userService.currentUser(user));
     }
 }
