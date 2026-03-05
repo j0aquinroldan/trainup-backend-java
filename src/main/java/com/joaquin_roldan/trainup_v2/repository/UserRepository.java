@@ -14,9 +14,9 @@ public interface UserRepository extends JpaRepository<User,Long>{
 
 
     @Query("""
-        SELECT u FROM User u 
-        LEFT JOIN FETCH u.followedRoutines rt 
-        LEFT JOIN rt.routine 
+        SELECT u FROM User u
+        LEFT JOIN FETCH u.followedRoutines rt
+        LEFT JOIN FETCH rt.routine
         WHERE u.id=:id
 """)
     Optional<User> findByIdWithRoutines(@Param("id") Long id);
