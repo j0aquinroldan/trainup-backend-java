@@ -75,9 +75,4 @@ public class User implements UserDetails {
     public String getUsername() {
         return this.email;
     }
-
-    public void followRoutine(RoutineTracking routine){
-        routine.setUser(this);
-        this.followedRoutines.add(routine);
-    }
 }

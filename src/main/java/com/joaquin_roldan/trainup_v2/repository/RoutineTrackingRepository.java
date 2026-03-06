@@ -1,7 +1,6 @@
 package com.joaquin_roldan.trainup_v2.repository;
 
 import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingDTO;
-import com.joaquin_roldan.trainup_v2.model.Routine;
 import com.joaquin_roldan.trainup_v2.model.RoutineTracking;
 import com.joaquin_roldan.trainup_v2.model.WorkoutStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,9 +15,10 @@ public interface RoutineTrackingRepository extends JpaRepository<RoutineTracking
     @Query("DELETE FROM RoutineTracking rt WHERE rt.id= :id AND rt.user.id = :userId")
     int deleteByIdAndUserId(Long id, Long userId);
 
-    RoutineTracking routine(Routine routine);
 
     List<RoutineTrackingDTO> findRoutineTrackingsByUserIdAndStatusIn(Long userId, Collection<WorkoutStatus> statuses);
 
     List<RoutineTracking> findRoutineTrackingsByUserId(Long userId);
+
+    boolean existsByUserIdAndRoutineId(Long userId, Long routineId);
 }

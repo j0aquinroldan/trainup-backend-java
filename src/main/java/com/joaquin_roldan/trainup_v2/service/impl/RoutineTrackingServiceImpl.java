@@ -2,13 +2,13 @@ package com.joaquin_roldan.trainup_v2.service.impl;
 
 import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingMapper;
+import com.joaquin_roldan.trainup_v2.exceptions.DuplicateElementException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.Routine;
 import com.joaquin_roldan.trainup_v2.model.RoutineTracking;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.model.WorkoutStatus;
 import com.joaquin_roldan.trainup_v2.repository.RoutineTrackingRepository;
-import com.joaquin_roldan.trainup_v2.repository.UserRepository;
 import com.joaquin_roldan.trainup_v2.service.RoutineService;
 import com.joaquin_roldan.trainup_v2.service.RoutineTrackingService;
 import com.joaquin_roldan.trainup_v2.service.UserService;
@@ -24,22 +24,21 @@ import java.util.List;
 public class RoutineTrackingServiceImpl implements RoutineTrackingService {
 
     private final RoutineTrackingRepository routineTrackingRepository;
-    private final UserRepository userRepo;
     private final RoutineService routineService;
     private final UserService userService;
 
     @Override
     public RoutineTrackingDTO create(Long userID, Long routineID) {
+        if (routineTrackingRepository.existsByUserIdAndRoutineId(userID, routineID)){
+            throw new DuplicateElementException("User already follows routine " + routineID);
+        }
         User user = userService.findEntityByID(userID);
         Routine routine = routineService.findEntityByID(routineID);
 
         RoutineTracking routineTracking = new RoutineTracking(routine, user);
-        user.followRoutine(routineTracking);
 
-        routineTrackingRepository.save(routineTracking);
-        userRepo.saveAndFlush(user);
-
-        return RoutineTrackingMapper.toDTO(routineTracking);
+        RoutineTracking saved = routineTrackingRepository.save(routineTracking);
+        return RoutineTrackingMapper.toDTO(saved);
     }
 
     @Override

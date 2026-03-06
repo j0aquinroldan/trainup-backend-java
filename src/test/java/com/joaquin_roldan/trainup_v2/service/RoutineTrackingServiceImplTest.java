@@ -1,6 +1,7 @@
 package com.joaquin_roldan.trainup_v2.service;
 
 import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingDTO;
+import com.joaquin_roldan.trainup_v2.exceptions.DuplicateElementException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.*;
 import com.joaquin_roldan.trainup_v2.repository.RoutineTrackingRepository;
@@ -53,14 +54,22 @@ public class RoutineTrackingServiceImplTest {
         User user = User.builder().id(1L).displayName("test").build();
         when(userService.findEntityByID(1L)).thenReturn(user);
         when(routineService.findEntityByID(2L)).thenReturn(routine);
+        when(routineTrackingRepository.existsByUserIdAndRoutineId(1L,2L)).thenReturn(false);
 
         RoutineTrackingDTO result = routineTrackingService.create(1L,2L);
 
         assertEquals(routine.getId(), result.routine().id());
         assertEquals(routine.getName(), result.routine().name());
-        assertFalse(user.getFollowedRoutines().isEmpty());
-        verify(userRepository, times(1)).saveAndFlush(any(User.class));
         verify(routineTrackingRepository, times(1)).save(any(RoutineTracking.class));
+    }
+
+    @Test
+    void create_throwsDuplicateElementException_whenTrackingAlreadyExists(){
+        when(routineTrackingRepository.existsByUserIdAndRoutineId(1L,2L)).thenReturn(true);
+
+        DuplicateElementException ex = assertThrows(DuplicateElementException.class,
+                ()->routineTrackingService.create(1L,2L));
+        assertEquals("User already follows routine 2",ex.getMessage());
     }
 
     @Test
