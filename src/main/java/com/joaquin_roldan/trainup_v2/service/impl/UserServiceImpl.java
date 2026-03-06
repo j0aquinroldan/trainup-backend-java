@@ -57,7 +57,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
         try {
-            userRepo.saveAndFlush(user);
+            user = userRepo.saveAndFlush(user);
         } catch (DataIntegrityViolationException e) {
             throw new DuplicateFieldException("Email", createUserDto.email());
         }

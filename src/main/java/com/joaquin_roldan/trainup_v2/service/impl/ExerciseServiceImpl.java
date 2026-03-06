@@ -68,7 +68,7 @@ public class ExerciseServiceImpl implements ExerciseService {
         }
 
         try {
-            exerciseRepo.saveAndFlush(exercise);
+            exercise = exerciseRepo.saveAndFlush(exercise);
         } catch (Exception e) {
             throw new DuplicateFieldException("Name", exerciseRequest.name());
         }
