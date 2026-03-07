@@ -102,6 +102,7 @@ public class ExerciseServiceImplTest {
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().name("new name").build();
 
         when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
+        when(exerciseRepo.saveAndFlush(any(Exercise.class))).thenReturn(mockExercise);
 
         exerciseService.update(1L, exerciseRequest);
 
@@ -119,6 +120,7 @@ public class ExerciseServiceImplTest {
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().name("same name").build();
 
         when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
+        when(exerciseRepo.saveAndFlush(any(Exercise.class))).thenReturn(mockExercise);
 
         exerciseService.update(1L, exerciseRequest);
 
@@ -153,6 +155,8 @@ public class ExerciseServiceImplTest {
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().description("new desc").build();
 
         when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
+        when(exerciseRepo.saveAndFlush(any(Exercise.class))).thenReturn(mockExercise);
+
         exerciseService.update(1L, exerciseRequest);
 
         assertNotNull(mockExercise);
@@ -169,6 +173,8 @@ public class ExerciseServiceImplTest {
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().muscle("new muscle").build();
 
         when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
+        when(exerciseRepo.saveAndFlush(any(Exercise.class))).thenReturn(mockExercise);
+
         exerciseService.update(1L, exerciseRequest);
 
         assertNotNull(mockExercise);

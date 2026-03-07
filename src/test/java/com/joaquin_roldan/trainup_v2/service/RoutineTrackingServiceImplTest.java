@@ -12,6 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -26,8 +27,6 @@ public class RoutineTrackingServiceImplTest {
     private UserService userService;
     @Mock
     private RoutineService routineService;
-    @Mock
-    private UserRepository userRepository;
 
     @InjectMocks
     private RoutineTrackingServiceImpl routineTrackingService;
@@ -55,12 +54,22 @@ public class RoutineTrackingServiceImplTest {
         when(userService.findEntityByID(1L)).thenReturn(user);
         when(routineService.findEntityByID(2L)).thenReturn(routine);
         when(routineTrackingRepository.existsByUserIdAndRoutineId(1L,2L)).thenReturn(false);
+        when(routineTrackingRepository.save(any())).thenAnswer(
+                invocation->{
+                    RoutineTracking rt = invocation.getArgument(0);
+                    ReflectionTestUtils.setField(rt, "id", 3L);
+                    return rt;
+                }
+        );
 
         RoutineTrackingDTO result = routineTrackingService.create(1L,2L);
 
         assertEquals(routine.getId(), result.routine().id());
         assertEquals(routine.getName(), result.routine().name());
         verify(routineTrackingRepository, times(1)).save(any(RoutineTracking.class));
+        verify(userService, times(1)).findEntityByID(1L);
+        verify(routineService, times(1)).findEntityByID(2L);
+        verify(routineTrackingRepository, times(1)).existsByUserIdAndRoutineId(1L, 2L);
     }
 
     @Test
