@@ -71,13 +71,13 @@ I decided to migrate it to:
 
 `http://localhost:8080/api`
 
-----------
+
 #### Postman Collection
 Full API documentation and testing available via Postman: 
 [Download Collection](./postman/trainup-v2.postman_collection.json)
 Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 
-----
+
 
 #### 1. Authentication (`auth-controller`)
 
@@ -88,7 +88,7 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 -   **POST** `/auth/logout` Logs out the current user and invalidates the session.
     
 
-----------
+
 
 #### 2. User Management (`user-controller`)
 
@@ -99,7 +99,7 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 -   **GET** `/users/{id}` Retrieves details for a specific user by their unique ID.
     
 
-----------
+
 
 #### 3. Routines (`routine-controller`)
 
@@ -120,7 +120,7 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 -   **DELETE** `/routines/{id}/exercises/{exerciseID}` Removes an exercise from the specified routine.
     
 
-----------
+
 
 #### 4. Exercises (`exercise-controller`)
 
@@ -135,7 +135,7 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 -   **DELETE** `/exercises/{id}` Deletes an exercise from the catalog.
     
 
-----------
+
 
 #### 5. Routine Tracking (`routine-tracking-controller`)
 
@@ -146,7 +146,7 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 -   **DELETE** `/users/{userId}/routines/{trackingId}` Removes a routine from a user's tracking list (Unfollow).
     
 
-----------
+
 
 #### 6. Exercise Tracking (`exercise-tracking-controller`)
 
