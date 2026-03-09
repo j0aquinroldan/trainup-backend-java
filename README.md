@@ -64,12 +64,20 @@ I decided to migrate it to:
 - **run DB** `docker compose up`
 - **run application** - `mvn spring-boot:run`
 - **run tests** - `.\mvnw test`
+
+
 ## API Endpoints
 #### Base URL
 
 `http://localhost:8080/api`
 
 ----------
+#### Postman Collection
+Full API documentation and testing available via Postman: 
+[Download Collection](./postman/trainup-v2.postman_collection.json)
+Import into Postman and set `baseUrl` variable to `http://localhost:8080`
+
+----
 
 #### 1. Authentication (`auth-controller`)
 
