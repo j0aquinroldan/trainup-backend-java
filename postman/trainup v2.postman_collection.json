@@ -1,0 +1,1635 @@
+{
+  "info": {
+    "_postman_id": "980fe896-6a47-483d-8cfb-4c295790a2c1",
+    "name": "trainup v2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "33809963"
+  },
+  "item": [
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "{userId}",
+          "item": [
+            {
+              "name": "routines",
+              "item": [
+                {
+                  "name": "{routineId}",
+                  "item": [
+                    {
+                      "name": "follow Routine",
+                      "request": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/users/:userId/routines/:routineId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "users",
+                            ":userId",
+                            "routines",
+                            ":routineId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "userId",
+                              "value": "3128"
+                            },
+                            {
+                              "key": "routineId",
+                              "value": "3128"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "POST",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/users/:userId/routines/:routineId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "users",
+                                ":userId",
+                                "routines",
+                                ":routineId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "userId",
+                                  "value": "3128"
+                                },
+                                {
+                                  "key": "routineId",
+                                  "value": "3128"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"id\": 6386,\n  \"routine\": {\n    \"id\": 4586,\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"category\": \"string\",\n    \"difficulty\": \"HARD\",\n    \"exercises\": [\n      {\n        \"ID\": 6400,\n        \"exercise\": {\n          \"id\": 5480,\n          \"name\": \"string\",\n          \"description\": \"string\",\n          \"muscle\": \"string\"\n        },\n        \"reps\": 8277,\n        \"sets\": 1946,\n        \"orderInRoutine\": 7706\n      },\n      {\n        \"ID\": 6106,\n        \"exercise\": {\n          \"id\": 2815,\n          \"name\": \"string\",\n          \"description\": \"string\",\n          \"muscle\": \"string\"\n        },\n        \"reps\": 5354,\n        \"sets\": 2705,\n        \"orderInRoutine\": 8201\n      }\n    ]\n  },\n  \"startDate\": \"2005-12-26T17:30:50.593Z\",\n  \"completionDate\": \"2003-04-03T04:04:59.690Z\",\n  \"completed\": true\n}"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "{trackingId}",
+                  "item": [
+                    {
+                      "name": "un Follow Routine",
+                      "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/users/:userId/routines/:trackingId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "users",
+                            ":userId",
+                            "routines",
+                            ":trackingId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "userId",
+                              "value": "2102"
+                            },
+                            {
+                              "key": "trackingId",
+                              "value": "3"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "DELETE",
+                            "header": [],
+                            "url": {
+                              "raw": "{{baseUrl}}/users/:userId/routines/:trackingId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "users",
+                                ":userId",
+                                "routines",
+                                ":trackingId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "userId",
+                                  "value": "3128"
+                                },
+                                {
+                                  "key": "trackingId",
+                                  "value": "3128"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [],
+                          "cookie": [],
+                          "body": null
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "me",
+          "item": [
+            {
+              "name": "get Current User",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/users/me",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "users",
+                        "me"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 8949,\n  \"displayName\": \"string\",\n  \"email\": \"string\",\n  \"role\": \"USER\",\n  \"followedRoutines\": [\n    {\n      \"id\": 3445,\n      \"routine\": {\n        \"id\": 2842,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"category\": \"string\",\n        \"difficulty\": \"MEDIUM\",\n        \"exercises\": [\n          {\n            \"ID\": 5899,\n            \"exercise\": {\n              \"id\": 3630,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 2459,\n            \"sets\": 5877,\n            \"orderInRoutine\": 2227\n          },\n          {\n            \"ID\": 4860,\n            \"exercise\": {\n              \"id\": 9545,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 3465,\n            \"sets\": 934,\n            \"orderInRoutine\": 7679\n          }\n        ]\n      },\n      \"startDate\": \"2014-05-16T14:43:21.571Z\",\n      \"completionDate\": \"1983-12-15T01:14:40.162Z\",\n      \"completed\": true\n    },\n    {\n      \"id\": 8083,\n      \"routine\": {\n        \"id\": 1434,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"category\": \"string\",\n        \"difficulty\": \"EASY\",\n        \"exercises\": [\n          {\n            \"ID\": 2773,\n            \"exercise\": {\n              \"id\": 1637,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 5407,\n            \"sets\": 5754,\n            \"orderInRoutine\": 1010\n          },\n          {\n            \"ID\": 2882,\n            \"exercise\": {\n              \"id\": 7938,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 8137,\n            \"sets\": 4115,\n            \"orderInRoutine\": 4447\n          }\n        ]\n      },\n      \"startDate\": \"1947-12-15T17:09:59.997Z\",\n      \"completionDate\": \"2019-05-02T06:12:32.562Z\",\n      \"completed\": false\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "update",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"displayName\": \"string\",\n  \"email\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/users/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    "me"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"displayName\": \"string\",\n  \"email\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/users/me",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "users",
+                        "me"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 8949,\n  \"displayName\": \"string\",\n  \"email\": \"string\",\n  \"role\": \"USER\",\n  \"followedRoutines\": [\n    {\n      \"id\": 3445,\n      \"routine\": {\n        \"id\": 2842,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"category\": \"string\",\n        \"difficulty\": \"MEDIUM\",\n        \"exercises\": [\n          {\n            \"ID\": 5899,\n            \"exercise\": {\n              \"id\": 3630,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 2459,\n            \"sets\": 5877,\n            \"orderInRoutine\": 2227\n          },\n          {\n            \"ID\": 4860,\n            \"exercise\": {\n              \"id\": 9545,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 3465,\n            \"sets\": 934,\n            \"orderInRoutine\": 7679\n          }\n        ]\n      },\n      \"startDate\": \"2014-05-16T14:43:21.571Z\",\n      \"completionDate\": \"1983-12-15T01:14:40.162Z\",\n      \"completed\": true\n    },\n    {\n      \"id\": 8083,\n      \"routine\": {\n        \"id\": 1434,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"category\": \"string\",\n        \"difficulty\": \"EASY\",\n        \"exercises\": [\n          {\n            \"ID\": 2773,\n            \"exercise\": {\n              \"id\": 1637,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 5407,\n            \"sets\": 5754,\n            \"orderInRoutine\": 1010\n          },\n          {\n            \"ID\": 2882,\n            \"exercise\": {\n              \"id\": 7938,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 8137,\n            \"sets\": 4115,\n            \"orderInRoutine\": 4447\n          }\n        ]\n      },\n      \"startDate\": \"1947-12-15T17:09:59.997Z\",\n      \"completionDate\": \"2019-05-02T06:12:32.562Z\",\n      \"completed\": false\n    }\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "get User",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/users/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "users",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3128"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/users/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "users",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3128"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 8949,\n  \"displayName\": \"string\",\n  \"email\": \"string\",\n  \"role\": \"USER\",\n  \"followedRoutines\": [\n    {\n      \"id\": 3445,\n      \"routine\": {\n        \"id\": 2842,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"category\": \"string\",\n        \"difficulty\": \"MEDIUM\",\n        \"exercises\": [\n          {\n            \"ID\": 5899,\n            \"exercise\": {\n              \"id\": 3630,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 2459,\n            \"sets\": 5877,\n            \"orderInRoutine\": 2227\n          },\n          {\n            \"ID\": 4860,\n            \"exercise\": {\n              \"id\": 9545,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 3465,\n            \"sets\": 934,\n            \"orderInRoutine\": 7679\n          }\n        ]\n      },\n      \"startDate\": \"2014-05-16T14:43:21.571Z\",\n      \"completionDate\": \"1983-12-15T01:14:40.162Z\",\n      \"completed\": true\n    },\n    {\n      \"id\": 8083,\n      \"routine\": {\n        \"id\": 1434,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"category\": \"string\",\n        \"difficulty\": \"EASY\",\n        \"exercises\": [\n          {\n            \"ID\": 2773,\n            \"exercise\": {\n              \"id\": 1637,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 5407,\n            \"sets\": 5754,\n            \"orderInRoutine\": 1010\n          },\n          {\n            \"ID\": 2882,\n            \"exercise\": {\n              \"id\": 7938,\n              \"name\": \"string\",\n              \"description\": \"string\",\n              \"muscle\": \"string\"\n            },\n            \"reps\": 8137,\n            \"sets\": 4115,\n            \"orderInRoutine\": 4447\n          }\n        ]\n      },\n      \"startDate\": \"1947-12-15T17:09:59.997Z\",\n      \"completionDate\": \"2019-05-02T06:12:32.562Z\",\n      \"completed\": false\n    }\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "routines",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "exercises",
+              "item": [
+                {
+                  "name": "{exerciseID}",
+                  "item": [
+                    {
+                      "name": "remove Exercise",
+                      "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseUrl}}/routines/:id/exercises/:exerciseID",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "routines",
+                            ":id",
+                            "exercises",
+                            ":exerciseID"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "3128"
+                            },
+                            {
+                              "key": "exerciseID",
+                              "value": "3128"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "DELETE",
+                            "header": [],
+                            "url": {
+                              "raw": "{{baseUrl}}/routines/:id/exercises/:exerciseID",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "routines",
+                                ":id",
+                                "exercises",
+                                ":exerciseID"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "3128"
+                                },
+                                {
+                                  "key": "exerciseID",
+                                  "value": "3128"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [],
+                          "cookie": [],
+                          "body": null
+                        }
+                      ]
+                    },
+                    {
+                      "name": "update Exercise",
+                      "request": {
+                        "method": "PATCH",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"reps\": 9,\n  \"sets\": 8,\n  \"orderInRoutine\": 1\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/routines/:id/exercises/:exerciseID",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "routines",
+                            ":id",
+                            "exercises",
+                            ":exerciseID"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "3128"
+                            },
+                            {
+                              "key": "exerciseID",
+                              "value": "3128"
+                            }
+                          ]
+                        }
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "PATCH",
+                            "header": [
+                              {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                              },
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              }
+                            ],
+                            "body": {
+                              "mode": "raw",
+                              "raw": "{\n  \"reps\": 9,\n  \"sets\": 8,\n  \"orderInRoutine\": 1\n}",
+                              "options": {
+                                "raw": {
+                                  "headerFamily": "json",
+                                  "language": "json"
+                                }
+                              }
+                            },
+                            "url": {
+                              "raw": "{{baseUrl}}/routines/:id/exercises/:exerciseID",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "routines",
+                                ":id",
+                                "exercises",
+                                ":exerciseID"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "id",
+                                  "value": "3128"
+                                },
+                                {
+                                  "key": "exerciseID",
+                                  "value": "3128"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"ID\": 3070,\n  \"exercise\": {\n    \"id\": 5179,\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"muscle\": \"string\"\n  },\n  \"reps\": 7035,\n  \"sets\": 1148,\n  \"orderInRoutine\": 9004\n}"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "add Exercise",
+                  "request": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"exerciseID\": 4145,\n  \"orderInRoutine\": 4,\n  \"reps\": 9,\n  \"sets\": 1\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/routines/:id/exercises",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "routines",
+                        ":id",
+                        "exercises"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3128"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"exerciseID\": 4145,\n  \"orderInRoutine\": 4,\n  \"reps\": 9,\n  \"sets\": 1\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/routines/:id/exercises",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "routines",
+                            ":id",
+                            "exercises"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "3128"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 1084,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"category\": \"string\",\n  \"difficulty\": \"EASY\",\n  \"exercises\": [\n    {\n      \"ID\": 7525,\n      \"exercise\": {\n        \"id\": 8882,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"muscle\": \"string\"\n      },\n      \"reps\": 1654,\n      \"sets\": 8046,\n      \"orderInRoutine\": 8598\n    },\n    {\n      \"ID\": 1465,\n      \"exercise\": {\n        \"id\": 1876,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"muscle\": \"string\"\n      },\n      \"reps\": 7969,\n      \"sets\": 539,\n      \"orderInRoutine\": 5968\n    }\n  ]\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "get By ID",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/routines/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3128"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/routines/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "routines",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3128"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1084,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"category\": \"string\",\n  \"difficulty\": \"EASY\",\n  \"exercises\": [\n    {\n      \"ID\": 7525,\n      \"exercise\": {\n        \"id\": 8882,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"muscle\": \"string\"\n      },\n      \"reps\": 1654,\n      \"sets\": 8046,\n      \"orderInRoutine\": 8598\n    },\n    {\n      \"ID\": 1465,\n      \"exercise\": {\n        \"id\": 1876,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"muscle\": \"string\"\n      },\n      \"reps\": 7969,\n      \"sets\": 539,\n      \"orderInRoutine\": 5968\n    }\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "delete",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/routines/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3128"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/routines/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "routines",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3128"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "update 1",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"st\",\n  \"description\": \"string\",\n  \"category\": \"string\",\n  \"difficulty\": \"MEDIUM\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/routines/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "routines",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3128"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"st\",\n  \"description\": \"string\",\n  \"category\": \"string\",\n  \"difficulty\": \"MEDIUM\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/routines/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "routines",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3128"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1084,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"category\": \"string\",\n  \"difficulty\": \"EASY\",\n  \"exercises\": [\n    {\n      \"ID\": 7525,\n      \"exercise\": {\n        \"id\": 8882,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"muscle\": \"string\"\n      },\n      \"reps\": 1654,\n      \"sets\": 8046,\n      \"orderInRoutine\": 8598\n    },\n    {\n      \"ID\": 1465,\n      \"exercise\": {\n        \"id\": 1876,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"muscle\": \"string\"\n      },\n      \"reps\": 7969,\n      \"sets\": 539,\n      \"orderInRoutine\": 5968\n    }\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "get All",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/routines",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "routines"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/routines",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "routines"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 7066,\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"category\": \"string\",\n    \"difficulty\": \"EASY\",\n    \"exercises\": [\n      {\n        \"ID\": 2544,\n        \"exercise\": {\n          \"id\": 6758,\n          \"name\": \"string\",\n          \"description\": \"string\",\n          \"muscle\": \"string\"\n        },\n        \"reps\": 7200,\n        \"sets\": 1532,\n        \"orderInRoutine\": 143\n      },\n      {\n        \"ID\": 230,\n        \"exercise\": {\n          \"id\": 7281,\n          \"name\": \"string\",\n          \"description\": \"string\",\n          \"muscle\": \"string\"\n        },\n        \"reps\": 7509,\n        \"sets\": 741,\n        \"orderInRoutine\": 4873\n      }\n    ]\n  },\n  {\n    \"id\": 5063,\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"category\": \"string\",\n    \"difficulty\": \"EASY\",\n    \"exercises\": [\n      {\n        \"ID\": 7244,\n        \"exercise\": {\n          \"id\": 3027,\n          \"name\": \"string\",\n          \"description\": \"string\",\n          \"muscle\": \"string\"\n        },\n        \"reps\": 1016,\n        \"sets\": 5672,\n        \"orderInRoutine\": 7371\n      },\n      {\n        \"ID\": 8442,\n        \"exercise\": {\n          \"id\": 7364,\n          \"name\": \"string\",\n          \"description\": \"string\",\n          \"muscle\": \"string\"\n        },\n        \"reps\": 8116,\n        \"sets\": 8594,\n        \"orderInRoutine\": 6390\n      }\n    ]\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"st\",\n  \"description\": \"string\",\n  \"category\": \"string\",\n  \"difficulty\": \"MEDIUM\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/routines",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "routines"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"st\",\n  \"description\": \"string\",\n  \"category\": \"string\",\n  \"difficulty\": \"MEDIUM\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/routines",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "routines"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1084,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"category\": \"string\",\n  \"difficulty\": \"EASY\",\n  \"exercises\": [\n    {\n      \"ID\": 7525,\n      \"exercise\": {\n        \"id\": 8882,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"muscle\": \"string\"\n      },\n      \"reps\": 1654,\n      \"sets\": 8046,\n      \"orderInRoutine\": 8598\n    },\n    {\n      \"ID\": 1465,\n      \"exercise\": {\n        \"id\": 1876,\n        \"name\": \"string\",\n        \"description\": \"string\",\n        \"muscle\": \"string\"\n      },\n      \"reps\": 7969,\n      \"sets\": 539,\n      \"orderInRoutine\": 5968\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "exercises",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "get By ID 1",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/exercises/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3128"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/exercises/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "exercises",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3128"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 9033,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"muscle\": \"string\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "delete 1",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/exercises/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3128"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/exercises/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "exercises",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3128"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            },
+            {
+              "name": "update 2",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"muscle\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/exercises/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exercises",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3128"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"muscle\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/exercises/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "exercises",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3128"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 9033,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"muscle\": \"string\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "get All 1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/exercises",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exercises"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/exercises",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exercises"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 8755,\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"muscle\": \"string\"\n  },\n  {\n    \"id\": 485,\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"muscle\": \"string\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "create 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"muscle\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/exercises",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "exercises"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"muscle\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/exercises",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "exercises"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 9033,\n  \"name\": \"string\",\n  \"description\": \"string\",\n  \"muscle\": \"string\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "register",
+          "item": [
+            {
+              "name": "register",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"displayName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"displayName\": \"string\",\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/auth/register",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "auth",
+                        "register"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "logout",
+          "item": [
+            {
+              "name": "logout",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/logout",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "logout"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/auth/logout",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "auth",
+                        "logout"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "login",
+          "item": [
+            {
+              "name": "login",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@mail.com\",\n  \"password\": \"123\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"email\": \"string\",\n  \"password\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/auth/login",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "auth",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ]
+}
