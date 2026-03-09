@@ -93,7 +93,7 @@ I decided to migrate it to:
 
 ----------
 
-#####3. Routines (`routine-controller`)
+#### 3. Routines (`routine-controller`)
 
 -   **GET** `/routines` Lists all available workout routines.
     
@@ -147,7 +147,7 @@ I decided to migrate it to:
 -   **PATCH** `/exercise-trackings/{id}/uncomplete` Resets a completed exercise back to an incomplete state.
 
 ## Database Schema
-![Database Schema](docs/db-schema.png)
+![Database Schema](./docs/db-schema.png)
 ## Project structure
 ```
 src
