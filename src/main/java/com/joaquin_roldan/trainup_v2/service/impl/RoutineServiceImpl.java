@@ -137,12 +137,8 @@ public class RoutineServiceImpl implements RoutineService {
 
     @Override
     @Transactional
-    public void removeExercise(Long routineID, Long routineExerciseID) { // cambiar a query para borrar
-        boolean exists = routineExerciseRepository.existsByIdAndRoutineId(routineExerciseID, routineID);
-
-        if (!exists) throw new ResourceNotFoundException(
-                "Exercise with id '" +routineExerciseID + "' not found or does not belong to routine " + routineID);
-
-        routineExerciseRepository.deleteById(routineExerciseID);
+    public void removeExercise(Long routineID, Long routineExerciseID) {
+        int deleted = routineExerciseRepository.deleteByIdIdAndRoutineId(routineExerciseID, routineID);
+        if (deleted ==0) throw new ResourceNotFoundException("Exercise with id '" +routineExerciseID + "' not found or does not belong to routine " + routineID);
     }
 }
