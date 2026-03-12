@@ -16,7 +16,7 @@ public interface RoutineTrackingRepository extends JpaRepository<RoutineTracking
     int deleteByIdAndUserId(Long id, Long userId);
 
 
-    List<RoutineTrackingDTO> findRoutineTrackingsByUserIdAndStatusIn(Long userId, Collection<WorkoutStatus> statuses);
+    List<RoutineTracking> findRoutineTrackingsByUserIdAndStatusIn(Long userId, Collection<WorkoutStatus> statuses);
 
     List<RoutineTracking> findRoutineTrackingsByUserId(Long userId);
 

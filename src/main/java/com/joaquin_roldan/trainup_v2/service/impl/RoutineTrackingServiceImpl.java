@@ -57,6 +57,6 @@ public class RoutineTrackingServiceImpl implements RoutineTrackingService {
     public List<RoutineTrackingDTO> getRoutinesByUser(Long userId, List<WorkoutStatus> statuses) {
         if (statuses == null || statuses.isEmpty())
             return routineTrackingRepository.findRoutineTrackingsByUserId(userId).stream().map(RoutineTrackingMapper::toDTO).toList();
-        return routineTrackingRepository.findRoutineTrackingsByUserIdAndStatusIn(userId, statuses);
+        return routineTrackingRepository.findRoutineTrackingsByUserIdAndStatusIn(userId, statuses).stream().map(RoutineTrackingMapper::toDTO).toList();
     }
 }
