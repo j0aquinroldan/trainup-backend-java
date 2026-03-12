@@ -11,7 +11,6 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import java.util.TimeZone;
 
 @SpringBootTest
-@Testcontainers
 @Transactional
 public abstract class BaseIntegrationTest {
 
@@ -20,8 +19,11 @@ public abstract class BaseIntegrationTest {
     }
 
     @Container
-    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16")
-            .withReuse(true);
+    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16");
+
+    static {
+        postgres.start();
+    }
 
     @DynamicPropertySource
     static void props(DynamicPropertyRegistry r) {

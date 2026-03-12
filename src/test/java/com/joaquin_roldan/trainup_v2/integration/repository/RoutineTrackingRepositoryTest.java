@@ -1,6 +1,5 @@
 package com.joaquin_roldan.trainup_v2.integration.repository;
 
-import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingDTO;
 import com.joaquin_roldan.trainup_v2.model.*;
 import com.joaquin_roldan.trainup_v2.repository.RoutineRepository;
 import com.joaquin_roldan.trainup_v2.repository.RoutineTrackingRepository;
