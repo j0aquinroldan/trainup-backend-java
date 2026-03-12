@@ -50,7 +50,6 @@ public class User implements UserDetails {
     private LocalDateTime createdAt;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    @Builder.Default
     private Set<RoutineTracking> followedRoutines = new HashSet<>();
 
     @PrePersist

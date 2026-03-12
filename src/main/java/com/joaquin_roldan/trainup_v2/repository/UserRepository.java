@@ -12,12 +12,11 @@ public interface UserRepository extends JpaRepository<User,Long>{
 
     Optional<User> findByEmail(String email);
 
-
     @Query("""
         SELECT u FROM User u
         LEFT JOIN FETCH u.followedRoutines rt
         LEFT JOIN FETCH rt.routine
         WHERE u.id=:id
 """)
-    Optional<User> findByIdWithRoutines(@Param("id") Long id);
+    Optional<User> findWithRoutinesById(@Param("id") Long id);
 }

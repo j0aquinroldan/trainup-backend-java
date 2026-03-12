@@ -77,7 +77,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Override
     public UserProfileDTO currentUser(User user) {
-        User userBD = userRepo.findByIdWithRoutines(user.getId()).orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + user.getId()));
+        User userBD = userRepo.findWithRoutinesById(user.getId()).orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + user.getId()));
         return UserMapper.toProfileDTO(userBD);
     }
 }
