@@ -39,7 +39,7 @@ public class RoutineTrackingRepositoryTest  extends BaseIntegrationTest{
     @Test
     void deleteByIdAndUserId_returns1_whenExists(){
         RoutineTracking routine =savedRoutineTracking();
-        int deleted = routineTrackingRepository.deleteByIdAndUserId(routine.getId(),1L);
+        int deleted = routineTrackingRepository.deleteByIdAndUserId(routine.getId(),routine.getUser().getId());
 
         assertEquals(1, deleted);
     }
