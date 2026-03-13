@@ -1,7 +1,6 @@
 package com.joaquin_roldan.trainup_v2.dtos.user;
 
 import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingMapper;
-import com.joaquin_roldan.trainup_v2.model.Role;
 import com.joaquin_roldan.trainup_v2.model.User;
 import org.springframework.web.util.HtmlUtils;
 
@@ -12,7 +11,6 @@ public class UserMapper {
                 displayName(userDto.displayName())
                 .email(userDto.email())
                 .password(userDto.password())
-                .role(Role.USER)
                 .build();
     }
 

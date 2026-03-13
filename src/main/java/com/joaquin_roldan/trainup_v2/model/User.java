@@ -20,7 +20,6 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-@Builder
 public class User implements UserDetails {
 
     @Id
@@ -42,15 +41,14 @@ public class User implements UserDetails {
 
     @Column(nullable = false)
     @Enumerated(EnumType.STRING)
-    @Builder.Default
-    private Role role = Role.USER;
+    private Role role;
 
     @Column(name="created_at", nullable=false, updatable = false)
     @Setter(AccessLevel.NONE)
     private LocalDateTime createdAt;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-    private Set<RoutineTracking> followedRoutines = new HashSet<>();
+    private Set<RoutineTracking> followedRoutines;
 
     @PrePersist
     protected void onCreate() {
@@ -58,11 +56,13 @@ public class User implements UserDetails {
     }
 
     @Builder
-    public User(String displayName, String email, String password, Role role) {
+    public User(Long id, String displayName, String email, String password) {
+        this.id = id;
         this.displayName = displayName;
         this.email = email;
         this.password = password;
-        this.role = role;
+        this.role = Role.USER;
+        this.followedRoutines = new HashSet<>();
     }
 
     @Override

@@ -1,6 +1,5 @@
 package com.joaquin_roldan.trainup_v2.integration.repository;
 
-import com.joaquin_roldan.trainup_v2.model.Role;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -19,14 +18,15 @@ public class UserRepositoryTest extends BaseIntegrationTest{
 
     @Test
     void existsByEmail_returnsTrue_WhenEmailExists(){
-        userRepository.save(new User("test", "test@test.com", "pass", Role.USER));
+//        userRepository.save(new User("test", "test@test.com", "pass", Role.USER));
+        userRepository.save(User.builder().displayName("test").email("test@test.com").password("pass").build());
 
         assertTrue(userRepository.existsByEmail("test@test.com"));
     }
 
     @Test
     void findByEmail_returnsEntity_WhenEmailExists(){
-        userRepository.save(new User("test", "test@test.com", "pass", Role.USER));
+        userRepository.save(User.builder().displayName("test").email("test@test.com").password("pass").build());
 
         Optional<User> found = userRepository.findByEmail("test@test.com");
 
@@ -37,7 +37,7 @@ public class UserRepositoryTest extends BaseIntegrationTest{
 
     @Test
     void findWithRoutines_ById_returnsEntity_WhenEmailExists(){
-        User user = userRepository.save(new User("test", "test@test.com", "pass", Role.USER));
+        User user = userRepository.save(User.builder().displayName("test").email("test@test.com").password("pass").build());
 
         Optional<User> found = userRepository.findWithRoutinesById(user.getId());
 

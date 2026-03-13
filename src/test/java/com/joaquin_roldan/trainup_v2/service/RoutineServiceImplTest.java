@@ -453,7 +453,7 @@ public class RoutineServiceImplTest {
 
         routineService.removeExercise(1L,1L);
 
-        verify(routineExerciseRepo).deleteById(1L);
+        verify(routineExerciseRepo).deleteByIdIdAndRoutineId(1L,1L);
     }
 
     @Test

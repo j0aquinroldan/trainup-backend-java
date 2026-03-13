@@ -16,10 +16,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
-
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -58,9 +55,6 @@ class AuthServiceImplTest {
                 .displayName("user")
                 .email("user@mail.com")
                 .password("123")
-                .role(Role.USER)
-                .createdAt(LocalDateTime.now())
-                .followedRoutines(Set.of())
                 .build();
     }
 
