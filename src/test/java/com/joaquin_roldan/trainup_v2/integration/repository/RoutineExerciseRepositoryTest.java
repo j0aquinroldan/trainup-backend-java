@@ -1,5 +1,6 @@
 package com.joaquin_roldan.trainup_v2.integration.repository;
 
+import com.joaquin_roldan.trainup_v2.base.BaseContainerTest;
 import com.joaquin_roldan.trainup_v2.model.Difficulty;
 import com.joaquin_roldan.trainup_v2.model.Exercise;
 import com.joaquin_roldan.trainup_v2.model.Routine;
@@ -9,10 +10,14 @@ import com.joaquin_roldan.trainup_v2.repository.RoutineExerciseRepository;
 import com.joaquin_roldan.trainup_v2.repository.RoutineRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class RoutineExerciseRepositoryTest extends BaseIntegrationTest{
+@SpringBootTest
+@Transactional
+public class RoutineExerciseRepositoryTest extends BaseContainerTest{
     @Autowired
     RoutineExerciseRepository routineExerciseRepository;
     @Autowired

@@ -1,5 +1,6 @@
 package com.joaquin_roldan.trainup_v2.integration.repository;
 
+import com.joaquin_roldan.trainup_v2.base.BaseContainerTest;
 import com.joaquin_roldan.trainup_v2.model.*;
 import com.joaquin_roldan.trainup_v2.repository.RoutineRepository;
 import com.joaquin_roldan.trainup_v2.repository.RoutineTrackingRepository;
@@ -8,12 +9,15 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 
-public class RoutineTrackingRepositoryTest  extends BaseIntegrationTest{
+@SpringBootTest
+@Transactional
+public class RoutineTrackingRepositoryTest  extends BaseContainerTest {
 
     @Autowired
     RoutineTrackingRepository routineTrackingRepository;

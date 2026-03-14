@@ -1,17 +1,21 @@
 package com.joaquin_roldan.trainup_v2.integration.repository;
 
+import com.joaquin_roldan.trainup_v2.base.BaseContainerTest;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class UserRepositoryTest extends BaseIntegrationTest{
+@SpringBootTest
+@Transactional
+public class UserRepositoryTest extends BaseContainerTest {
 
     @Autowired
     UserRepository userRepository;

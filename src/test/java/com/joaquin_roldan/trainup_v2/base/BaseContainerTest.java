@@ -1,19 +1,13 @@
-package com.joaquin_roldan.trainup_v2.integration.repository;
+package com.joaquin_roldan.trainup_v2.base;
 
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import org.springframework.transaction.annotation.Transactional;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
 
 import java.util.TimeZone;
 
-@SpringBootTest
-@Transactional
-public abstract class BaseIntegrationTest {
-
+public class BaseContainerTest {
     static {
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
     }
