@@ -23,14 +23,14 @@ public class AuthE2ETest extends BaseE2ETest{
         .when()
                 .post("/api/auth/register")
         .then()
-                .log().all()
                 .statusCode(200)
                 .cookie("auth-token");
     }
 
     @Test
     void login_returns200andAuthTokenCookie_whenCredentialsAreValid(){
-        var request = new LoginRequestDTO("test@test.com", "pass");
+        createUser("login@test.com","login", "pass");
+        var request = new LoginRequestDTO("login@test.com", "pass");
 
         given()
                 .contentType(ContentType.JSON)
@@ -44,7 +44,9 @@ public class AuthE2ETest extends BaseE2ETest{
 
     @Test
     void login_returns401_whenPasswordIsInvalid(){
-        var request = new LoginRequestDTO("test@test.com", "wrong");
+        createUser("login@test.com","login", "pass");
+
+        var request = new LoginRequestDTO("login@test.com", "wrong");
 
         var response = given()
                 .contentType(ContentType.JSON)
@@ -57,15 +59,38 @@ public class AuthE2ETest extends BaseE2ETest{
                 .as(ErrorDTO.class);
 
         assertEquals(401, response.status());
-        assertEquals("AUTH_REQUIRED", response.error());
-        assertEquals("Full authentication is required to access this resource", response.message());
+        assertEquals("AUTH_MISSING", response.error());
+        assertEquals("Invalid username or password", response.message());
+        assertEquals("/api/auth/login", response.path());
+    }
+    @Test
+    void login_returns401_whenEmailIsInvalid(){
+        createUser("login@test.com","login", "pass");
+
+        var request = new LoginRequestDTO("aaaa@test.com", "wrong");
+
+        var response = given()
+                .contentType(ContentType.JSON)
+                .body(request)
+        .when()
+                .post("/api/auth/login")
+        .then()
+                .statusCode(401)
+                .extract()
+                .as(ErrorDTO.class);
+
+        assertEquals(401, response.status());
+        assertEquals("AUTH_MISSING", response.error());
+        assertEquals("Invalid username or password", response.message());
         assertEquals("/api/auth/login", response.path());
     }
 
     @Test
     void logoutTest(){
+        String token = createUserAndLogin("logout@test.com", "logout", "pass");
+
         var response = given()
-                .spec(authSpec)
+                .cookie("auth-token", token)
                 .contentType(ContentType.JSON)
         .when()
                 .post("/api/auth/logout")

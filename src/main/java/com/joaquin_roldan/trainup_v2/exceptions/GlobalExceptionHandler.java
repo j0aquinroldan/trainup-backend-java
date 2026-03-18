@@ -7,6 +7,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -115,6 +117,21 @@ public class GlobalExceptionHandler {
                 "AUTH_REQUIRED",
                 401,
                 "Full authentication is required to access this resource",
+                Instant.now(),
+                HtmlUtils.htmlEscape(request.getRequestURI())
+        );
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(error);
+    }
+
+    @ExceptionHandler({InternalAuthenticationServiceException.class,
+                    BadCredentialsException.class})
+    public ResponseEntity<ErrorDTO> handleInvalidCredentials(RuntimeException e, HttpServletRequest request) {
+        ErrorDTO error = new ErrorDTO(
+                "AUTH_MISSING",
+                401,
+                "Invalid username or password",
                 Instant.now(),
                 HtmlUtils.htmlEscape(request.getRequestURI())
         );
