@@ -105,4 +105,41 @@ public class AuthE2ETest extends BaseE2ETest{
         assertTrue(cookie.getValue().isBlank());
         assertEquals(0, cookie.getMaxAge());
     }
+
+
+    @Test
+    void completeAuthFlow(){
+        var request = new CreateUserDto("auth@test.com", "auth", "pass");
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(request)
+        .when()
+                .post("/api/auth/register")
+        .then()
+                .statusCode(200)
+                .cookie("auth-token");
+
+        var loginRequest = new LoginRequestDTO("auth@test.com", "pass");
+
+        String cookie = given()
+                .contentType(ContentType.JSON)
+                .body(loginRequest)
+        .when()
+                .post("/api/auth/login")
+        .then()
+                .statusCode(200)
+                .cookie("auth-token")
+                .extract()
+                .cookie("auth-token");
+
+
+        given()
+                .contentType(ContentType.JSON)
+                .cookie("auth-token",cookie)
+        .when()
+                .get("/api/users/me")
+        .then()
+                .statusCode(200);
+    }
 }
