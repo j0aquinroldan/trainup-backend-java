@@ -128,7 +128,7 @@ public class GlobalExceptionHandler {
         ErrorDTO error = new ErrorDTO(
                 "INTERNAL_ERROR",
                 500,
-                "An unexpected error ocurred",
+                "An unexpected error occurred",
                 Instant.now(),
                 HtmlUtils.htmlEscape(request.getRequestURI())
         );
