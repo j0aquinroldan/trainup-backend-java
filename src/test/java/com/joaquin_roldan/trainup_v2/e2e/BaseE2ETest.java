@@ -41,7 +41,6 @@ public class BaseE2ETest extends BaseContainerTest {
 
         userRepository.deleteAll();
         userRepository.save(User.builder().displayName("test").email("test@test.com").password(passwordEncoder.encode("pass")).build());
-//        userService.createUser(new CreateUserDto("test@test.com", "test", "pass"));
 
         var token = given()
                 .contentType(ContentType.JSON)

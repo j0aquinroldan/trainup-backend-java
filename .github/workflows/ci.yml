@@ -14,7 +14,7 @@ jobs:
       DB_PORT: 5432
       DB_USER: postgres
       DB_PASSWORD: postgres
-      JWT_KEY: test-jwt-secret-key-for-ci-only-with-more-than32-chars
+      JWT_KEY: dGVzdC1qd3Qtc2VjcmV0LWtleS1mb3ItY2ktb25seS13aXRoLW1vcmUtdGhhbjMyLWNoYXJz
       SPRING_PROFILES_ACTIVE: test
 
     steps:
