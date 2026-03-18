@@ -14,7 +14,8 @@ jobs:
       DB_PORT: 5432
       DB_USER: postgres
       DB_PASSWORD: postgres
-      JWT_KEY: test-jwt-secret-key-for-ci-only
+      JWT_KEY: test-jwt-secret-key-for-ci-only-with-more-than32-chars
+      SPRING_PROFILES_ACTIVE: test
 
     steps:
       - name: Checkout
@@ -31,7 +32,13 @@ jobs:
         run: docker compose up -d postgres
 
       - name: Wait PostgreSQL
-        run: sleep 10
+        run: |
+          echo "Waiting PostgreSQL..."
+          for i in {1..30}; do
+            docker compose exec -T postgres pg_isready -U postgres && break
+            echo "Try $i/30..."
+            sleep 2
+          done
 
       - name: Give execute permission to mvnw
         run: chmod +x mvnw

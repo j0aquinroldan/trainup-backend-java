@@ -5,11 +5,12 @@ import com.joaquin_roldan.trainup_v2.dtos.user.LoginRequestDTO;
 import com.joaquin_roldan.trainup_v2.exceptions.ErrorDTO;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.Test;
-
+import org.springframework.test.context.ActiveProfiles;
 import static io.restassured.RestAssured.given;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@ActiveProfiles("test")
 public class AuthE2ETest extends BaseE2ETest{
 
     @Test
