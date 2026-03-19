@@ -4,6 +4,8 @@ package com.joaquin_roldan.trainup_v2.e2e;
 import com.joaquin_roldan.trainup_v2.base.BaseContainerTest;
 import com.joaquin_roldan.trainup_v2.dtos.user.LoginRequestDTO;
 import com.joaquin_roldan.trainup_v2.model.User;
+import com.joaquin_roldan.trainup_v2.repository.RoutineRepository;
+import com.joaquin_roldan.trainup_v2.repository.RoutineTrackingRepository;
 import com.joaquin_roldan.trainup_v2.repository.UserRepository;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
@@ -11,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static io.restassured.RestAssured.given;
@@ -25,13 +28,24 @@ public class BaseE2ETest extends BaseContainerTest {
     protected UserRepository userRepository;
 
     @Autowired
+    protected RoutineRepository routineRepository;
+
+    @Autowired
+    protected RoutineTrackingRepository routineTrackingRepository;
+
+    @Autowired
     protected PasswordEncoder passwordEncoder;
+
+    @Autowired
+    JdbcTemplate jdbcTemplate;
 
     @BeforeEach
     void setUp() {
         RestAssured.baseURI = "http://localhost";
         RestAssured.port = port;
 
+        routineTrackingRepository.deleteAll();
+        routineRepository.deleteAll();
         userRepository.deleteAll();
     }
 
@@ -56,5 +70,20 @@ public class BaseE2ETest extends BaseContainerTest {
                 .password(passwordEncoder.encode(pass))
                 .build());
     }
+
+    protected void createAdmin() {
+        jdbcTemplate.execute("""
+            INSERT INTO users (id, display_name, email, password, role, created_at)
+            VALUES (
+                nextval('users_seq'),
+                'admin',
+                'admin@test.com',
+                '$2a$12$.E2XcSSJ4Yh4c2b3yFziV.essPccuFsr2yU5Urk3YPvxtEdjlPV9K',
+                'ADMIN',
+                NOW()
+            )
+        """);
+    }
+
 
 }
