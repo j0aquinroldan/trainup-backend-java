@@ -32,7 +32,6 @@ public class UserController {
 
     @GetMapping("/me")
     public ResponseEntity<UserProfileDTO> getCurrentUser(@AuthenticationPrincipal User user){
-//        return ResponseEntity.ok(userService.getByID(user.getId()));
         return ResponseEntity.ok(userService.currentUser(user));
     }
 }
