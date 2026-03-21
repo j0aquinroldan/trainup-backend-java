@@ -59,7 +59,7 @@ public class AuthE2ETest extends BaseE2ETest{
                 .as(ErrorDTO.class);
 
         assertEquals(401, response.status());
-        assertEquals("AUTH_MISSING", response.error());
+        assertEquals("INVALID_CREDENTIALS", response.error());
         assertEquals("Invalid username or password", response.message());
         assertEquals("/api/auth/login", response.path());
     }
@@ -80,7 +80,7 @@ public class AuthE2ETest extends BaseE2ETest{
                 .as(ErrorDTO.class);
 
         assertEquals(401, response.status());
-        assertEquals("AUTH_MISSING", response.error());
+        assertEquals("INVALID_CREDENTIALS", response.error());
         assertEquals("Invalid username or password", response.message());
         assertEquals("/api/auth/login", response.path());
     }
