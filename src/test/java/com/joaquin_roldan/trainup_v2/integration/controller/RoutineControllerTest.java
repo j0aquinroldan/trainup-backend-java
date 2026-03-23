@@ -24,9 +24,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -222,5 +222,44 @@ public class RoutineControllerTest {
     void  removeExercise_returns204_whenAuthenticated() throws Exception {
         mockMvc.perform(delete("/routines/1/exercises/1"))
                 .andExpect(status().isNoContent());
+    }
+
+
+    @Test
+    @WithMockUser(authorities = "ADMIN")
+    void  removeExercise_returns405_whenNotSupportedHttpMethodIsSent() throws Exception {
+
+        mockMvc.perform(post("/routines/1/exercises/1"))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(jsonPath("$.error").value("METHOD_NOT_ALLOWED"))
+                .andExpect(jsonPath("$.status").value(405))
+                .andExpect(jsonPath("$.message").value("Request method 'POST' is not supported"))
+                .andExpect(jsonPath("$.path").value("/routines/1/exercises/1"));
+    }
+
+    @Test
+    @WithMockUser(authorities = "ADMIN")
+    void  removeExercise_returns400_whenTypeMismatchOnParam() throws Exception {
+
+        mockMvc.perform(delete("/routines/aaa/exercises/1"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("BAD_REQUEST"))
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message").value("Error on param 'id'. Type mismatch"))
+                .andExpect(jsonPath("$.path").value("/routines/aaa/exercises/1"));
+    }
+
+    @Test
+    @WithMockUser(authorities = "ADMIN")
+    void  removeExercise_returns500_whenUnknownError() throws Exception {
+        doThrow(new RuntimeException("error")).when(routineService).removeExercise(1L,1L);
+
+        mockMvc.perform(delete("/routines/1/exercises/1")
+                        .with(csrf()))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.error").value("INTERNAL_ERROR"))
+                .andExpect(jsonPath("$.status").value(500))
+                .andExpect(jsonPath("$.message").value("An unexpected error occurred"))
+                .andExpect(jsonPath("$.path").value("/routines/1/exercises/1"));
     }
 }
