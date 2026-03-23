@@ -24,8 +24,7 @@ import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -164,5 +163,44 @@ public class UserControllerTest {
     void  getCurrentUser_returns401_whenNotAuthenticated() throws Exception {
         mockMvc.perform(get("/users/me"))
                 .andExpect(status().isUnauthorized());
+    }
+
+
+    @Test
+    @WithMockUser(authorities = "USER")
+    void  getUser_returns405_whenNotSupportedHttpMethodIsSent() throws Exception {
+
+        mockMvc.perform(delete("/users/1")
+                        .with(csrf()))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(jsonPath("$.error").value("METHOD_NOT_ALLOWED"))
+                .andExpect(jsonPath("$.status").value(405))
+                .andExpect(jsonPath("$.message").value("Request method 'DELETE' is not supported"))
+                .andExpect(jsonPath("$.path").value("/users/1"));
+    }
+
+    @Test
+    @WithMockUser(authorities = "USER")
+    void  getUser_returns400_whenTypeMismatchOnParam() throws Exception {
+
+        mockMvc.perform(get("/users/f"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("BAD_REQUEST"))
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message").value("Error on param 'id'. Type mismatch"))
+                .andExpect(jsonPath("$.path").value("/users/f"));
+    }
+
+    @Test
+    @WithMockUser(authorities = "USER")
+    void  getUser_returns500_whenUnknownError() throws Exception {
+        when(userService.getByID(1L)).thenThrow(new RuntimeException("error"));
+
+        mockMvc.perform(get("/users/1"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.error").value("INTERNAL_ERROR"))
+                .andExpect(jsonPath("$.status").value(500))
+                .andExpect(jsonPath("$.message").value("An unexpected error occurred"))
+                .andExpect(jsonPath("$.path").value("/users/1"));
     }
 }
