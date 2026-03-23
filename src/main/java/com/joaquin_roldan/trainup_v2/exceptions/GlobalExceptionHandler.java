@@ -10,9 +10,11 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.util.HtmlUtils;
 
 import java.time.Instant;
@@ -77,6 +79,34 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
 
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorDTO> handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException e, HttpServletRequest request){
+        ErrorDTO error = new ErrorDTO(
+                "BAD_REQUEST",
+                400,
+                "Error on param '" + e.getName() + "'. Type mismatch",
+                Instant.now(),
+                HtmlUtils.htmlEscape(request.getRequestURI())
+        );
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(error);
+    }
+
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<ErrorDTO> handleMethodArgumentTypeMismatchException(HttpRequestMethodNotSupportedException e, HttpServletRequest request){
+        ErrorDTO error = new ErrorDTO(
+                "METHOD_NOT_ALLOWED",
+                405,
+                e.getMessage(),
+                Instant.now(),
+                HtmlUtils.htmlEscape(request.getRequestURI())
+        );
+        return ResponseEntity
+                .status(HttpStatus.METHOD_NOT_ALLOWED)
+                .body(error);
+    }
+
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorDTO> handleAccessDenied(AccessDeniedException e, HttpServletRequest request) {
         ErrorDTO error = new ErrorDTO(
@@ -117,8 +147,7 @@ public class GlobalExceptionHandler {
         ErrorDTO error = new ErrorDTO(
                 "INTERNAL_ERROR",
                 500,
-//                "An unexpected error occurred",
-                e.getMessage(),
+                "An unexpected error occurred",
                 Instant.now(),
                 HtmlUtils.htmlEscape(request.getRequestURI())
         );
