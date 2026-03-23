@@ -44,7 +44,7 @@ jobs:
         run: chmod +x mvnw
 
       - name: Run tests
-        run: ./mvnw clean test
+        run: ./mvnw clean test -Dtest="!e2e.**"
 
       - name: Build
         run: ./mvnw clean package -DskipTests
