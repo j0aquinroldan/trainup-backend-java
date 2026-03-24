@@ -87,7 +87,7 @@ public class AuthIntegrationTest extends BaseIntegrationTest {
 
     @Test
     void logoutTest(){
-        String token = createUserAndLogin("logout@test.com", "logout", "pass");
+        String token = register("logout@test.com", "logout", "pass");
 
         var response = given()
                 .cookie("auth-token", token)

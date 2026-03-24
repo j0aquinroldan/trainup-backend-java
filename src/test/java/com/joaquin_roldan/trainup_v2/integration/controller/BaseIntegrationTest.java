@@ -2,6 +2,7 @@ package com.joaquin_roldan.trainup_v2.integration.controller;
 
 
 import com.joaquin_roldan.trainup_v2.base.BaseContainerTest;
+import com.joaquin_roldan.trainup_v2.dtos.user.CreateUserDto;
 import com.joaquin_roldan.trainup_v2.dtos.user.LoginRequestDTO;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.repository.RoutineRepository;
@@ -49,14 +50,13 @@ public class BaseIntegrationTest extends BaseContainerTest {
         userRepository.deleteAll();
     }
 
-    protected String createUserAndLogin(String email,String username, String pass){
-        createUser(email, username, pass);
+    protected String register(String email, String username, String pass){
 
         return given()
                 .contentType(ContentType.JSON)
-                .body(new LoginRequestDTO(email, pass))
+                .body(new CreateUserDto(email,username, pass))
                 .when()
-                .post("/api/auth/login")
+                .post("/api/auth/register")
                 .then()
                 .statusCode(200)
                 .extract()
@@ -69,6 +69,22 @@ public class BaseIntegrationTest extends BaseContainerTest {
                 .email(email)
                 .password(passwordEncoder.encode(pass))
                 .build());
+    }
+
+
+    protected String login(String email, String password) {
+        var loginRequest = new LoginRequestDTO(email, password);
+
+        return given()
+                .contentType(ContentType.JSON)
+                .body(loginRequest)
+                .when()
+                .post("/api/auth/login")
+                .then()
+                .statusCode(200)
+                .cookie("auth-token")
+                .extract()
+                .cookie("auth-token");
     }
 
     protected void createAdmin() {

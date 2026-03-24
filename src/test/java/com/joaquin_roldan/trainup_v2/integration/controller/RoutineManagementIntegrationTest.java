@@ -2,7 +2,6 @@ package com.joaquin_roldan.trainup_v2.integration.controller;
 
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineRequest;
-import com.joaquin_roldan.trainup_v2.dtos.user.LoginRequestDTO;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
 import com.joaquin_roldan.trainup_v2.model.Difficulty;
 import io.restassured.http.ContentType;
@@ -26,18 +25,7 @@ public class RoutineManagementIntegrationTest extends BaseIntegrationTest {
     void adminShouldCreateRoutine(){
         RoutineRequest request = new RoutineRequest("test","desc","cat", Difficulty.EASY);
 
-        var loginRequest = new LoginRequestDTO("admin@test.com", "pass");
-
-        String cookie = given()
-                .contentType(ContentType.JSON)
-                .body(loginRequest)
-                .when()
-                .post("/api/auth/login")
-                .then()
-                .statusCode(200)
-                .cookie("auth-token")
-                .extract()
-                .cookie("auth-token");
+        String cookie = login("admin@test.com", "pass");
 
         given()
                 .contentType(ContentType.JSON)
@@ -53,23 +41,12 @@ public class RoutineManagementIntegrationTest extends BaseIntegrationTest {
     void userFollow(){
         RoutineRequest request = new RoutineRequest("test","desc","cat", Difficulty.EASY);
 
-        var loginRequest = new LoginRequestDTO("admin@test.com", "pass");
-
-        String cookie = given()
-                .contentType(ContentType.JSON)
-                .body(loginRequest)
-                .when()
-                .post("/api/auth/login")
-                .then()
-                .statusCode(200)
-                .cookie("auth-token")
-                .extract()
-                .cookie("auth-token");
+        String adminToken = login("admin@test.com", "pass");
 
         RoutineDTO routineDTO =
                 given()
                 .contentType(ContentType.JSON)
-                .cookie("auth-token", cookie)
+                .cookie("auth-token", adminToken)
                 .body(request)
         .when()
                 .post("/api/routines")
@@ -78,14 +55,12 @@ public class RoutineManagementIntegrationTest extends BaseIntegrationTest {
                 .extract()
                 .as(RoutineDTO.class);
 
-
-        String token = createUserAndLogin("user@test.com","user", "pass");
+        String userToken = register("user@test.com","user", "pass");
 
         UserDTO userDTO=
                 given()
                         .contentType(ContentType.JSON)
-                        .cookie("auth-token", cookie)
-                        .body(request)
+                        .cookie("auth-token", userToken)
                         .when()
                         .get("/api/users/me")
                         .then()
@@ -94,7 +69,7 @@ public class RoutineManagementIntegrationTest extends BaseIntegrationTest {
                         .as(UserDTO.class);
 
         given()
-                .cookie("auth-token", token)
+                .cookie("auth-token", userToken)
             .when()
                 .post(String.format("/api/users/%d/routines/%d",userDTO.id(), routineDTO.id()))
             .then()
