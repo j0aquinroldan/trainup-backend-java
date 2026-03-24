@@ -10,13 +10,13 @@ import com.joaquin_roldan.trainup_v2.repository.RoutineExerciseRepository;
 import com.joaquin_roldan.trainup_v2.repository.RoutineRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@SpringBootTest
-@Transactional
+@DataJpaTest
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 public class RoutineExerciseRepositoryTest extends BaseContainerTest{
     @Autowired
     RoutineExerciseRepository routineExerciseRepository;
