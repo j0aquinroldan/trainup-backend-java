@@ -1,4 +1,4 @@
-package com.joaquin_roldan.trainup_v2.e2e;
+package com.joaquin_roldan.trainup_v2.integration.controller;
 
 
 import com.joaquin_roldan.trainup_v2.base.BaseContainerTest;
@@ -20,7 +20,7 @@ import static io.restassured.RestAssured.given;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-public class BaseE2ETest extends BaseContainerTest {
+public class BaseIntegrationTest extends BaseContainerTest {
     @LocalServerPort
     protected int port;
 

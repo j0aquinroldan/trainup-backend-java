@@ -1,4 +1,4 @@
-package com.joaquin_roldan.trainup_v2.e2e;
+package com.joaquin_roldan.trainup_v2.integration.controller;
 
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineRequest;
@@ -13,7 +13,7 @@ import org.springframework.test.context.ActiveProfiles;
 import static io.restassured.RestAssured.given;
 
 @ActiveProfiles("test")
-public class RoutineManagementE2ETest extends BaseE2ETest{
+public class RoutineManagementIntegrationTest extends BaseIntegrationTest {
 
     @Override
     @BeforeEach
