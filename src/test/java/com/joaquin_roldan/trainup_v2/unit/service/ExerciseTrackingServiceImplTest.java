@@ -1,8 +1,9 @@
-package com.joaquin_roldan.trainup_v2.service;
+package com.joaquin_roldan.trainup_v2.unit.service;
 
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.ExerciseTracking;
 import com.joaquin_roldan.trainup_v2.repository.ExerciseTrackingRepository;
+import com.joaquin_roldan.trainup_v2.service.RoutineTrackingService;
 import com.joaquin_roldan.trainup_v2.service.impl.ExerciseTrackingServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

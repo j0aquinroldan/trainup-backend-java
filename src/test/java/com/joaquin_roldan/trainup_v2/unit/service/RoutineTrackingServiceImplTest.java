@@ -1,11 +1,12 @@
-package com.joaquin_roldan.trainup_v2.service;
+package com.joaquin_roldan.trainup_v2.unit.service;
 
 import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingDTO;
 import com.joaquin_roldan.trainup_v2.exceptions.DuplicateElementException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.*;
 import com.joaquin_roldan.trainup_v2.repository.RoutineTrackingRepository;
-import com.joaquin_roldan.trainup_v2.repository.UserRepository;
+import com.joaquin_roldan.trainup_v2.service.RoutineService;
+import com.joaquin_roldan.trainup_v2.service.UserService;
 import com.joaquin_roldan.trainup_v2.service.impl.RoutineTrackingServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

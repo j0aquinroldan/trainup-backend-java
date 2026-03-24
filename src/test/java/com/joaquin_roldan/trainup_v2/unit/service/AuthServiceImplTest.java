@@ -1,4 +1,4 @@
-package com.joaquin_roldan.trainup_v2.service;
+package com.joaquin_roldan.trainup_v2.unit.service;
 
 import com.joaquin_roldan.trainup_v2.dtos.user.CreateUserDto;
 import com.joaquin_roldan.trainup_v2.dtos.user.LoginRequestDTO;
@@ -6,6 +6,8 @@ import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
 import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
 import com.joaquin_roldan.trainup_v2.model.Role;
 import com.joaquin_roldan.trainup_v2.model.User;
+import com.joaquin_roldan.trainup_v2.service.TokenService;
+import com.joaquin_roldan.trainup_v2.service.UserService;
 import com.joaquin_roldan.trainup_v2.service.impl.AuthServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

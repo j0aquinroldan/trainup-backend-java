@@ -1,4 +1,4 @@
-package com.joaquin_roldan.trainup_v2.service;
+package com.joaquin_roldan.trainup_v2.unit.service;
 
 import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
 import com.joaquin_roldan.trainup_v2.exceptions.MissingTokenException;
