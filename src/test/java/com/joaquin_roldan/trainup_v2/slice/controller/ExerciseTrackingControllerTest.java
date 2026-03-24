@@ -1,4 +1,4 @@
-package com.joaquin_roldan.trainup_v2.integration.controller;
+package com.joaquin_roldan.trainup_v2.slice.controller;
 
 import com.joaquin_roldan.trainup_v2.config.SecurityConfig;
 import com.joaquin_roldan.trainup_v2.controller.ExerciseTrackingController;
