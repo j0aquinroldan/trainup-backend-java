@@ -2,37 +2,39 @@
 
 ![CI/CD](https://github.com/j0aquinroldan/trainup-backend-java/workflows/CI/badge.svg)
 ![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.9-brightgreen)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-brightgreen)
 
 
 > REST API for fitness routine tracking and progress monitoring with JWT authentication.
 
 ##  About
+Trainup lets users follow workout routines, track their completions and monitor their training history.
 This project is a complete reimplementation in Java + PostgreSQL  of a concept that was originally conceived and developed in Kotlin + MongoDB for my university.
 I decided to migrate it to:
-	- Align myself with a more in-demand stack 
-	- Learn more about relational databases
-	- Implement testing and CI/CD pipelines
+
+- Align myself with a more in-demand stack 
+- Learn more about relational databases
+- Implement testing and CI/CD pipelines
 	
 ##  Features
 
 -  **Authentication & Authorization**
-  - JWT-based authentication
-  - Role-based access control (USER, ADMIN)
+  	- JWT-based authentication
+ 	- Role-based access control (USER, ADMIN)
   
 -  **Routine Management**
-  - Create and manage workout routines
-  - Add exercises to routines with sets/reps
-  - Follow/unfollow routines
+  	- Create and manage workout routines
+  	- Add exercises to routines with sets/reps
+  	- Follow/unfollow routines
   
 -  **Progress Tracking**
-  - Track routine completions
-  - Mark exercises as completed
-  - View workout history
+  	- Track routine completions
+  	- Mark exercises as completed
+  	- View workout history
   
 -  **Quality Assurance**
-  - ~100% unit test coverage on services
-  - CI/CD pipeline with GitHub Actions
+  	- ~100% unit test coverage on services
+  	- CI/CD pipeline with GitHub Actions
 
 ## Tech Stack
 
@@ -46,6 +48,8 @@ I decided to migrate it to:
 **Testing:**
 - JUnit 5
 - Mockito
+- MockMVC
+- TestContainers
 - ~100% service coverage
 
 **DevOps:**
@@ -60,26 +64,30 @@ I decided to migrate it to:
 
 ## Quick start
 - **Clone repository** -  `git clone https://github.com/j0aquinroldan/trainup-backend-java.git`
-- **Configure environment:** `cp .env.example .env`
-- **run DB** `docker compose up`
+- **Configure environment:** - `cp .env.example .env`
+- **run DB** - `docker compose up`
 - **run application** - `mvn spring-boot:run`
 - **run tests** - `.\mvnw test`
 
 
 ## API Endpoints
-#### Base URL
+### Base URL
 
 `http://localhost:8080/api`
 
+### Documentation
+***Postman Collection***
 
-#### Postman Collection
 Full API documentation and testing available via Postman: 
 [Download Collection](./postman/trainup-v2.postman_collection.json)
 Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 
+***Swagger documentation***
+
+http://localhost:8080/swagger-ui.html
 
 
-#### 1. Authentication (`auth-controller`)
+### 1. Authentication (`auth-controller`)
 
 -   **POST** `/auth/register` Registers a new user account in the system.
     
@@ -90,7 +98,7 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 
 
 
-#### 2. User Management (`user-controller`)
+### 2. User Management (`user-controller`)
 
 -   **GET** `/users/me` Retrieves the profile information of the currently authenticated user.
     
@@ -101,7 +109,7 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 
 
 
-#### 3. Routines (`routine-controller`)
+### 3. Routines (`routine-controller`)
 
 -   **GET** `/routines` Lists all available workout routines.
     
@@ -122,7 +130,7 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 
 
 
-#### 4. Exercises (`exercise-controller`)
+### 4. Exercises (`exercise-controller`)
 
 -   **GET** `/exercises` Lists all exercises available in the master database.
     
@@ -137,7 +145,7 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 
 
 
-#### 5. Routine Tracking (`routine-tracking-controller`)
+### 5. Routine Tracking (`routine-tracking-controller`)
 
 -   **GET** `/users/{userId}/routines` Returns the routines being followed by a specific user. Can be filtered by status: `PENDING`, `IN_PROGRESS`, or `COMPLETED`.
     
@@ -148,7 +156,7 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 
 
 
-#### 6. Exercise Tracking (`exercise-tracking-controller`)
+### 6. Exercise Tracking (`exercise-tracking-controller`)
 
 -   **PATCH** `/exercise-trackings/{id}/complete` Marks a specific exercise within an active routine tracking as finished.
     
@@ -159,34 +167,43 @@ Import into Postman and set `baseUrl` variable to `http://localhost:8080`
 ## Project structure
 ```
 src
-├── main
-│   ├── java
-│   │   └── com.joaquin_roldan.trainup_v2
-│   │       ├── config
-│   │       ├── controller
-│   │       ├── dtos
-│   │       │   ├── exercise
-│   │       │   ├── routine
-│   │       │   ├── routineExercise
-│   │       │   ├── routineTracking
-│   │       │   └── user
-│   │       ├── exceptions
-│   │       ├── filters
-│   │       ├── model
-│   │       ├── repository
-│   │       └── service
-│   │           └── impl
-│   └── resources
-│       ├── static
-│       └── templates
-└── test
-    └── java
-        └── com.joaquin_roldan.trainup_v2
-            └── service
+├───main
+│   ├───java
+│   │   └───com
+│   │       └───joaquin_roldan
+│   │           └───trainup_v2
+│   │               ├───config
+│   │               ├───controller
+│   │               ├───dtos
+│   │               │   ├───exercise
+│   │               │   ├───routine
+│   │               │   ├───routineExercise
+│   │               │   ├───routineTracking
+│   │               │   └───user
+│   │               ├───exceptions
+│   │               ├───filters
+│   │               ├───model
+│   │               ├───repository
+│   │               └───service
+│   │                   └───impl
+│   └───resources
+│       ├───static
+│       └───templates
+└───test
+    └───java
+        └───com
+            └───joaquin_roldan
+                └───trainup_v2
+                    ├───base
+                    ├───e2e
+                    ├───integration
+                    │   ├───controller
+                    │   └───repository
+                    └───service
 ```
 ## Testing
 **Current:** 
--- Unit tests: 100% service layer coverage (JUnit 5, Mockito) 
-**In progress:** 
--- Integration tests with Testcontainers 
--- E2E tests for critical flows
+* Unit tests: 100% service layer coverage (JUnit 5, Mockito) 
+* Integration test: repositories layer (Testcontainers, PostgreSQL)
+* Controller tests (slice tests): HTTP testing, JWT auth, validations and status codes (MockMvc + `@WebMvcTest`)
+* E2E: register/login flows and routine creation and following flows.
