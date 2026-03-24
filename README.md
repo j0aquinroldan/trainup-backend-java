@@ -199,11 +199,14 @@ src
                     ├───integration
                     │   ├───controller
                     │   └───repository
-                    └───service
+                    ├───slice
+                    │   └───controller
+                    └───unit
+                        └───service
 ```
 ## Testing
 **Current:** 
-* Unit tests: 100% service layer coverage (JUnit 5, Mockito) 
-* Integration test: repositories layer (Testcontainers, PostgreSQL)
-* Controller tests (slice tests): HTTP testing, JWT auth, validations and status codes (MockMvc + `@WebMvcTest`)
-* E2E: register/login flows and routine creation and following flows.
+- **Unit tests** — full service layer coverage with JUnit 5 and Mockito, including happy path and error cases
+- **Slice tests** — controller layer tested in isolation with `@WebMvcTest` and MockMvc, covering input validations, JWT authentication and HTTP status codes
+- **Integration tests** — repository layer tested against a real PostgreSQL instance via Testcontainers, and full-stack endpoint tests with RestAssured
+- **E2E tests** — multi-step flows tested against a real server (register → authenticate → access protected resources)
