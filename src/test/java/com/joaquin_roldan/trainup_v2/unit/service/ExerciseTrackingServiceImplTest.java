@@ -50,13 +50,14 @@ public class ExerciseTrackingServiceImplTest {
 
     @Test
     void complete_marksExerciseTrackingAsCompleted(){
-        ExerciseTracking exerciseTracking = mock(ExerciseTracking.class);
-        when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.of(getExerciseTracking(1L)));
+        ExerciseTracking exerciseTracking = getExerciseTracking(1L);
+        exerciseTracking.setCompleted(false);
+        when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.of(exerciseTracking));
 //        exerciseTrackingService.complete(1L,1L);
 
         assertDoesNotThrow(() -> exerciseTrackingService.complete(1L,1L));
         verify(exerciseTrackingRepository, times(1)).findById(1L);
-        verify(exerciseTracking, times(1)).setCompleted(true);
+        assertTrue(exerciseTracking.isCompleted());
         verify(routineTrackingService, times(1)).updateStatus(any());
     }
 
@@ -72,19 +73,20 @@ public class ExerciseTrackingServiceImplTest {
     void uncomplete_throwsIllegalArgumentException_whenUserIsNotOwner(){
         when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.of(getExerciseTracking(2L)));
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, ()-> exerciseTrackingService.uncomplete(1L,1L));
-        assertEquals("User does not have permission to complete this exercise", ex.getMessage());
+        assertEquals("User does not have permission to uncomplete this exercise", ex.getMessage());
         verifyNoInteractions(routineTrackingService);
     }
 
     @Test
     void uncomplete_marksExerciseTrackingAsUncompleted(){
-        ExerciseTracking exerciseTracking = mock(ExerciseTracking.class);
-        when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.of(getExerciseTracking(1L)));
+        ExerciseTracking exerciseTracking = getExerciseTracking(1L);
+        exerciseTracking.setCompleted(true);
+        when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.of(exerciseTracking));
 //        exerciseTrackingService.uncomplete(1L,1L);
 
         assertDoesNotThrow(() -> exerciseTrackingService.uncomplete(1L,1L));
         verify(exerciseTrackingRepository, times(1)).findById(1L);
-        verify(exerciseTracking, times(1)).setCompleted(false);
+        assertFalse(exerciseTracking.isCompleted());
         verify(routineTrackingService, times(1)).updateStatus(any());
     }
 
