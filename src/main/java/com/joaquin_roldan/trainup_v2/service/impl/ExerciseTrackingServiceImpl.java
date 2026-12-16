@@ -18,16 +18,22 @@ public class ExerciseTrackingServiceImpl implements ExerciseTrackingService {
 
     @Override
     @Transactional
-    public void complete(Long id) {
+    public void complete(Long id, Long userId) {
         ExerciseTracking exerciseTracking = getExerciseTracking(id);
+        if (!exerciseTracking.getRoutineTracking().getUser().getId().equals(userId)) {
+            throw new IllegalArgumentException("User does not have permission to complete this exercise");
+        }
         exerciseTracking.setCompleted(true);
         routineTrackingService.updateStatus(exerciseTracking.getRoutineTracking());
     }
 
     @Override
     @Transactional
-    public void uncomplete(Long id) {
+    public void uncomplete(Long id, Long userId) {
         ExerciseTracking exerciseTracking = getExerciseTracking(id);
+        if (!exerciseTracking.getRoutineTracking().getUser().getId().equals(userId)) {
+            throw new IllegalArgumentException("User does not have permission to uncomplete this exercise");
+        }
         exerciseTracking.setCompleted(false);
         routineTrackingService.updateStatus(exerciseTracking.getRoutineTracking());
     }

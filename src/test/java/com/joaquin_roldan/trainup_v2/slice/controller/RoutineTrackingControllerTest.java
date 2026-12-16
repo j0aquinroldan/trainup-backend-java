@@ -5,6 +5,7 @@ import com.joaquin_roldan.trainup_v2.controller.RoutineTrackingController;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingDTO;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
+import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.model.WorkoutStatus;
 import com.joaquin_roldan.trainup_v2.service.RoutineTrackingService;
 import com.joaquin_roldan.trainup_v2.service.TokenService;
@@ -13,6 +14,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -21,6 +24,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.Mockito.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -38,9 +42,18 @@ public class RoutineTrackingControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
+    private Authentication getAuth() {
+        User user = User.builder().id(1L).build();
+        return new UsernamePasswordAuthenticationToken(
+                user,
+                null,
+                List.of()
+        );
+    }
+
     @Test
     void  followRoutine_returns401_whenNotAuthenticated() throws Exception {
-        mockMvc.perform(post("/users/1/routines/1"))
+        mockMvc.perform(post("/users/routines/1"))
                 .andExpect(status().isUnauthorized());
     }
 
@@ -50,7 +63,8 @@ public class RoutineTrackingControllerTest {
         RoutineTrackingDTO dto = new RoutineTrackingDTO(1L, mock(RoutineDTO.class), LocalDateTime.now(), null, WorkoutStatus.PENDING);
         when(routineTrackingService.create(1L,1L)).thenReturn(dto);
 
-        mockMvc.perform(post("/users/1/routines/1"))
+        mockMvc.perform(post("/users/routines/1")
+                .with(authentication(getAuth())))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(1L));
     }
@@ -60,7 +74,8 @@ public class RoutineTrackingControllerTest {
     void followRoutine_returns404_whenUserNotFound() throws Exception {
         when(routineTrackingService.create(1L,1L)).thenThrow(new ResourceNotFoundException("User not found with id: 1" ));
 
-        mockMvc.perform(post("/users/1/routines/1"))
+        mockMvc.perform(post("/users/routines/1")
+                        .with(authentication(getAuth())))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("NOT_FOUND"))
                 .andExpect(jsonPath("$.status").value(404));
@@ -71,7 +86,8 @@ public class RoutineTrackingControllerTest {
     void  unFollowRoutine_returns204_() throws Exception {
         doNothing().when(routineTrackingService).remove(1L,1L);
 
-        mockMvc.perform(delete("/users/1/routines/1"))
+        mockMvc.perform(delete("/users/routines/1")
+                .with(authentication(getAuth())))
                 .andExpect(status().isNoContent());
     }
 
@@ -81,8 +97,20 @@ public class RoutineTrackingControllerTest {
         doThrow( new ResourceNotFoundException("Routine with id '1' not found or is not followed by user 1"))
                 .when(routineTrackingService).remove(1L,1L);
 
-        mockMvc.perform(delete("/users/1/routines/1"))
+        mockMvc.perform(delete("/users/routines/1")
+                .with(authentication(getAuth())))
                 .andExpect(status().isNotFound());
+    }
+    @Test
+    @WithMockUser(authorities = "USER")
+    void  unFollowRoutine_returns400_whenTypeMismatchOnParam() throws Exception {
+        mockMvc.perform(delete("/users/routines/f")
+                .with(authentication(getAuth())))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("BAD_REQUEST"))
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message").value("Error on param 'trackingId'. Type mismatch"))
+                .andExpect(jsonPath("$.path").value("/users/routines/f"));
     }
 
     @Test
@@ -90,7 +118,8 @@ public class RoutineTrackingControllerTest {
     void  getRoutineTrackings_returns200_whenUserExistsAndStatusesIsNull() throws Exception {
         when(routineTrackingService.getRoutinesByUser(1L,null)).thenReturn(List.of());
 
-        mockMvc.perform(get("/users/1/routines"))
+        mockMvc.perform(get("/users/routines")
+                .with(authentication(getAuth())))
                 .andExpect(status().isOk());
     }
 
@@ -99,24 +128,13 @@ public class RoutineTrackingControllerTest {
     void  getRoutineTrackings_returns405_whenNotSupportedHttpMethodIsSent() throws Exception {
         when(routineTrackingService.getRoutinesByUser(1L,null)).thenReturn(List.of());
 
-        mockMvc.perform(delete("/users/1/routines"))
+        mockMvc.perform(delete("/users/routines")
+                .with(authentication(getAuth())))
                 .andExpect(status().isMethodNotAllowed())
                 .andExpect(jsonPath("$.error").value("METHOD_NOT_ALLOWED"))
                 .andExpect(jsonPath("$.status").value(405))
                 .andExpect(jsonPath("$.message").value("Request method 'DELETE' is not supported"))
-                .andExpect(jsonPath("$.path").value("/users/1/routines"));
-    }
-
-    @Test
-    @WithMockUser(authorities = "USER")
-    void  getRoutineTrackings_returns400_whenTypeMismatchOnParam() throws Exception {
-
-        mockMvc.perform(get("/users/f/routines"))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("BAD_REQUEST"))
-                .andExpect(jsonPath("$.status").value(400))
-                .andExpect(jsonPath("$.message").value("Error on param 'userId'. Type mismatch"))
-                .andExpect(jsonPath("$.path").value("/users/f/routines"));
+                .andExpect(jsonPath("$.path").value("/users/routines"));
     }
 
     @Test
@@ -124,11 +142,11 @@ public class RoutineTrackingControllerTest {
     void  getRoutineTrackings_returns500_whenUnknownError() throws Exception {
         when(routineTrackingService.getRoutinesByUser(1L,null)).thenThrow(new RuntimeException("error"));
 
-        mockMvc.perform(get("/users/1/routines"))
+        mockMvc.perform(get("/users/routines"))
                 .andExpect(status().isInternalServerError())
                 .andExpect(jsonPath("$.error").value("INTERNAL_ERROR"))
                 .andExpect(jsonPath("$.status").value(500))
                 .andExpect(jsonPath("$.message").value("An unexpected error occurred"))
-                .andExpect(jsonPath("$.path").value("/users/1/routines"));
+                .andExpect(jsonPath("$.path").value("/users/routines"));
     }
 }
