@@ -3,6 +3,7 @@ package com.joaquin_roldan.trainup_v2.integration.controller;
 import com.joaquin_roldan.trainup_v2.model.Difficulty;
 import com.joaquin_roldan.trainup_v2.model.Exercise;
 import com.joaquin_roldan.trainup_v2.model.ExerciseTracking;
+import com.joaquin_roldan.trainup_v2.model.Role;
 import com.joaquin_roldan.trainup_v2.model.Routine;
 import com.joaquin_roldan.trainup_v2.model.RoutineExercise;
 import com.joaquin_roldan.trainup_v2.model.RoutineTracking;
@@ -10,6 +11,7 @@ import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.model.WorkoutStatus;
 import com.joaquin_roldan.trainup_v2.repository.ExerciseRepository;
 import com.joaquin_roldan.trainup_v2.repository.ExerciseTrackingRepository;
+import io.restassured.http.ContentType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -153,6 +155,63 @@ public class AuthorizationIntegrationTest extends BaseIntegrationTest {
                 .statusCode(404)
                 .body("status", equalTo(404))
                 .body("error", equalTo("NOT_FOUND"));
+    }
+
+    @Test
+    void updateMe_keepsUserRole_whenRequestContainsAdminRole(){
+        User user = userRepository.findByEmail("other@test.com").orElseThrow();
+        assertEquals(Role.USER, user.getRole());
+
+        given()
+                .contentType(ContentType.JSON)
+                .cookie("auth-token", otherUserToken)
+                .body("""
+                        {
+                            "displayName": "edited",
+                            "role": "ADMIN"
+                        }
+                        """)
+        .when()
+                .patch("/api/users/me")
+        .then()
+                .statusCode(200)
+                .body("displayName", equalTo("edited"))
+                .body("role", equalTo("USER"));
+
+        User persisted = userRepository.findById(user.getId()).orElseThrow();
+        assertEquals("edited", persisted.getDisplayName());
+        assertEquals(Role.USER, persisted.getRole());
+    }
+
+    @Test
+    void getRoutineTrackings_returns401_whenCookieIsMissing(){
+        given()
+        .when()
+                .get("/api/users/routines")
+        .then()
+                .statusCode(401)
+                .body("status", equalTo(401))
+                .body("error", equalTo("UNAUTHENTICATED"))
+                .body("path", equalTo("/api/users/routines"));
+    }
+
+    @Test
+    void completeExercise_returns401_whenCookieIsMissing(){
+        ExerciseTracking tracking = createExerciseTracking(false);
+        String path = String.format("/api/exercise-trackings/%d/complete", tracking.getId());
+
+        given()
+        .when()
+                .patch(path)
+        .then()
+                .statusCode(401)
+                .body("status", equalTo(401))
+                .body("error", equalTo("UNAUTHENTICATED"))
+                .body("path", equalTo(path));
+
+        assertFalse(exerciseTrackingRepository.findById(tracking.getId()).orElseThrow().isCompleted());
+        assertEquals(WorkoutStatus.PENDING, routineTrackingRepository
+                .findById(tracking.getRoutineTracking().getId()).orElseThrow().getStatus());
     }
 
     private Routine createRoutine(){

@@ -14,9 +14,12 @@ import com.joaquin_roldan.trainup_v2.service.RoutineService;
 import com.joaquin_roldan.trainup_v2.service.TokenService;
 import com.joaquin_roldan.trainup_v2.service.UserService;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -48,7 +51,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "USER")
-    void  create_returns403_whenRoleIsUser() throws Exception {
+    void create_returns403_whenRoleIsUser() throws Exception {
         RoutineRequest request = new RoutineRequest("test", "test", "test",
                 Difficulty.EASY);
         mockMvc.perform(post("/routines")
@@ -58,14 +61,14 @@ public class RoutineControllerTest {
     }
 
     @Test
-    void  create_returns401_whenNotAuthenticated() throws Exception {
+    void create_returns401_whenNotAuthenticated() throws Exception {
         mockMvc.perform(post("/routines"))
                 .andExpect(status().isUnauthorized());
     }
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  create_returns200_whenRoleIsAdminAndRequestIsValid() throws Exception {
+    void create_returns200_whenRoleIsAdminAndRequestIsValid() throws Exception {
         RoutineDTO routineDTO = new RoutineDTO(1L, "test", "test", "test",
                 Difficulty.EASY, List.of());
         RoutineRequest request = new RoutineRequest("test", "test", "test",
@@ -83,7 +86,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  create_returns400_whenRequestIsInvalid() throws Exception {
+    void create_returns400_whenRequestIsInvalid() throws Exception {
         RoutineRequest request = new RoutineRequest("", "", "",
                 Difficulty.EASY);
 
@@ -98,7 +101,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "USER")
-    void  getAll_returns200_whenAuthenticated() throws Exception {
+    void getAll_returns200_whenAuthenticated() throws Exception {
         RoutineDTO routineDTO = new RoutineDTO(1L, "test1", "desc1", "cat1", Difficulty.EASY, List.of());
         when(routineService.getAll()).thenReturn(List.of(routineDTO));
 
@@ -110,7 +113,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "USER")
-    void  getByID_returns200_whenAuthenticated() throws Exception {
+    void getByID_returns200_whenAuthenticated() throws Exception {
         RoutineDTO routineDTO = new RoutineDTO(1L, "test1", "desc1", "cat1", Difficulty.EASY, List.of());
         when(routineService.getByID(1L)).thenReturn(routineDTO);
         mockMvc.perform(get("/routines/1"))
@@ -122,14 +125,41 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  delete_returns204_whenAuthenticated() throws Exception {
+    void delete_returns204_whenAuthenticated() throws Exception {
         mockMvc.perform(delete("/routines/1"))
                 .andExpect(status().isNoContent());
     }
 
     @Test
+    @WithMockUser(authorities = "USER")
+    void delete_returns403_whenRoleIsUser() throws Exception {
+        mockMvc.perform(delete("/routines/1"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("FORBIDDEN"))
+                .andExpect(jsonPath("$.status").value(403));
+
+        verifyNoInteractions(routineService);
+    }
+
+    @Test
+    @WithMockUser(authorities = "USER")
+    void update_returns403_whenRoleIsUser() throws Exception {
+        RoutineRequest request = new RoutineRequest("edited", "edited", "edited",
+                Difficulty.EASY);
+
+        mockMvc.perform(patch("/routines/1")
+                        .contentType(APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("FORBIDDEN"))
+                .andExpect(jsonPath("$.status").value(403));
+
+        verifyNoInteractions(routineService);
+    }
+
+    @Test
     @WithMockUser(authorities = "ADMIN")
-    void  update_returns200_whenAuthenticated() throws Exception {
+    void update_returns200_whenAuthenticated() throws Exception {
         RoutineRequest request = new RoutineRequest("edited", "edited", "edited",
                 Difficulty.EASY);
         RoutineDTO routineDTO = new RoutineDTO(1L, "edited", "edited", "edited",
@@ -148,7 +178,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  update_returns400_whenRequestIsInvalid() throws Exception {
+    void update_returns400_whenRequestIsInvalid() throws Exception {
         RoutineRequest request = new RoutineRequest("", "", "",
                 Difficulty.EASY);
 
@@ -161,9 +191,34 @@ public class RoutineControllerTest {
                 .andExpect(jsonPath("$.path").value("/routines/1"));
     }
 
+    @ParameterizedTest
+    @CsvSource({
+            "POST, /routines/1/exercises",
+            "PATCH, /routines/1/exercises/1",
+            "DELETE, /routines/1/exercises/1"
+    })
+    @WithMockUser(authorities = "USER")
+    void modifyExercises_returns403_whenRoleIsUser(String method, String path) throws Exception {
+        var request = request(HttpMethod.valueOf(method), path);
+        if ("POST".equals(method)) {
+            var body = new CreateRoutineExerciseRequest(1L, 1,1,1);
+            request.contentType(APPLICATION_JSON).content(objectMapper.writeValueAsString(body));
+        } else if ("PATCH".equals(method)) {
+            var body = new UpdateRoutineExerciseRequest(2,2,2);
+            request.contentType(APPLICATION_JSON).content(objectMapper.writeValueAsString(body));
+        }
+
+        mockMvc.perform(request)
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("FORBIDDEN"))
+                .andExpect(jsonPath("$.status").value(403));
+
+        verifyNoInteractions(routineService);
+    }
+
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  addExercise_returns201_whenAuthenticated() throws Exception {
+    void addExercise_returns201_whenAuthenticated() throws Exception {
         CreateRoutineExerciseRequest request = new CreateRoutineExerciseRequest(1L, 1,1,1);
         RoutineDTO routineDTO = new RoutineDTO(1L, "test", "test", "test",
                 Difficulty.EASY, List.of());
@@ -178,7 +233,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  addExercise_returns400_whenRequestIsInvalid() throws Exception {
+    void addExercise_returns400_whenRequestIsInvalid() throws Exception {
         CreateRoutineExerciseRequest request = new CreateRoutineExerciseRequest(1L, 0,0,0);
 
         mockMvc.perform(post("/routines/1/exercises")
@@ -192,7 +247,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  updateExercise_returns200_whenAuthenticated() throws Exception {
+    void updateExercise_returns200_whenAuthenticated() throws Exception {
         UpdateRoutineExerciseRequest request = new UpdateRoutineExerciseRequest(2,2,2);
         RoutineExerciseDTO dto = new RoutineExerciseDTO(1L, mock(ExerciseDTO.class),2,2,2);
         when(routineService.updateExercise(1L,1L, request)).thenReturn(dto);
@@ -205,7 +260,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  updateExercise_returns400_whenRequestIsInvalid() throws Exception {
+    void updateExercise_returns400_whenRequestIsInvalid() throws Exception {
         UpdateRoutineExerciseRequest request = new UpdateRoutineExerciseRequest(0,0,0);
 
         mockMvc.perform(patch("/routines/1/exercises/1")
@@ -219,7 +274,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  removeExercise_returns204_whenAuthenticated() throws Exception {
+    void removeExercise_returns204_whenAuthenticated() throws Exception {
         mockMvc.perform(delete("/routines/1/exercises/1"))
                 .andExpect(status().isNoContent());
     }
@@ -227,7 +282,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  removeExercise_returns405_whenNotSupportedHttpMethodIsSent() throws Exception {
+    void removeExercise_returns405_whenNotSupportedHttpMethodIsSent() throws Exception {
 
         mockMvc.perform(post("/routines/1/exercises/1"))
                 .andExpect(status().isMethodNotAllowed())
@@ -239,7 +294,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  removeExercise_returns400_whenTypeMismatchOnParam() throws Exception {
+    void removeExercise_returns400_whenTypeMismatchOnParam() throws Exception {
 
         mockMvc.perform(delete("/routines/aaa/exercises/1"))
                 .andExpect(status().isBadRequest())
@@ -251,7 +306,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  removeExercise_returns500_whenUnknownError() throws Exception {
+    void removeExercise_returns500_whenUnknownError() throws Exception {
         doThrow(new RuntimeException("error")).when(routineService).removeExercise(1L,1L);
 
         mockMvc.perform(delete("/routines/1/exercises/1")

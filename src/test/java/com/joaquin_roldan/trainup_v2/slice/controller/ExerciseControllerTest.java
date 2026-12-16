@@ -10,9 +10,12 @@ import com.joaquin_roldan.trainup_v2.service.ExerciseService;
 import com.joaquin_roldan.trainup_v2.service.TokenService;
 import com.joaquin_roldan.trainup_v2.service.UserService;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -20,6 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -127,6 +131,24 @@ public class ExerciseControllerTest {
     void  delete_returns204_whenAuthenticated() throws Exception {
         mockMvc.perform(delete("/exercises/1"))
                 .andExpect(status().isNoContent());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"PATCH", "DELETE"})
+    @WithMockUser(authorities = "USER")
+    void  modify_returns403_whenRoleIsUser(String method) throws Exception {
+        var request = request(HttpMethod.valueOf(method), "/exercises/1");
+        if ("PATCH".equals(method)) {
+            var body = new ExerciseRequest("test", "test", "test");
+            request.contentType(APPLICATION_JSON).content(objectMapper.writeValueAsString(body));
+        }
+
+        mockMvc.perform(request)
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error").value("FORBIDDEN"))
+                .andExpect(jsonPath("$.status").value(403));
+
+        verifyNoInteractions(exerciseService);
     }
 
     @Test
