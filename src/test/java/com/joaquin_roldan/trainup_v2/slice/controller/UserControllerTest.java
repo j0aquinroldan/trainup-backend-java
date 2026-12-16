@@ -13,7 +13,6 @@ import com.joaquin_roldan.trainup_v2.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -39,36 +38,6 @@ public class UserControllerTest {
     private MockMvc mockMvc;
     @Autowired
     private ObjectMapper objectMapper;
-
-    @Test
-    @WithMockUser(roles = "USER")
-    void  getUser() throws Exception {
-        UserDTO userDTO = new UserDTO(1L,"test","test@test.com", Role.USER, List.of());
-        when(userService.getByID(1L)).thenReturn(userDTO);
-
-        mockMvc.perform(get("/users/1"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.email").value(userDTO.email()));
-    }
-
-    @Test
-    @WithMockUser(roles = "USER")
-    void  getUser_returns404_whenUserNotFound() throws Exception {
-        when(userService.getByID(1L)).thenThrow(new ResourceNotFoundException("User not found with id: 1"));
-
-        mockMvc.perform(get("/users/1"))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.error").value("NOT_FOUND"))
-                .andExpect(jsonPath("$.status").value(404))
-                .andExpect(jsonPath("$.message").value("User not found with id: 1"))
-                .andExpect(jsonPath("$.path").value("/users/1"));
-    }
-
-    @Test
-    void  getUser_returns401_whenNotAuthenticated() throws Exception {
-        mockMvc.perform(get("/users/1"))
-                .andExpect(status().isUnauthorized());
-    }
 
     @Test
     void update_returns401_whenNotAuthenticated( ) throws Exception {
@@ -109,7 +78,7 @@ public class UserControllerTest {
                 .andExpect(jsonPath("$.error").value("BAD_REQUEST"))
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value("email: must be a well-formed email address"))
-                .andExpect(jsonPath("$.path").value("/users/me"));;
+                .andExpect(jsonPath("$.path").value("/users/me"));
     }
 
     @Test
@@ -126,7 +95,7 @@ public class UserControllerTest {
                 .andExpect(jsonPath("$.error").value("BAD_REQUEST"))
                 .andExpect(jsonPath("$.status").value(400))
                 .andExpect(jsonPath("$.message").value("displayName: size must be between 2 and 100"))
-                .andExpect(jsonPath("$.path").value("/users/me"));;
+                .andExpect(jsonPath("$.path").value("/users/me"));
     }
 
     @Test
@@ -166,41 +135,4 @@ public class UserControllerTest {
     }
 
 
-    @Test
-    @WithMockUser(authorities = "USER")
-    void  getUser_returns405_whenNotSupportedHttpMethodIsSent() throws Exception {
-
-        mockMvc.perform(delete("/users/1")
-                        .with(csrf()))
-                .andExpect(status().isMethodNotAllowed())
-                .andExpect(jsonPath("$.error").value("METHOD_NOT_ALLOWED"))
-                .andExpect(jsonPath("$.status").value(405))
-                .andExpect(jsonPath("$.message").value("Request method 'DELETE' is not supported"))
-                .andExpect(jsonPath("$.path").value("/users/1"));
-    }
-
-    @Test
-    @WithMockUser(authorities = "USER")
-    void  getUser_returns400_whenTypeMismatchOnParam() throws Exception {
-
-        mockMvc.perform(get("/users/f"))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.error").value("BAD_REQUEST"))
-                .andExpect(jsonPath("$.status").value(400))
-                .andExpect(jsonPath("$.message").value("Error on param 'id'. Type mismatch"))
-                .andExpect(jsonPath("$.path").value("/users/f"));
-    }
-
-    @Test
-    @WithMockUser(authorities = "USER")
-    void  getUser_returns500_whenUnknownError() throws Exception {
-        when(userService.getByID(1L)).thenThrow(new RuntimeException("error"));
-
-        mockMvc.perform(get("/users/1"))
-                .andExpect(status().isInternalServerError())
-                .andExpect(jsonPath("$.error").value("INTERNAL_ERROR"))
-                .andExpect(jsonPath("$.status").value(500))
-                .andExpect(jsonPath("$.message").value("An unexpected error occurred"))
-                .andExpect(jsonPath("$.path").value("/users/1"));
-    }
 }

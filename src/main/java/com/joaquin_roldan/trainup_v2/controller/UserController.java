@@ -18,11 +18,14 @@ public class UserController {
 
     private final UserService userService;
 
-    @GetMapping("/{id}")
-    public ResponseEntity<UserDTO> getUser(@PathVariable Long id){
-        UserDTO user = userService.getByID(id);
-        return ResponseEntity.ok(user);
-    }
+    /**
+        returns a dto with the user information, must be changed to return less information before making it public
+    */
+//    @GetMapping("/{id}")
+//    public ResponseEntity<UserDTO> getUser(@PathVariable Long id){
+//        UserDTO user = userService.getByID(id);
+//        return ResponseEntity.ok(user);
+//    }
 
     @PatchMapping("/me")
     public ResponseEntity<UserDTO> update(@AuthenticationPrincipal User user, @Valid  @RequestBody UpdateUserRequest userRequest){
