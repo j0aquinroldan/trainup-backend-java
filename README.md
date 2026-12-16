@@ -69,6 +69,7 @@ I decided to migrate it to:
 - **run application** - `mvn spring-boot:run`
 - **run tests** - `.\mvnw test`
 
+After copying `.env.example` to `.env`, configure `CORS_ALLOWED_ORIGIN` with the frontend origin allowed to access the API (for example, `http://localhost:5173`).
 
 ## API Endpoints
 ### Base URL
