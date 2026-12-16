@@ -13,6 +13,7 @@ import com.joaquin_roldan.trainup_v2.service.RoutineService;
 import com.joaquin_roldan.trainup_v2.service.RoutineTrackingService;
 import com.joaquin_roldan.trainup_v2.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,7 +45,12 @@ public class RoutineTrackingServiceImpl implements RoutineTrackingService {
     @Override
     public void remove(Long id, Long userID) {
         int deleted = routineTrackingRepository.deleteByIdAndUserId(id, userID);
-        if (deleted == 0) throw new ResourceNotFoundException("Routine with id '" +id  + "' not found or is not followed by user " + userID);
+        if (deleted == 0) {
+            if (routineTrackingRepository.existsById(id)) {
+                throw new AccessDeniedException("User does not have permission to unfollow this routine");
+            }
+            throw new ResourceNotFoundException("Routine with id '" +id  + "' not found or is not followed by user " + userID);
+        }
     }
 
     @Override

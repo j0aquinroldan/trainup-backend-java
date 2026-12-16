@@ -12,6 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.access.AccessDeniedException;
 
 import java.util.Optional;
 
@@ -41,9 +42,9 @@ public class ExerciseTrackingServiceImplTest {
     }
 
     @Test
-    void complete_throwsIllegalArgumentException_whenUserIsNotOwner(){
+    void complete_throwsAccessDeniedException_whenUserIsNotOwner(){
         when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.of(getExerciseTracking(2L)));
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, ()-> exerciseTrackingService.complete(1L,1L));
+        AccessDeniedException ex = assertThrows(AccessDeniedException.class, ()-> exerciseTrackingService.complete(1L,1L));
         assertEquals("User does not have permission to complete this exercise", ex.getMessage());
         verifyNoInteractions(routineTrackingService);
     }
@@ -70,9 +71,9 @@ public class ExerciseTrackingServiceImplTest {
     }
 
     @Test
-    void uncomplete_throwsIllegalArgumentException_whenUserIsNotOwner(){
+    void uncomplete_throwsAccessDeniedException_whenUserIsNotOwner(){
         when(exerciseTrackingRepository.findById(1L)).thenReturn(Optional.of(getExerciseTracking(2L)));
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, ()-> exerciseTrackingService.uncomplete(1L,1L));
+        AccessDeniedException ex = assertThrows(AccessDeniedException.class, ()-> exerciseTrackingService.uncomplete(1L,1L));
         assertEquals("User does not have permission to uncomplete this exercise", ex.getMessage());
         verifyNoInteractions(routineTrackingService);
     }
