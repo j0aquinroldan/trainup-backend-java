@@ -7,6 +7,7 @@ import com.joaquin_roldan.trainup_v2.dtos.routineExercise.CreateRoutineExerciseR
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.RoutineExerciseDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineExercise.UpdateRoutineExerciseRequest;
 import com.joaquin_roldan.trainup_v2.service.RoutineService;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -51,6 +52,7 @@ public class RoutineController {
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Archive a routine, preserving existing user trackings")
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id){
         routineService.delete(id);

@@ -4,8 +4,10 @@ import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseDTO;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseRequest;
 import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
+import com.joaquin_roldan.trainup_v2.exceptions.ResourceInUseException;
 import com.joaquin_roldan.trainup_v2.model.Exercise;
 import com.joaquin_roldan.trainup_v2.repository.ExerciseRepository;
+import com.joaquin_roldan.trainup_v2.repository.RoutineExerciseRepository;
 import com.joaquin_roldan.trainup_v2.service.impl.ExerciseServiceImpl;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,6 +27,9 @@ public class ExerciseServiceImplTest {
 
     @Mock
     private ExerciseRepository exerciseRepo;
+
+    @Mock
+    private RoutineExerciseRepository routineExerciseRepository;
 
     @InjectMocks
     private ExerciseServiceImpl exerciseService;
@@ -62,38 +67,38 @@ public class ExerciseServiceImplTest {
     @Test
     void getByID_shouldReturnExercise_WhenIDExists(){
         Exercise mockExercise = Exercise.builder().id(1L).name("exercise1").description( "exercise for biceps").muscle("biceps").build();
-        when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockExercise));
         ExerciseDTO result = exerciseService.getByID(1L);
 
         assertNotNull(result);
         assertEquals("exercise1", result.name());
-        verify(exerciseRepo, times(1)).findById(1L);
+        verify(exerciseRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
     }
 
     @Test
     void getByID_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
-        when(exerciseRepo.findById(1L)).thenReturn(Optional.empty());
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
 
         ResourceNotFoundException exception = assertThrows(
                 ResourceNotFoundException.class,
                 ()-> exerciseService.getByID(1L));
 
         assertEquals("Exercise not found with id: 1", exception.getMessage());
-        verify(exerciseRepo, times(1)).findById(1L);
+        verify(exerciseRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
     }
 
     @Test
     void getAll_shouldReturnListOfExerciseDTO(){
         Exercise mockExercise = Exercise.builder().id(1L).name("exercise1").description( "exercise for biceps").muscle("biceps").build();
 
-        when(exerciseRepo.findAll()).thenReturn(List.of(mockExercise));
+        when(exerciseRepo.findAllByDeletedAtIsNull()).thenReturn(List.of(mockExercise));
 
         List<ExerciseDTO> result = exerciseService.getAll();
 
         assertNotNull(result);
         assertEquals(1, result.size());
         assertEquals("exercise1", result.get(0).name());
-        verify(exerciseRepo, times(1)).findAll();
+        verify(exerciseRepo, times(1)).findAllByDeletedAtIsNull();
     }
 
     @Test
@@ -101,7 +106,7 @@ public class ExerciseServiceImplTest {
         Exercise mockExercise = Exercise.builder().id(1L).name("old name").description( "old desc").muscle("old muscle").build();
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().name("new name").build();
 
-        when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockExercise));
         when(exerciseRepo.saveAndFlush(any(Exercise.class))).thenReturn(mockExercise);
 
         exerciseService.update(1L, exerciseRequest);
@@ -110,7 +115,7 @@ public class ExerciseServiceImplTest {
         assertEquals("new name", mockExercise.getName());
         assertEquals("old desc", mockExercise.getDescription());
         assertEquals("old muscle", mockExercise.getMuscle());
-        verify(exerciseRepo, times(1)).findById(1L);
+        verify(exerciseRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(exerciseRepo, times(1)).saveAndFlush(mockExercise);
     }
 
@@ -119,7 +124,7 @@ public class ExerciseServiceImplTest {
         Exercise mockExercise = Exercise.builder().id(1L).name("same name").description( "old desc").muscle("old muscle").build();
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().name("same name").build();
 
-        when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockExercise));
         when(exerciseRepo.saveAndFlush(any(Exercise.class))).thenReturn(mockExercise);
 
         exerciseService.update(1L, exerciseRequest);
@@ -128,7 +133,7 @@ public class ExerciseServiceImplTest {
         assertEquals("same name", mockExercise.getName());
         assertEquals("old desc", mockExercise.getDescription());
         assertEquals("old muscle", mockExercise.getMuscle());
-        verify(exerciseRepo, times(1)).findById(1L);
+        verify(exerciseRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(exerciseRepo, times(1)).saveAndFlush(mockExercise);
     }
 
@@ -138,14 +143,14 @@ public class ExerciseServiceImplTest {
         Exercise mockExercise = Exercise.builder().build();
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().name("new name").build();
 
-        when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockExercise));
         when(exerciseRepo.saveAndFlush(any())).thenThrow(DataIntegrityViolationException.class);
 
         DuplicateFieldException ex = assertThrows( DuplicateFieldException.class ,
                 ()->  exerciseService.update(1L, exerciseRequest));
 
         assertEquals("Name 'new name' already in use", ex.getMessage());
-        verify(exerciseRepo, times(1)).findById(1L);
+        verify(exerciseRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(exerciseRepo, times(1)).saveAndFlush(any());
     }
 
@@ -154,7 +159,7 @@ public class ExerciseServiceImplTest {
         Exercise mockExercise = Exercise.builder().id(1L).name("old name").description( "old desc").muscle("old muscle").build();
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().description("new desc").build();
 
-        when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockExercise));
         when(exerciseRepo.saveAndFlush(any(Exercise.class))).thenReturn(mockExercise);
 
         exerciseService.update(1L, exerciseRequest);
@@ -163,7 +168,7 @@ public class ExerciseServiceImplTest {
         assertEquals("old name", mockExercise.getName());
         assertEquals("new desc", mockExercise.getDescription());
         assertEquals("old muscle", mockExercise.getMuscle());
-        verify(exerciseRepo, times(1)).findById(1L);
+        verify(exerciseRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(exerciseRepo, times(1)).saveAndFlush(mockExercise);
     }
 
@@ -172,7 +177,7 @@ public class ExerciseServiceImplTest {
         Exercise mockExercise = Exercise.builder().id(1L).name("old name").description( "old desc").muscle("old muscle").build();
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().muscle("new muscle").build();
 
-        when(exerciseRepo.findById(1L)).thenReturn(Optional.ofNullable(mockExercise));
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockExercise));
         when(exerciseRepo.saveAndFlush(any(Exercise.class))).thenReturn(mockExercise);
 
         exerciseService.update(1L, exerciseRequest);
@@ -181,7 +186,7 @@ public class ExerciseServiceImplTest {
         assertEquals("old name", mockExercise.getName());
         assertEquals("old desc", mockExercise.getDescription());
         assertEquals("new muscle", mockExercise.getMuscle());
-        verify(exerciseRepo, times(1)).findById(1L);
+        verify(exerciseRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(exerciseRepo, times(1)).saveAndFlush(mockExercise);
     }
 
@@ -189,7 +194,7 @@ public class ExerciseServiceImplTest {
     void update_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().build();
 
-        when(exerciseRepo.findById(1L)).thenReturn(Optional.empty());
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
 
         ResourceNotFoundException ex = assertThrows(
                 ResourceNotFoundException.class,
@@ -202,15 +207,31 @@ public class ExerciseServiceImplTest {
 
 
     @Test
-    void delete_shouldDeleteExercise_WhenIdExists(){
-        when(exerciseRepo.existsById(1L)).thenReturn(true);
+    void delete_shouldArchiveExercise_WhenNoActiveRoutineUsesIt(){
+        Exercise exercise = Exercise.builder().id(1L).build();
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.of(exercise));
         exerciseService.delete(1L);
-        verify(exerciseRepo, times(1)).deleteById(1L);
+        assertNotNull(exercise.getDeletedAt());
+        verify(exerciseRepo).save(exercise);
+        verify(exerciseRepo, never()).deleteById(any());
+    }
+
+    @Test
+    void delete_shouldRejectExercise_WhenAnActiveRoutineUsesIt(){
+        Exercise exercise = Exercise.builder().id(1L).build();
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.of(exercise));
+        when(routineExerciseRepository.existsByExerciseIdAndRoutineDeletedAtIsNull(1L)).thenReturn(true);
+
+        assertThrows(ResourceInUseException.class, () -> exerciseService.delete(1L));
+
+        assertNull(exercise.getDeletedAt());
+        verify(exerciseRepo, never()).save(any());
+        verify(exerciseRepo, never()).deleteById(any());
     }
 
     @Test
     void delete_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
-        when(exerciseRepo.existsById(1L)).thenReturn(false);
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
         ResourceNotFoundException ex = assertThrows(ResourceNotFoundException.class,
                 ()-> exerciseService.delete(1L));
 

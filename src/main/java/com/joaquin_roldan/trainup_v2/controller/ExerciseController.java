@@ -3,6 +3,7 @@ package com.joaquin_roldan.trainup_v2.controller;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseRequest;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseDTO;
 import com.joaquin_roldan.trainup_v2.service.ExerciseService;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -47,6 +48,7 @@ public class ExerciseController {
     }
 
     @DeleteMapping("/{id}")
+    @Operation(summary = "Archive an exercise (409 if used by an active routine)")
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable Long id){
         exerciseService.delete(id);

@@ -4,15 +4,18 @@ import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseMapper;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseRequest;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseDTO;
 import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
+import com.joaquin_roldan.trainup_v2.exceptions.ResourceInUseException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
 import com.joaquin_roldan.trainup_v2.model.Exercise;
 import com.joaquin_roldan.trainup_v2.repository.ExerciseRepository;
+import com.joaquin_roldan.trainup_v2.repository.RoutineExerciseRepository;
 import com.joaquin_roldan.trainup_v2.service.ExerciseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -21,6 +24,7 @@ import java.util.List;
 public class ExerciseServiceImpl implements ExerciseService {
 
     private final ExerciseRepository exerciseRepo;
+    private final RoutineExerciseRepository routineExerciseRepository;
 
     @Override
     @Transactional
@@ -41,12 +45,12 @@ public class ExerciseServiceImpl implements ExerciseService {
     }
 
     private Exercise findByID(Long id){
-        return exerciseRepo.findById(id).orElseThrow(()->new ResourceNotFoundException("Exercise not found with id: " + id));
+        return exerciseRepo.findByIdAndDeletedAtIsNull(id).orElseThrow(()->new ResourceNotFoundException("Exercise not found with id: " + id));
     }
 
     @Override
     public List<ExerciseDTO> getAll() {
-        return exerciseRepo.findAll().stream().map(ExerciseMapper::toDTO).toList();
+        return exerciseRepo.findAllByDeletedAtIsNull().stream().map(ExerciseMapper::toDTO).toList();
     }
 
     @Override
@@ -79,7 +83,11 @@ public class ExerciseServiceImpl implements ExerciseService {
     @Override
     @Transactional
     public void delete(Long id) {
-        if (!exerciseRepo.existsById(id)) throw new ResourceNotFoundException("Exercise not found with id: " + id);
-        exerciseRepo.deleteById(id);
+        Exercise exercise = findByID(id);
+        if (routineExerciseRepository.existsByExerciseIdAndRoutineDeletedAtIsNull(id)) {
+            throw new ResourceInUseException("Exercise is used by an active routine. Remove it from all active routines or archive those routines first");
+        }
+        exercise.setDeletedAt(Instant.now());
+        exerciseRepo.save(exercise);
     }
 }

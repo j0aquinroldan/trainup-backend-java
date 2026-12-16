@@ -4,6 +4,7 @@ package com.joaquin_roldan.trainup_v2.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,6 +32,9 @@ public class Routine {
     private String category;
     @Enumerated(EnumType.STRING)
     private Difficulty difficulty;
+
+    @Column(name = "deleted_at")
+    private Instant deletedAt;
 
     @OneToMany(mappedBy = "routine", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("orderInRoutine ASC")

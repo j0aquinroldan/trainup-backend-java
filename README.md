@@ -36,6 +36,15 @@ I decided to migrate it to:
   	- ~100% unit test coverage on services
   	- CI/CD pipeline with GitHub Actions
 
+## Archiving routines and exercises
+
+- `DELETE /api/routines/{id}` and `DELETE /api/exercises/{id}` require `ADMIN` and archive the resource (`204`) by setting nullable `deleted_at` to the current UTC instant.
+- Archived resources disappear from the catalog and return `404` on direct lookup, editing, or a repeated delete. Archived routines cannot receive new follows or changes to their exercises.
+- Existing follows remain available through `GET /api/users/routines`, including routine exercises and progress. Archiving preserves all tracking and routine-exercise relationships.
+- Archiving an exercise returns `409 RESOURCE_IN_USE` while any active routine uses it. Remove those relationships or archive all those routines first. References from archived routines do not block archiving the exercise.
+- Archived exercises cannot be added to routines. Names remain reserved by the existing unique constraints.
+- Hibernate's configured `ddl-auto=update` adds nullable `deleted_at` columns to `routines` and `exercises`; existing rows remain active (`NULL`).
+
 ## Tech Stack
 
 **Backend:**

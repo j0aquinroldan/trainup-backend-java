@@ -23,6 +23,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -48,7 +49,7 @@ public class RoutineServiceImpl implements RoutineService {
 
     @Override
     public List<RoutineDTO> getAll() { //implementar paginado despues
-        return routineRepo.findAll().stream().map(RoutineMapper::toDTO).toList();
+        return routineRepo.findAllByDeletedAtIsNull().stream().map(RoutineMapper::toDTO).toList();
     }
 
     @Override
@@ -59,7 +60,7 @@ public class RoutineServiceImpl implements RoutineService {
 
     @Override
     public Routine findEntityByID(Long id) {
-        return routineRepo.findById(id).orElseThrow(() -> new ResourceNotFoundException("Routine not found with id: " + id));
+        return routineRepo.findByIdAndDeletedAtIsNull(id).orElseThrow(() -> new ResourceNotFoundException("Routine not found with id: " + id));
     }
 
     @Override
@@ -90,8 +91,9 @@ public class RoutineServiceImpl implements RoutineService {
     @Override
     @Transactional
     public void delete(Long id) {
-        if (!routineRepo.existsById(id)) throw new ResourceNotFoundException("Routine not found with id: " + id);
-        routineRepo.deleteById(id);
+        Routine routine = findEntityByID(id);
+        routine.setDeletedAt(Instant.now());
+        routineRepo.save(routine);
     }
 
     @Override
@@ -103,7 +105,7 @@ public class RoutineServiceImpl implements RoutineService {
     @Transactional
     public RoutineDTO addExercise(Long routineID, CreateRoutineExerciseRequest routineExerciseRequest) {
         Routine routine = findEntityByID(routineID);
-        Exercise exercise = exerciseRepo.findById(routineExerciseRequest.exerciseID()).orElseThrow(
+        Exercise exercise = exerciseRepo.findByIdAndDeletedAtIsNull(routineExerciseRequest.exerciseID()).orElseThrow(
                 ()-> new BadRequestException("Exercise with ID '" + routineExerciseRequest.exerciseID() + "' does not exist"));
         int sets = routineExerciseRequest.sets();
         int reps = routineExerciseRequest.reps();
@@ -119,7 +121,7 @@ public class RoutineServiceImpl implements RoutineService {
     @Override
     @Transactional
     public RoutineExerciseDTO updateExercise(Long routineID, Long routineExerciseID, UpdateRoutineExerciseRequest routineExerciseRequest) {
-        RoutineExercise exercise = routineExerciseRepository.findByIdAndRoutineId(routineExerciseID, routineID)
+        RoutineExercise exercise = routineExerciseRepository.findByIdAndRoutineIdAndRoutineDeletedAtIsNull(routineExerciseID, routineID)
                 .orElseThrow(
                         ()-> new ResourceNotFoundException("Exercise with id '" +routineExerciseID + "' not found or does not belong to routine " + routineID)
                 );

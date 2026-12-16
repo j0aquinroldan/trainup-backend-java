@@ -83,38 +83,38 @@ public class RoutineServiceImplTest {
     @Test
     void getByID_shouldReturnRoutine_WhenIDExists(){
         Routine mockRoutine = createDefaultRoutine();
-        when(routineRepo.findById(1L)).thenReturn(Optional.ofNullable(mockRoutine));
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockRoutine));
         RoutineDTO result = routineService.getByID(1L);
 
         assertNotNull(result);
         assertEquals("routine1", result.name());
-        verify(routineRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
     }
 
     @Test
     void getByID_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
-        when(routineRepo.findById(1L)).thenReturn(Optional.empty());
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
 
         ResourceNotFoundException exception = assertThrows(
                 ResourceNotFoundException.class,
                 ()-> routineService.getByID(1L));
 
         assertEquals("Routine not found with id: 1", exception.getMessage());
-        verify(routineRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
     }
 
     @Test
     void getAll_shouldReturnListOfRoutineDTO(){
         Routine mockRoutine = createDefaultRoutine();
 
-        when(routineRepo.findAll()).thenReturn(List.of(mockRoutine));
+        when(routineRepo.findAllByDeletedAtIsNull()).thenReturn(List.of(mockRoutine));
 
         List<RoutineDTO> result = routineService.getAll();
 
         assertNotNull(result);
         assertEquals(1, result.size());
         assertEquals("routine1", result.get(0).name());
-        verify(routineRepo, times(1)).findAll();
+        verify(routineRepo, times(1)).findAllByDeletedAtIsNull();
     }
 
     @Test
@@ -122,7 +122,7 @@ public class RoutineServiceImplTest {
         Routine mockRoutine = createDefaultRoutine();
         RoutineRequest routineRequest = RoutineRequest.builder().name("new name").build();
 
-        when(routineRepo.findById(1L)).thenReturn(Optional.ofNullable(mockRoutine));
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockRoutine));
 
         routineService.update(1L, routineRequest);
 
@@ -131,7 +131,7 @@ public class RoutineServiceImplTest {
         assertEquals("old description", mockRoutine.getDescription());
         assertEquals("old category", mockRoutine.getCategory());
         assertEquals(Difficulty.EASY, mockRoutine.getDifficulty());
-        verify(routineRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(routineRepo, times(1)).saveAndFlush(mockRoutine);
     }
 
@@ -140,7 +140,7 @@ public class RoutineServiceImplTest {
         Routine mockRoutine = createDefaultRoutine();
         RoutineRequest routineRequest = RoutineRequest.builder().name("routine1").build();
 
-        when(routineRepo.findById(1L)).thenReturn(Optional.ofNullable(mockRoutine));
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockRoutine));
 
         routineService.update(1L, routineRequest);
 
@@ -149,7 +149,7 @@ public class RoutineServiceImplTest {
         assertEquals("old description", mockRoutine.getDescription());
         assertEquals("old category", mockRoutine.getCategory());
         assertEquals(Difficulty.EASY, mockRoutine.getDifficulty());
-        verify(routineRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(routineRepo, times(1)).saveAndFlush(mockRoutine);
     }
 
@@ -159,14 +159,14 @@ public class RoutineServiceImplTest {
         Routine mockRoutine = createDefaultRoutine();
         RoutineRequest routineRequest = RoutineRequest.builder().name("new name").build();
 
-        when(routineRepo.findById(1L)).thenReturn(Optional.ofNullable(mockRoutine));
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockRoutine));
         when(routineRepo.saveAndFlush(any())).thenThrow(DataIntegrityViolationException.class);
 
         DuplicateFieldException ex = assertThrows( DuplicateFieldException.class ,
                 ()->  routineService.update(1L, routineRequest));
 
         assertEquals("Name 'new name' already in use", ex.getMessage());
-        verify(routineRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(routineRepo, times(1)).saveAndFlush(any());
     }
 
@@ -175,7 +175,7 @@ public class RoutineServiceImplTest {
         Routine mockRoutine = createDefaultRoutine();
         RoutineRequest routineRequest = RoutineRequest.builder().description("new desc").build();
 
-        when(routineRepo.findById(1L)).thenReturn(Optional.ofNullable(mockRoutine));
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockRoutine));
         routineService.update(1L, routineRequest);
 
         assertNotNull(mockRoutine);
@@ -183,7 +183,7 @@ public class RoutineServiceImplTest {
         assertEquals("new desc", mockRoutine.getDescription());
         assertEquals("old category", mockRoutine.getCategory());
         assertEquals(Difficulty.EASY, mockRoutine.getDifficulty());
-        verify(routineRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(routineRepo, times(1)).saveAndFlush(mockRoutine);
     }
 
@@ -192,7 +192,7 @@ public class RoutineServiceImplTest {
         Routine mockRoutine = createDefaultRoutine();
         RoutineRequest routineRequest = RoutineRequest.builder().category("new category").build();
 
-        when(routineRepo.findById(1L)).thenReturn(Optional.ofNullable(mockRoutine));
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockRoutine));
         routineService.update(1L, routineRequest);
 
         assertNotNull(mockRoutine);
@@ -200,7 +200,7 @@ public class RoutineServiceImplTest {
         assertEquals("old description", mockRoutine.getDescription());
         assertEquals("new category", mockRoutine.getCategory());
         assertEquals(Difficulty.EASY, mockRoutine.getDifficulty());
-        verify(routineRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(routineRepo, times(1)).saveAndFlush(mockRoutine);
     }
 
@@ -209,7 +209,7 @@ public class RoutineServiceImplTest {
         Routine mockRoutine = createDefaultRoutine();
         RoutineRequest routineRequest = RoutineRequest.builder().difficulty(Difficulty.HARD).build();
 
-        when(routineRepo.findById(1L)).thenReturn(Optional.ofNullable(mockRoutine));
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockRoutine));
         routineService.update(1L, routineRequest);
 
         assertNotNull(mockRoutine);
@@ -217,7 +217,7 @@ public class RoutineServiceImplTest {
         assertEquals("old description", mockRoutine.getDescription());
         assertEquals("old category", mockRoutine.getCategory());
         assertEquals(Difficulty.HARD, mockRoutine.getDifficulty());
-        verify(routineRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(routineRepo, times(1)).saveAndFlush(mockRoutine);
     }
 
@@ -226,7 +226,7 @@ public class RoutineServiceImplTest {
     void update_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
         RoutineRequest routineRequest = RoutineRequest.builder().build();
 
-        when(routineRepo.findById(1L)).thenReturn(Optional.empty());
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
 
         ResourceNotFoundException ex = assertThrows(
                 ResourceNotFoundException.class,
@@ -239,15 +239,21 @@ public class RoutineServiceImplTest {
 
 
     @Test
-    void delete_shouldDeleteRoutine_WhenIdExists(){
-        when(routineRepo.existsById(1L)).thenReturn(true);
+    void delete_shouldArchiveRoutineAndKeepExercises_WhenIdExists(){
+        Routine routine = createDefaultRoutine();
+        RoutineExercise relation = RoutineExercise.builder().routine(routine).build();
+        routine.addExercise(relation);
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.of(routine));
         routineService.delete(1L);
-        verify(routineRepo, times(1)).deleteById(1L);
+        assertNotNull(routine.getDeletedAt());
+        assertEquals(List.of(relation), routine.getExercises());
+        verify(routineRepo).save(routine);
+        verify(routineRepo, never()).deleteById(any());
     }
 
     @Test
     void delete_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
-        when(routineRepo.existsById(1L)).thenReturn(false);
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
         ResourceNotFoundException ex = assertThrows(ResourceNotFoundException.class,
                 ()-> routineService.delete(1L));
 
@@ -261,8 +267,8 @@ public class RoutineServiceImplTest {
         CreateRoutineExerciseRequest request = new CreateRoutineExerciseRequest(1L, 2, 3,1);
 
 
-        when(routineRepo.findById(1L)).thenReturn(Optional.ofNullable(mockRoutine));
-        when(exerciseRepo.findById(1L)).thenReturn(Optional.of(mockExercise));
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.ofNullable(mockRoutine));
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.of(mockExercise));
 
         RoutineDTO routineDTO = routineService.addExercise(1L,request);
 
@@ -272,8 +278,8 @@ public class RoutineServiceImplTest {
 
         assertEquals(mockExercise.getName(), routineDTO.exercises().get(0).exercise().name());
 
-        verify(routineRepo, times(1)).findById(1L);
-        verify(exerciseRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
+        verify(exerciseRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verify(routineRepo, times(1)).save(mockRoutine);
 
     }
@@ -282,14 +288,14 @@ public class RoutineServiceImplTest {
     void addExercise_throwsResourceNotFoundException_WhenRoutineNotExists(){
         CreateRoutineExerciseRequest request = new CreateRoutineExerciseRequest(1L, 2, 3,1);
 
-        when(routineRepo.findById(1L)).thenReturn(Optional.empty());
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
 
         ResourceNotFoundException ex =assertThrows(ResourceNotFoundException.class,
                 ()->  routineService.addExercise(1L,request));
 
         assertEquals("Routine not found with id: 1", ex.getMessage());
 
-        verify(routineRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verifyNoInteractions(exerciseRepo);
         verifyNoMoreInteractions(routineRepo);
 
@@ -300,16 +306,16 @@ public class RoutineServiceImplTest {
         Routine routine = createDefaultRoutine();
         CreateRoutineExerciseRequest request = new CreateRoutineExerciseRequest(1L, 2, 3,1);
 
-        when(routineRepo.findById(1L)).thenReturn(Optional.of(routine));
-        when(exerciseRepo.findById(1L)).thenReturn(Optional.empty());
+        when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.of(routine));
+        when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
 
         BadRequestException ex =assertThrows(BadRequestException.class,
                 ()->  routineService.addExercise(1L,request));
 
         assertEquals("Exercise with ID '1' does not exist", ex.getMessage());
 
-        verify(routineRepo, times(1)).findById(1L);
-        verify(exerciseRepo, times(1)).findById(1L);
+        verify(routineRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
+        verify(exerciseRepo, times(1)).findByIdAndDeletedAtIsNull(1L);
         verifyNoMoreInteractions(exerciseRepo);
         verifyNoMoreInteractions(routineRepo);
 
@@ -323,7 +329,7 @@ public class RoutineServiceImplTest {
 
         UpdateRoutineExerciseRequest req = new UpdateRoutineExerciseRequest(2,null,null);
 
-        when(routineExerciseRepo.findByIdAndRoutineId(1L, 1L)).thenReturn(Optional.of(routineExercise));
+        when(routineExerciseRepo.findByIdAndRoutineIdAndRoutineDeletedAtIsNull(1L, 1L)).thenReturn(Optional.of(routineExercise));
 
         RoutineExerciseDTO result = routineService.updateExercise(1L,1L, req);
 
@@ -338,7 +344,7 @@ public class RoutineServiceImplTest {
         assertEquals(1, routineExercise.getSets());
         assertEquals(1, routineExercise.getOrderInRoutine());
         
-        verify(routineExerciseRepo, times(1)).findByIdAndRoutineId(1L,1L);
+        verify(routineExerciseRepo, times(1)).findByIdAndRoutineIdAndRoutineDeletedAtIsNull(1L,1L);
         verify(routineExerciseRepo, times(1)).save(routineExercise);
         verifyNoMoreInteractions(routineExerciseRepo);
     }
@@ -351,7 +357,7 @@ public class RoutineServiceImplTest {
 
         UpdateRoutineExerciseRequest req = new UpdateRoutineExerciseRequest(null,2,null);
 
-        when(routineExerciseRepo.findByIdAndRoutineId(1L, 1L)).thenReturn(Optional.of(routineExercise));
+        when(routineExerciseRepo.findByIdAndRoutineIdAndRoutineDeletedAtIsNull(1L, 1L)).thenReturn(Optional.of(routineExercise));
 
         RoutineExerciseDTO result = routineService.updateExercise(1L,1L, req);
 
@@ -366,7 +372,7 @@ public class RoutineServiceImplTest {
         assertEquals(2, routineExercise.getSets());
         assertEquals(1, routineExercise.getOrderInRoutine());
 
-        verify(routineExerciseRepo, times(1)).findByIdAndRoutineId(1L,1L);
+        verify(routineExerciseRepo, times(1)).findByIdAndRoutineIdAndRoutineDeletedAtIsNull(1L,1L);
         verify(routineExerciseRepo, times(1)).save(routineExercise);
         verifyNoMoreInteractions(routineExerciseRepo);
     }
@@ -379,7 +385,7 @@ public class RoutineServiceImplTest {
 
         UpdateRoutineExerciseRequest req = new UpdateRoutineExerciseRequest(null,null,2);
 
-        when(routineExerciseRepo.findByIdAndRoutineId(1L, 1L)).thenReturn(Optional.of(routineExercise));
+        when(routineExerciseRepo.findByIdAndRoutineIdAndRoutineDeletedAtIsNull(1L, 1L)).thenReturn(Optional.of(routineExercise));
 
         RoutineExerciseDTO result = routineService.updateExercise(1L,1L, req);
 
@@ -394,7 +400,7 @@ public class RoutineServiceImplTest {
         assertEquals(1, routineExercise.getSets());
         assertEquals(2, routineExercise.getOrderInRoutine());
 
-        verify(routineExerciseRepo, times(1)).findByIdAndRoutineId(1L,1L);
+        verify(routineExerciseRepo, times(1)).findByIdAndRoutineIdAndRoutineDeletedAtIsNull(1L,1L);
         verify(routineExerciseRepo, times(1)).save(routineExercise);
         verifyNoMoreInteractions(routineExerciseRepo);
     }
@@ -407,7 +413,7 @@ public class RoutineServiceImplTest {
 
         UpdateRoutineExerciseRequest req = new UpdateRoutineExerciseRequest(null,null,null);
 
-        when(routineExerciseRepo.findByIdAndRoutineId(1L, 1L)).thenReturn(Optional.of(routineExercise));
+        when(routineExerciseRepo.findByIdAndRoutineIdAndRoutineDeletedAtIsNull(1L, 1L)).thenReturn(Optional.of(routineExercise));
 
         RoutineExerciseDTO result = routineService.updateExercise(1L,1L, req);
 
@@ -422,7 +428,7 @@ public class RoutineServiceImplTest {
         assertEquals(1, routineExercise.getSets());
         assertEquals(1, routineExercise.getOrderInRoutine());
 
-        verify(routineExerciseRepo, times(1)).findByIdAndRoutineId(1L,1L);
+        verify(routineExerciseRepo, times(1)).findByIdAndRoutineIdAndRoutineDeletedAtIsNull(1L,1L);
         verify(routineExerciseRepo, times(1)).save(routineExercise);
         verifyNoMoreInteractions(routineExerciseRepo);
     }
@@ -432,7 +438,7 @@ public class RoutineServiceImplTest {
 
         UpdateRoutineExerciseRequest req = new UpdateRoutineExerciseRequest(null,null,null);
 
-        when(routineExerciseRepo.findByIdAndRoutineId(1L, 1L)).thenReturn(Optional.empty());
+        when(routineExerciseRepo.findByIdAndRoutineIdAndRoutineDeletedAtIsNull(1L, 1L)).thenReturn(Optional.empty());
 
         ResourceNotFoundException ex =
                 assertThrows(
@@ -442,7 +448,7 @@ public class RoutineServiceImplTest {
 
         assertEquals("Exercise with id '1' not found or does not belong to routine 1", ex.getMessage());
 
-        verify(routineExerciseRepo, times(1)).findByIdAndRoutineId(1L,1L);
+        verify(routineExerciseRepo, times(1)).findByIdAndRoutineIdAndRoutineDeletedAtIsNull(1L,1L);
         verifyNoMoreInteractions(routineExerciseRepo);
     }
 

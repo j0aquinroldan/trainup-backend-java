@@ -6,6 +6,7 @@ import com.joaquin_roldan.trainup_v2.controller.ExerciseController;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseDTO;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseRequest;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
+import com.joaquin_roldan.trainup_v2.exceptions.ResourceInUseException;
 import com.joaquin_roldan.trainup_v2.service.ExerciseService;
 import com.joaquin_roldan.trainup_v2.service.TokenService;
 import com.joaquin_roldan.trainup_v2.service.UserService;
@@ -23,6 +24,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -131,6 +133,18 @@ public class ExerciseControllerTest {
     void  delete_returns204_whenAuthenticated() throws Exception {
         mockMvc.perform(delete("/exercises/1"))
                 .andExpect(status().isNoContent());
+    }
+
+    @Test
+    @WithMockUser(authorities = "ADMIN")
+    void delete_returns409_whenExerciseIsUsedByAnActiveRoutine() throws Exception {
+        doThrow(new ResourceInUseException("Exercise is used by an active routine"))
+                .when(exerciseService).delete(1L);
+
+        mockMvc.perform(delete("/exercises/1"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.error").value("RESOURCE_IN_USE"))
+                .andExpect(jsonPath("$.status").value(409));
     }
 
     @ParameterizedTest

@@ -32,23 +32,6 @@ public class RoutineExerciseRepositoryTest extends BaseContainerTest{
                 .builder().routine(routine).exercise(exercise).reps(1).sets(2).orderInRoutine(1).build();
         return routineExerciseRepository.save(routineExercise);
     }
-    @Test
-   void findByIdAndRoutineId_returnsRoutine_whenExists(){
-        RoutineExercise routineExercise = savedRoutineExercise();
-       routineExerciseRepository.findByIdAndRoutineId(routineExercise.getId(),routineExercise.getRoutine().getId());
-   }
-
-   @Test
-   void findByIdAndRoutineId_returnsEmpty_whenIdDoesNotMatch(){
-       RoutineExercise routineExercise = savedRoutineExercise();
-       routineExerciseRepository.findByIdAndRoutineId(routineExercise.getId(),1L);
-   }
-
-   @Test
-   void findByIdAndRoutineId_returnsEmpty_whenRoutineIdDoesNotMatch(){
-       RoutineExercise routineExercise = savedRoutineExercise();
-       routineExerciseRepository.findByIdAndRoutineId(1L,routineExercise.getRoutine().getId());
-   }
 
    @Test
    void deleteByIdIdAndRoutineId_returns1_whenExists(){

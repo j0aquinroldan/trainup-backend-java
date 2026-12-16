@@ -3,6 +3,8 @@ package com.joaquin_roldan.trainup_v2.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.Instant;
+
 @Entity
 @Table(name="exercises")
 @Getter
@@ -21,6 +23,9 @@ public class Exercise {
     private String name;
     private String description;
     private String muscle;
+
+    @Column(name = "deleted_at")
+    private Instant deletedAt;
 
     public Exercise(String name, String description, String muscle) {
         this.name = name;

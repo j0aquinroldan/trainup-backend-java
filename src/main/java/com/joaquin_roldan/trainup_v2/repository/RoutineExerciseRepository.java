@@ -9,10 +9,13 @@ import java.util.Optional;
 
 public interface RoutineExerciseRepository extends JpaRepository<RoutineExercise,Long> {
 
-    Optional<RoutineExercise> findByIdAndRoutineId(Long id, Long routineId);
+    Optional<RoutineExercise> findByIdAndRoutineIdAndRoutineDeletedAtIsNull(Long id, Long routineId);
+
+    boolean existsByExerciseIdAndRoutineDeletedAtIsNull(Long exerciseId);
 
     @Modifying
-    @Query("DELETE FROM RoutineExercise re WHERE re.id= :id AND re.routine.id = :routineId")
+    @Query("DELETE FROM RoutineExercise re WHERE re.id= :id AND re.routine.id = :routineId " +
+            "AND re.routine.id IN (SELECT r.id FROM Routine r WHERE r.deletedAt IS NULL)")
     int deleteByIdIdAndRoutineId(Long id, Long routineId);
 
 }

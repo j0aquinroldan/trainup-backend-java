@@ -24,6 +24,18 @@ import java.util.stream.Collectors;
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
+    @ExceptionHandler(ResourceInUseException.class)
+    public ResponseEntity<ErrorDTO> handleResourceInUse(ResourceInUseException e, HttpServletRequest request) {
+        ErrorDTO error = new ErrorDTO(
+                "RESOURCE_IN_USE",
+                409,
+                e.getMessage(),
+                Instant.now(),
+                HtmlUtils.htmlEscape(request.getRequestURI())
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    }
+
     @ExceptionHandler({ResourceNotFoundException.class, NoResourceFoundException.class})
     public ResponseEntity<ErrorDTO> handleResourceNotFoundException(Exception e, HttpServletRequest request){
         ErrorDTO error = new ErrorDTO(
