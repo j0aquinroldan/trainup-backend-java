@@ -71,7 +71,7 @@ public class RoutineManagementIntegrationTest extends BaseIntegrationTest {
         given()
                 .cookie("auth-token", userToken)
             .when()
-                .post(String.format("/api/users/%d/routines/%d",userDTO.id(), routineDTO.id()))
+                .post(String.format("/api/users/routines/%d", routineDTO.id()))
             .then()
                 .statusCode(200);
 

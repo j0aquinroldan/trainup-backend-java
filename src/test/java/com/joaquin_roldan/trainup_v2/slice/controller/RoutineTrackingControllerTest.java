@@ -5,7 +5,6 @@ import com.joaquin_roldan.trainup_v2.controller.RoutineTrackingController;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
 import com.joaquin_roldan.trainup_v2.dtos.routineTracking.RoutineTrackingDTO;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
-import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.model.WorkoutStatus;
 import com.joaquin_roldan.trainup_v2.service.RoutineTrackingService;
 import com.joaquin_roldan.trainup_v2.service.TokenService;
@@ -14,8 +13,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -23,6 +20,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import static com.joaquin_roldan.trainup_v2.slice.controller.AuthHelper.getAuth;
 import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -42,14 +40,6 @@ public class RoutineTrackingControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    private Authentication getAuth() {
-        User user = User.builder().id(1L).build();
-        return new UsernamePasswordAuthenticationToken(
-                user,
-                null,
-                List.of()
-        );
-    }
 
     @Test
     void  followRoutine_returns401_whenNotAuthenticated() throws Exception {

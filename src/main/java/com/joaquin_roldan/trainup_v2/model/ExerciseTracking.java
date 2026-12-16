@@ -1,6 +1,7 @@
 package com.joaquin_roldan.trainup_v2.model;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -25,6 +26,7 @@ public class ExerciseTracking {
     @Setter
     private boolean completed=false;
 
+    @Builder
     ExerciseTracking(RoutineTracking routineTracking, RoutineExercise routineExercise){
         this.routineTracking = routineTracking;
         this.routineExercise = routineExercise;

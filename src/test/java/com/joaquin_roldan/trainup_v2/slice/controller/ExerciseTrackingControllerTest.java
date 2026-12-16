@@ -14,7 +14,9 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static com.joaquin_roldan.trainup_v2.slice.controller.AuthHelper.getAuth;
 import static org.mockito.Mockito.*;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -35,7 +37,8 @@ public class ExerciseTrackingControllerTest {
     @Test
     @WithMockUser(authorities = "USER")
     void  completeExercise_returns200_whenAuthenticated() throws Exception {
-        mockMvc.perform(patch("/exercise-trackings/1/complete"))
+        mockMvc.perform(patch("/exercise-trackings/1/complete")
+                        .with(authentication(getAuth())))
                 .andExpect(status().isOk());
     }
 
@@ -52,9 +55,10 @@ public class ExerciseTrackingControllerTest {
     @WithMockUser(authorities = "USER")
     void  completeExercise_returns404_whenNotFound() throws Exception {
         doThrow(new ResourceNotFoundException("Exercise tracking not found with id 1"))
-                .when(exerciseTrackingService).complete(1L);
+                .when(exerciseTrackingService).complete(1L,1L);
 
-        mockMvc.perform(patch("/exercise-trackings/1/complete"))
+        mockMvc.perform(patch("/exercise-trackings/1/complete")
+                        .with(authentication(getAuth())))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("NOT_FOUND"))
                 .andExpect(jsonPath("$.status").value(404))
@@ -64,7 +68,8 @@ public class ExerciseTrackingControllerTest {
     @Test
     @WithMockUser(authorities = "USER")
     void  uncompleteExercise_returns200_WhenAuthenticated() throws Exception {
-        mockMvc.perform(patch("/exercise-trackings/1/uncomplete"))
+        mockMvc.perform(patch("/exercise-trackings/1/uncomplete")
+                .with(authentication(getAuth())))
                 .andExpect(status().isOk());
     }
 
@@ -72,9 +77,10 @@ public class ExerciseTrackingControllerTest {
     @WithMockUser(authorities = "USER")
     void  uncompleteExercise_returns404_whenNotFound() throws Exception {
         doThrow(new ResourceNotFoundException("Exercise tracking not found with id 1"))
-                .when(exerciseTrackingService).uncomplete(1L);
+                .when(exerciseTrackingService).uncomplete(1L,1L);
 
-        mockMvc.perform(patch("/exercise-trackings/1/uncomplete"))
+        mockMvc.perform(patch("/exercise-trackings/1/uncomplete")
+                .with(authentication(getAuth())))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("NOT_FOUND"))
                 .andExpect(jsonPath("$.status").value(404))
@@ -110,7 +116,7 @@ public class ExerciseTrackingControllerTest {
     @WithMockUser(authorities = "USER")
     void  uncompleteExercise_returns500_whenUnknownError() throws Exception {
         doThrow(new RuntimeException("error"))
-                .when(exerciseTrackingService).uncomplete(1L);
+                .when(exerciseTrackingService).uncomplete(1L,1L);
 
         mockMvc.perform(patch("/exercise-trackings/1/uncomplete"))
                 .andExpect(status().isInternalServerError())
