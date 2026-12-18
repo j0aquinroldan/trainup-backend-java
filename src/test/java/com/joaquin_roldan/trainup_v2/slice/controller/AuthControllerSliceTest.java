@@ -17,9 +17,11 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.mockito.Mockito.when;
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(AuthController.class)
@@ -36,6 +38,18 @@ public class AuthControllerSliceTest {
     UserService userService;
     @MockitoBean
     TokenService tokenService;
+
+    @Test
+    void login_setsCookieExpirationToJwtExpiration() throws Exception {
+        LoginRequestDTO request = new LoginRequestDTO("test@mail.com", "pass");
+        when(authService.login(request)).thenReturn("token");
+
+        mockMvc.perform(post("/auth/login")
+                .contentType(APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Set-Cookie", containsString("Max-Age=900")));
+    }
 
 
     @Test

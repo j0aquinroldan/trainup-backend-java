@@ -17,14 +17,18 @@ public class AuthIntegrationTest extends BaseIntegrationTest {
     void register_returns200andAuthTokenCookie(){
         var request = new CreateUserDto("testR@test.com", "testR", "pass");
 
-        given()
+        var response = given()
                 .contentType(ContentType.JSON)
                 .body(request)
         .when()
                 .post("/api/auth/register")
         .then()
                 .statusCode(200)
-                .cookie("auth-token");
+                .cookie("auth-token")
+                .extract()
+                .response();
+
+        assertEquals(900, response.getDetailedCookie("auth-token").getMaxAge());
     }
 
     @Test

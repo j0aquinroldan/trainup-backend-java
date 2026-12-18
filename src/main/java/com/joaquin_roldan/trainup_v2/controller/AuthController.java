@@ -26,15 +26,15 @@ public class AuthController {
     private boolean httpOnly;
     @Value("${application.security.cookie.secure}")
     private boolean cookieSecure;
-    @Value("${application.security.cookie.max-age}")
-    private int maxAge;
+    @Value("${application.security.jwt.expiration}")
+    private int tokenExpirationMinutes;
     @Value("${application.security.cookie.same-site}")
     private String sameSite;
 
     @PostMapping("/login")
     public ResponseEntity<Void> login(@RequestBody @Valid LoginRequestDTO requestDTO, HttpServletResponse response) {
         String token = authService.login(requestDTO);
-        response.addCookie(createTokenCookie(token, maxAge));
+        response.addCookie(createTokenCookie(token, tokenExpirationMinutes * 60));
         return ResponseEntity.ok().build();
     }
 
@@ -47,7 +47,7 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<Void> register(@RequestBody @Valid CreateUserDto createUserDto, HttpServletResponse response) {
         String token = authService.register(createUserDto);
-        response.addCookie(createTokenCookie(token, maxAge));
+        response.addCookie(createTokenCookie(token, tokenExpirationMinutes * 60));
         return ResponseEntity.ok().build();
     }
 
