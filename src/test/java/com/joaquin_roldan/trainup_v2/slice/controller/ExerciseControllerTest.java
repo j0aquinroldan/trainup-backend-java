@@ -64,7 +64,7 @@ public class ExerciseControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void  create_returns200_whenRoleIsAdminAndRequestIsValid() throws Exception {
+    void  create_returns201_whenRoleIsAdminAndRequestIsValid() throws Exception {
         ExerciseDTO exerciseDTO = new ExerciseDTO(1L,"test", "test", "test");
         ExerciseRequest request = new ExerciseRequest("test", "test", "test");
 

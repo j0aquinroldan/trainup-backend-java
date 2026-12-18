@@ -61,7 +61,7 @@ public class RoutineTrackingRepositoryTest  extends BaseContainerTest {
 
     @ParameterizedTest
     @EnumSource(value = WorkoutStatus.class, names = {"COMPLETED", "IN_PROGRESS"})
-    void findRoutineTrackingsByUserIdAndStatusIn_returnsEmptyList_whenStatusIsCompleted(WorkoutStatus status){
+    void findRoutineTrackingsByUserIdAndStatusIn_returnsEmptyList_whenStatusIsCompletedOrInProgress(WorkoutStatus status){
         RoutineTracking routine =savedRoutineTracking();
 
         List<RoutineTracking> routines = routineTrackingRepository.findRoutineTrackingsByUserIdAndStatusIn(

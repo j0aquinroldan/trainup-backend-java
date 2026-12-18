@@ -26,7 +26,7 @@ public class AuthFlowE2ETest extends BaseContainerTest {
         RestAssured.port = port;
     }
     @Test
-    void completeAuthFlow(){
+    void registrationShouldAllowAccessToCurrentUserWithAuthToken(){
         var request = new CreateUserDto("auth@test.com", "auth", "pass");
 
         String cookie = given()

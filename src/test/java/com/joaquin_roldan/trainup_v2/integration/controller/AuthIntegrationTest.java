@@ -86,7 +86,7 @@ public class AuthIntegrationTest extends BaseIntegrationTest {
     }
 
     @Test
-    void logoutTest(){
+    void logout_returns200andClearsAuthTokenCookie_whenAuthenticated(){
         String token = register("logout@test.com", "logout", "pass");
 
         var response = given()

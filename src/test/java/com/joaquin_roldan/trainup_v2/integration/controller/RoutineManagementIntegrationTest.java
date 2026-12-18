@@ -22,7 +22,7 @@ public class RoutineManagementIntegrationTest extends BaseIntegrationTest {
     }
 
     @Test
-    void adminShouldCreateRoutine(){
+    void adminShouldCreateRoutineWhenAuthenticated(){
         RoutineRequest request = new RoutineRequest("test","desc","cat", Difficulty.EASY);
 
         String cookie = login("admin@test.com", "pass");
@@ -38,7 +38,7 @@ public class RoutineManagementIntegrationTest extends BaseIntegrationTest {
     }
 
     @Test
-    void userFollow(){
+    void userShouldFollowRoutineWhenAuthenticated(){
         RoutineRequest request = new RoutineRequest("test","desc","cat", Difficulty.EASY);
 
         String adminToken = login("admin@test.com", "pass");

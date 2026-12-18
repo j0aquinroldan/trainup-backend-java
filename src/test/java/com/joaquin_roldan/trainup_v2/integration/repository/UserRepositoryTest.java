@@ -40,7 +40,7 @@ public class UserRepositoryTest extends BaseContainerTest {
     }
 
     @Test
-    void findWithRoutines_ById_returnsEntity_WhenEmailExists(){
+    void findWithRoutines_ById_returnsEntity_WhenIDExists(){
         User user = userRepository.save(User.builder().displayName("test").email("test@test.com").password("pass").build());
 
         Optional<User> found = userRepository.findWithRoutinesById(user.getId());

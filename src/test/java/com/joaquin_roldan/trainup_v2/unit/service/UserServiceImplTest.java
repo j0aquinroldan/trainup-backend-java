@@ -110,7 +110,7 @@ public class UserServiceImplTest {
     }
 
     @Test
-    void getByID_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
+    void getByID_shouldThrowResourceNotFoundException_WhenIDDoesNotExist(){
 
         when(userRepo.findById(1L)).thenReturn(Optional.empty());
 
@@ -141,7 +141,7 @@ public class UserServiceImplTest {
     }
 
     @Test
-    void findByEmail_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
+    void findByEmail_shouldThrowResourceNotFoundException_WhenEmailDoesNotExist(){
 
         when(userRepo.findByEmail("user@mail.com")).thenReturn(Optional.empty());
 
@@ -172,7 +172,7 @@ public class UserServiceImplTest {
     }
 
     @Test
-    void loadUserByUsername_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
+    void loadUserByUsername_shouldThrowResourceNotFoundException_WhenEmailDoesNotExist(){
 
         when(userRepo.findByEmail("user@mail.com")).thenReturn(Optional.empty());
 
@@ -188,7 +188,7 @@ public class UserServiceImplTest {
 
 
     @Test
-    void update_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
+    void update_shouldThrowResourceNotFoundException_WhenIDDoesNotExist(){
         UpdateUserRequest req = new UpdateUserRequest("new name",null);
         when(userRepo.findById(1L)).thenReturn(Optional.empty());
 
@@ -246,7 +246,7 @@ public class UserServiceImplTest {
     }
 
     @Test
-    void update_shouldNotUpdate_whenFieldAreBlank(){
+    void update_shouldNotUpdate_whenFieldsAreBlank(){
         UpdateUserRequest req = new UpdateUserRequest("","");
         when(userRepo.findById(1L)).thenReturn(Optional.of(defaultUser()));
 

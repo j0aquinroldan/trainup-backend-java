@@ -49,7 +49,7 @@ public class RoutineTrackingControllerTest {
 
     @Test
     @WithMockUser(authorities = "USER")
-    void followRoutine_returns200_() throws Exception {
+    void followRoutine_returns200_whenTrackingIsCreated() throws Exception {
         RoutineTrackingDTO dto = new RoutineTrackingDTO(1L, mock(RoutineDTO.class), LocalDateTime.now(), null, WorkoutStatus.PENDING);
         when(routineTrackingService.create(1L,1L)).thenReturn(dto);
 
@@ -73,7 +73,7 @@ public class RoutineTrackingControllerTest {
 
     @Test
     @WithMockUser(authorities = "USER")
-    void  unFollowRoutine_returns204_() throws Exception {
+    void  unFollowRoutine_returns204_whenTrackingIsRemoved() throws Exception {
         doNothing().when(routineTrackingService).remove(1L,1L);
 
         mockMvc.perform(delete("/users/routines/1")
@@ -83,7 +83,7 @@ public class RoutineTrackingControllerTest {
 
     @Test
     @WithMockUser(authorities = "USER")
-    void  unFollowRoutine_returns404_() throws Exception {
+    void  unFollowRoutine_returns404_whenTrackingNotFoundOrNotFollowedByUser() throws Exception {
         doThrow( new ResourceNotFoundException("Routine with id '1' not found or is not followed by user 1"))
                 .when(routineTrackingService).remove(1L,1L);
 
@@ -105,7 +105,7 @@ public class RoutineTrackingControllerTest {
 
     @Test
     @WithMockUser(authorities = "USER")
-    void  getRoutineTrackings_returns200_whenUserExistsAndStatusesIsNull() throws Exception {
+    void  getRoutineTrackings_returns200_whenUserExistsAndStatusesAreNull() throws Exception {
         when(routineTrackingService.getRoutinesByUser(1L,null)).thenReturn(List.of());
 
         mockMvc.perform(get("/users/routines")

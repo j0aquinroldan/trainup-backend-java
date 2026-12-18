@@ -76,7 +76,7 @@ public class ExerciseServiceImplTest {
     }
 
     @Test
-    void getByID_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
+    void getByID_shouldThrowResourceNotFoundException_WhenIDDoesNotExist(){
         when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
 
         ResourceNotFoundException exception = assertThrows(
@@ -191,7 +191,7 @@ public class ExerciseServiceImplTest {
     }
 
     @Test
-    void update_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
+    void update_shouldThrowResourceNotFoundException_WhenIDDoesNotExist(){
         ExerciseRequest exerciseRequest = ExerciseRequest.builder().build();
 
         when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
@@ -230,7 +230,7 @@ public class ExerciseServiceImplTest {
     }
 
     @Test
-    void delete_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
+    void delete_shouldThrowResourceNotFoundException_WhenIDDoesNotExist(){
         when(exerciseRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
         ResourceNotFoundException ex = assertThrows(ResourceNotFoundException.class,
                 ()-> exerciseService.delete(1L));

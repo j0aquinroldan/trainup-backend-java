@@ -92,7 +92,7 @@ public class RoutineServiceImplTest {
     }
 
     @Test
-    void getByID_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
+    void getByID_shouldThrowResourceNotFoundException_WhenIDDoesNotExist(){
         when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
 
         ResourceNotFoundException exception = assertThrows(
@@ -205,7 +205,7 @@ public class RoutineServiceImplTest {
     }
 
     @Test
-    void update_shouldOnlyUpdateDifficulty_WhenOnlyCategoryIsGiven(){
+    void update_shouldOnlyUpdateDifficulty_WhenOnlyDifficultyIsGiven(){
         Routine mockRoutine = createDefaultRoutine();
         RoutineRequest routineRequest = RoutineRequest.builder().difficulty(Difficulty.HARD).build();
 
@@ -223,7 +223,7 @@ public class RoutineServiceImplTest {
 
 
     @Test
-    void update_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
+    void update_shouldThrowResourceNotFoundException_WhenIDDoesNotExist(){
         RoutineRequest routineRequest = RoutineRequest.builder().build();
 
         when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
@@ -252,7 +252,7 @@ public class RoutineServiceImplTest {
     }
 
     @Test
-    void delete_shouldThrowResourceNotFoundException_WhenIDDoesNotExists(){
+    void delete_shouldThrowResourceNotFoundException_WhenIDDoesNotExist(){
         when(routineRepo.findByIdAndDeletedAtIsNull(1L)).thenReturn(Optional.empty());
         ResourceNotFoundException ex = assertThrows(ResourceNotFoundException.class,
                 ()-> routineService.delete(1L));
@@ -406,7 +406,7 @@ public class RoutineServiceImplTest {
     }
 
     @Test
-    void updateExercise_DoesNotUpdate_WhenAllFieldAreNull(){
+    void updateExercise_DoesNotUpdate_WhenAllFieldsAreNull(){
         Routine routine = createDefaultRoutine();
         Exercise exercise = Exercise.builder().id(1L).name("exercise1").description( "exercise for biceps").muscle("biceps").build();
         RoutineExercise routineExercise = RoutineExercise.builder().id(1L).routine(routine).exercise(exercise).reps(1).sets(1).orderInRoutine(1).build();

@@ -49,7 +49,7 @@ public class RoutineTrackingServiceImplTest {
 
 
     @Test
-    void create_(){
+    void create_returnsDTO_whenUserAndRoutineExistAndTrackingDoesNotExist(){
         Routine routine = Routine.builder().id(2L).name("rut").description("desc").category("cat").build();
         User user = User.builder().id(1L).displayName("test").build();
         when(userService.findEntityByID(1L)).thenReturn(user);
@@ -99,7 +99,7 @@ public class RoutineTrackingServiceImplTest {
     }
 
     @Test
-    void updateStatus_(){
+    void updateStatus_updatesStatusAndSaves_whenTrackingIsProvided(){
         RoutineTracking routineTracking = mock(RoutineTracking.class);
 
         routineTrackingService.updateStatus(routineTracking);
@@ -109,7 +109,7 @@ public class RoutineTrackingServiceImplTest {
     }
 
     @Test
-    void getRoutinesByUser_returnsAll_whenStatusesIsNull(){
+    void getRoutinesByUser_returnsAll_whenStatusesAreNull(){
         routineTrackingService.getRoutinesByUser(1L, null);
 
         verify(routineTrackingRepository, times(1)).findRoutineTrackingsByUserId(1L);
@@ -117,7 +117,7 @@ public class RoutineTrackingServiceImplTest {
     }
 
     @Test
-    void getRoutinesByUser_returnsAll_whenStatusesIsEmpty(){
+    void getRoutinesByUser_returnsAll_whenStatusesAreEmpty(){
         routineTrackingService.getRoutinesByUser(1L, List.of());
 
         verify(routineTrackingRepository, times(1)).findRoutineTrackingsByUserId(1L);

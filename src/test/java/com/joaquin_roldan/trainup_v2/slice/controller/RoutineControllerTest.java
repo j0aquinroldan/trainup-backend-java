@@ -68,7 +68,7 @@ public class RoutineControllerTest {
 
     @Test
     @WithMockUser(authorities = "ADMIN")
-    void create_returns200_whenRoleIsAdminAndRequestIsValid() throws Exception {
+    void create_returns201_whenRoleIsAdminAndRequestIsValid() throws Exception {
         RoutineDTO routineDTO = new RoutineDTO(1L, "test", "test", "test",
                 Difficulty.EASY, List.of());
         RoutineRequest request = new RoutineRequest("test", "test", "test",
