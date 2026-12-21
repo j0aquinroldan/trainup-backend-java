@@ -31,7 +31,6 @@ public class RoutineExercise {
     private int sets;
     private int orderInRoutine;
 
-    @Builder
     public RoutineExercise(Routine routine, Exercise exercise, int reps, int sets, int orderInRoutine) {
         this.routine = routine;
         this.exercise = exercise;
