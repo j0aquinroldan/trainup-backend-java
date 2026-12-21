@@ -455,16 +455,16 @@ public class RoutineServiceImplTest {
 
     @Test
     void removeExercise_removes_WhenExistsInRoutine(){
-        when(routineExerciseRepo.deleteByIdIdAndRoutineId(1L,1L)).thenReturn(1);
+        when(routineExerciseRepo.deleteByIdAndRoutineId(1L,1L)).thenReturn(1);
 
         routineService.removeExercise(1L,1L);
 
-        verify(routineExerciseRepo).deleteByIdIdAndRoutineId(1L,1L);
+        verify(routineExerciseRepo).deleteByIdAndRoutineId(1L,1L);
     }
 
     @Test
     void removeExercise_throwsResourceNotFoundException_WhenNotExistsInRoutine(){
-        when(routineExerciseRepo.deleteByIdIdAndRoutineId(1L,1L)).thenReturn(0);
+        when(routineExerciseRepo.deleteByIdAndRoutineId(1L,1L)).thenReturn(0);
 
         ResourceNotFoundException ex = assertThrows(
                 ResourceNotFoundException.class,

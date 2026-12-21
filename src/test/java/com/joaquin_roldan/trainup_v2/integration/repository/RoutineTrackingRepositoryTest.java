@@ -9,16 +9,15 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
+import javax.sql.DataSource;
+import java.sql.SQLException;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
-@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Transactional
 public class RoutineTrackingRepositoryTest  extends BaseContainerTest {
 
     @Autowired
@@ -29,15 +28,33 @@ public class RoutineTrackingRepositoryTest  extends BaseContainerTest {
     RoutineRepository routineRepo;
 
     private RoutineTracking savedRoutineTracking(){
-        User user = userRepo.save(User.builder().displayName("test").email("test@test.com").password("test").build());
-        Routine routine = routineRepo.save(Routine.builder().name("test").description("test").category("test").difficulty(Difficulty.EASY).build());
+        String fixtureName = RoutineTrackingRepositoryTest.class.getSimpleName();
+        User user = userRepo.save(User.builder()
+                .displayName(fixtureName)
+                .email("routineTrackingRepositoryTest@test.com")
+                .password("test")
+                .build());
+        Routine routine = routineRepo.save(Routine.builder()
+                .name(fixtureName)
+                .description("test")
+                .category("test")
+                .difficulty(Difficulty.EASY)
+                .build());
         RoutineTracking routineTracking = RoutineTracking.builder().routine(routine).user(user).build();
-        return routineTrackingRepository.save(routineTracking);
+        System.out.println(
+                "Rutinas existentes: " + routineRepo.count()
+        );
+        RoutineTracking saved = routineTrackingRepository.save(routineTracking);
+        System.out.println(
+                "Transacción activa: " +
+                        TransactionSynchronizationManager.isActualTransactionActive()
+        );
+        return saved;
     }
 
     @Test
     void deleteByIdAndUserId_returns0_whenNotExists(){
-        int deleted = routineTrackingRepository.deleteByIdAndUserId(1L,1L);
+        int deleted = routineTrackingRepository.deleteByIdAndUserId(Long.MAX_VALUE, Long.MAX_VALUE);
 
         assertEquals(0, deleted);
     }
@@ -97,13 +114,28 @@ public class RoutineTrackingRepositoryTest  extends BaseContainerTest {
     @Test
     void existsByUserIdAndRoutineId_returnsFalse_whenRoutineIdDoesNotMatch(){
         RoutineTracking routine =savedRoutineTracking();
-        boolean exists=        routineTrackingRepository.existsByUserIdAndRoutineId(routine.getUser().getId(),1L);
+        boolean exists=        routineTrackingRepository.existsByUserIdAndRoutineId(routine.getUser().getId(), Long.MAX_VALUE);
         assertFalse(exists);
     }
     @Test
     void existsByUserIdAndRoutineId_returnsFalse_userIdDoesNotMatch(){
         RoutineTracking routine =savedRoutineTracking();
-        boolean exists=        routineTrackingRepository.existsByUserIdAndRoutineId(1L,routine.getRoutine().getId());
+        boolean exists=        routineTrackingRepository.existsByUserIdAndRoutineId(Long.MAX_VALUE, routine.getRoutine().getId());
         assertFalse(exists);
     }
+
+    @Autowired
+    DataSource dataSource;
+
+    @Test
+    void showDatabase() throws SQLException {
+        try (var connection = dataSource.getConnection()) {
+            System.out.println("URL: " +
+                    connection.getMetaData().getURL());
+
+            System.out.println("Database: " +
+                    connection.getCatalog());
+        }
+    }
+
 }

@@ -10,13 +10,11 @@ import com.joaquin_roldan.trainup_v2.repository.RoutineExerciseRepository;
 import com.joaquin_roldan.trainup_v2.repository.RoutineRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @DataJpaTest
-@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 public class RoutineExerciseRepositoryTest extends BaseContainerTest{
     @Autowired
     RoutineExerciseRepository routineExerciseRepository;
@@ -26,8 +24,9 @@ public class RoutineExerciseRepositoryTest extends BaseContainerTest{
     ExerciseRepository exerciseRepository;
 
     private RoutineExercise savedRoutineExercise(){
-        Exercise exercise = exerciseRepository.save(Exercise.builder().name("test").description("test").muscle("test").build());
-        Routine routine = routineRepository.save(Routine.builder().name("test").description("test").category("test").difficulty(Difficulty.EASY).build());
+        String fixtureName = RoutineExerciseRepositoryTest.class.getSimpleName();
+        Exercise exercise = exerciseRepository.save(Exercise.builder().name(fixtureName).description("test").muscle("test").build());
+        Routine routine = routineRepository.save(Routine.builder().name(fixtureName).description("test").category("test").difficulty(Difficulty.EASY).build());
         RoutineExercise routineExercise = RoutineExercise
                 .builder().routine(routine).exercise(exercise).reps(1).sets(2).orderInRoutine(1).build();
         return routineExerciseRepository.save(routineExercise);
@@ -36,21 +35,21 @@ public class RoutineExerciseRepositoryTest extends BaseContainerTest{
    @Test
    void deleteByIdIdAndRoutineId_returns1_whenExists(){
        RoutineExercise routineExercise = savedRoutineExercise();
-       int deleted = routineExerciseRepository.deleteByIdIdAndRoutineId(routineExercise.getId(),routineExercise.getRoutine().getId());
+       int deleted = routineExerciseRepository.deleteByIdAndRoutineId(routineExercise.getId(),routineExercise.getRoutine().getId());
         assertEquals(1, deleted);
    }
 
    @Test
    void deleteByIdIdAndRoutineId_returns0_whenIdDoesNotMatch(){
        RoutineExercise routineExercise = savedRoutineExercise();
-       int deleted = routineExerciseRepository.deleteByIdIdAndRoutineId(1L,routineExercise.getRoutine().getId());
+       int deleted = routineExerciseRepository.deleteByIdAndRoutineId(Long.MAX_VALUE,routineExercise.getRoutine().getId());
         assertEquals(0, deleted);
    }
 
    @Test
    void deleteByIdIdAndRoutineId_returns0_whenRoutineIdDoesNotMatch(){
        RoutineExercise routineExercise = savedRoutineExercise();
-       int deleted = routineExerciseRepository.deleteByIdIdAndRoutineId(routineExercise.getId(),1L);
+       int deleted = routineExerciseRepository.deleteByIdAndRoutineId(routineExercise.getId(),Long.MAX_VALUE);
         assertEquals(0, deleted);
    }
 }

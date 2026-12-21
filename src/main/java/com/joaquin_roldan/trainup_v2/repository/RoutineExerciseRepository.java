@@ -16,6 +16,6 @@ public interface RoutineExerciseRepository extends JpaRepository<RoutineExercise
     @Modifying
     @Query("DELETE FROM RoutineExercise re WHERE re.id= :id AND re.routine.id = :routineId " +
             "AND re.routine.id IN (SELECT r.id FROM Routine r WHERE r.deletedAt IS NULL)")
-    int deleteByIdIdAndRoutineId(Long id, Long routineId);
+    int deleteByIdAndRoutineId(Long id, Long routineId);
 
 }
