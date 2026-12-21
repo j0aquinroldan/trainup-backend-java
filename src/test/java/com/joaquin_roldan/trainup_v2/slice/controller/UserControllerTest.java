@@ -1,6 +1,6 @@
 package com.joaquin_roldan.trainup_v2.slice.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.joaquin_roldan.trainup_v2.controller.UserController;
 import com.joaquin_roldan.trainup_v2.dtos.user.UpdateUserRequest;
 import com.joaquin_roldan.trainup_v2.dtos.user.UserDTO;
@@ -12,7 +12,7 @@ import com.joaquin_roldan.trainup_v2.service.TokenService;
 import com.joaquin_roldan.trainup_v2.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 

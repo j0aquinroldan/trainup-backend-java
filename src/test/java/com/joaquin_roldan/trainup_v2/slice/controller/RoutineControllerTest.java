@@ -1,6 +1,6 @@
 package com.joaquin_roldan.trainup_v2.slice.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.joaquin_roldan.trainup_v2.config.SecurityConfig;
 import com.joaquin_roldan.trainup_v2.controller.RoutineController;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseDTO;
@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.test.context.support.WithMockUser;

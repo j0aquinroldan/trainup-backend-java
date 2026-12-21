@@ -2,7 +2,7 @@ package com.joaquin_roldan.trainup_v2.base;
 
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.util.TimeZone;
 
@@ -11,8 +11,8 @@ public abstract class BaseContainerTest {
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
     }
 
-    static final PostgreSQLContainer<?> postgres =
-            new PostgreSQLContainer<>("postgres:16");
+    static final PostgreSQLContainer postgres =
+            new PostgreSQLContainer("postgres:16");
 
     static {
         postgres.start();
