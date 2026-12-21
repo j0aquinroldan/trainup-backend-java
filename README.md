@@ -79,6 +79,7 @@ I decided to migrate it to:
 - **run tests** - `.\mvnw test`
 
 After copying `.env.example` to `.env`, configure `CORS_ALLOWED_ORIGIN` with the frontend origin allowed to access the API (for example, `http://localhost:5173`).
+For GitHub Actions, add `CORS_ALLOWED_ORIGIN` as a repository variable under **Settings > Secrets and variables > Actions > Variables**.
 
 ## API Endpoints
 ### Base URL

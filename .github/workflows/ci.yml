@@ -15,6 +15,7 @@ jobs:
       DB_USER: postgres
       DB_PASSWORD: postgres
       JWT_KEY: dGVzdC1qd3Qtc2VjcmV0LWtleS1mb3ItY2ktb25seS13aXRoLW1vcmUtdGhhbjMyLWNoYXJz
+      CORS_ALLOWED_ORIGIN: ${{ vars.CORS_ALLOWED_ORIGIN }}
       SPRING_PROFILES_ACTIVE: test
 
     steps:
