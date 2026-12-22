@@ -6,6 +6,11 @@ import com.joaquin_roldan.trainup_v2.exceptions.ErrorDTO;
 import io.restassured.http.ContentType;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.context.ActiveProfiles;
+
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
+
 import static io.restassured.RestAssured.given;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -104,10 +109,16 @@ public class AuthIntegrationTest extends BaseIntegrationTest {
                 .extract()
                 .response();
 
-        var cookie = response.getDetailedCookie("auth-token");
-
-        assertTrue(cookie.getValue().isBlank());
-        assertEquals(0, cookie.getMaxAge());
+        assertTrue(response.getDetailedCookie("auth-token").getValue().isBlank());
+        var setCookieHeader = response.getHeader("Set-Cookie");
+        var expiry = Arrays.stream(setCookieHeader.split(";"))
+                .map(String::trim)
+                .filter(attribute -> attribute.startsWith("Expires="))
+                .map(attribute -> attribute.substring("Expires=".length()))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("Logout cookie has no expiry"));
+        assertTrue(ZonedDateTime.parse(expiry, DateTimeFormatter.RFC_1123_DATE_TIME)
+                .isBefore(ZonedDateTime.now()));
     }
 
 

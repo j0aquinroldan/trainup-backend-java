@@ -65,9 +65,12 @@ public class TokenServiceImplTest {
                     List.of()) ;
             String validToken = tokenService.generateToken(userdto);
 
-            char lastChar = validToken.charAt(validToken.length() - 1);
-            char corruptedChar = (lastChar == 'A') ? 'B' : 'A';
-            String corruptedToken = validToken.substring(0, validToken.length() - 1) + corruptedChar;
+            int signatureStart = validToken.lastIndexOf('.') + 1;
+            char firstSignatureChar = validToken.charAt(signatureStart);
+            char corruptedChar = (firstSignatureChar == 'A') ? 'B' : 'A';
+            String corruptedToken = validToken.substring(0, signatureStart)
+                    + corruptedChar
+                    + validToken.substring(signatureStart + 1);
 
             assertThrows(SignatureException.class,
                     ()-> tokenService.validateToken(corruptedToken));
