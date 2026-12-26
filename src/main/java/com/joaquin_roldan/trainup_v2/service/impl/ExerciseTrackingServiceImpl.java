@@ -10,6 +10,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class ExerciseTrackingServiceImpl implements ExerciseTrackingService {
@@ -26,6 +28,22 @@ public class ExerciseTrackingServiceImpl implements ExerciseTrackingService {
         }
         exerciseTracking.setCompleted(true);
         routineTrackingService.updateStatus(exerciseTracking.getRoutineTracking());
+    }
+
+    @Override
+    @Transactional
+    public void completeRoutine(Long routineTrackingId, Long userId) {
+        List<ExerciseTracking> exerciseTrackings =
+                exerciseTrackingRepository.findAllByRoutineTracking_Id(routineTrackingId);
+        if (exerciseTrackings.isEmpty()) {
+            throw new ResourceNotFoundException("No exercise trackings found for routine tracking " + routineTrackingId);
+        }
+        if (!exerciseTrackings.get(0).getRoutineTracking().getUser().getId().equals(userId)) {
+            throw new AccessDeniedException("User does not have permission to complete this routine");
+        }
+
+        exerciseTrackings.forEach(exerciseTracking -> exerciseTracking.setCompleted(true));
+        routineTrackingService.updateStatus(exerciseTrackings.get(0).getRoutineTracking());
     }
 
     @Override

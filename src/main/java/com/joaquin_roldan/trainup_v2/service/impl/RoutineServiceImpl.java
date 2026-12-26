@@ -53,6 +53,11 @@ public class RoutineServiceImpl implements RoutineService {
     }
 
     @Override
+    public boolean existsByName(String name) {
+        return routineRepo.existsByName(name);
+    }
+
+    @Override
     public RoutineDTO getByID(Long id) {
         Routine routine = findEntityByID(id);
         return RoutineMapper.toDTO(routine);

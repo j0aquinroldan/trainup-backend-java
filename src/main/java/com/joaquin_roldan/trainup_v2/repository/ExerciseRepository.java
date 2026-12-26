@@ -10,4 +10,6 @@ public interface ExerciseRepository extends JpaRepository<Exercise,Long> {
     List<Exercise> findAllByDeletedAtIsNull();
 
     Optional<Exercise> findByIdAndDeletedAtIsNull(Long id);
+
+    boolean existsByName(String name);
 }

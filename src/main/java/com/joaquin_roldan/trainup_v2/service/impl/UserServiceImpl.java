@@ -3,6 +3,7 @@ package com.joaquin_roldan.trainup_v2.service.impl;
 import com.joaquin_roldan.trainup_v2.dtos.user.*;
 import com.joaquin_roldan.trainup_v2.exceptions.DuplicateFieldException;
 import com.joaquin_roldan.trainup_v2.exceptions.ResourceNotFoundException;
+import com.joaquin_roldan.trainup_v2.model.Role;
 import com.joaquin_roldan.trainup_v2.model.User;
 import com.joaquin_roldan.trainup_v2.repository.UserRepository;
 import com.joaquin_roldan.trainup_v2.service.UserService;
@@ -53,7 +54,18 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     @Transactional
     @Override
     public UserDTO createUser(CreateUserDto createUserDto) {
+        return createUser(createUserDto, Role.USER);
+    }
+
+    @Transactional
+    @Override
+    public UserDTO createAdminUser(CreateUserDto createUserDto) {
+        return createUser(createUserDto, Role.ADMIN);
+    }
+
+    private UserDTO createUser(CreateUserDto createUserDto, Role role) {
         User user = UserMapper.fromDTO(createUserDto);
+        user.setRole(role);
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 
         try {
@@ -62,6 +74,11 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             throw new DuplicateFieldException("Email", createUserDto.email());
         }
         return UserMapper.toDTO(user);
+    }
+
+    @Override
+    public boolean existsByEmail(String email) {
+        return userRepo.existsByEmail(email);
     }
 
     @Override

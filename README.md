@@ -81,6 +81,12 @@ I decided to migrate it to:
 After copying `.env.example` to `.env`, configure `CORS_ALLOWED_ORIGIN` with the frontend origin allowed to access the API (for example, `http://localhost:5173`).
 For GitHub Actions, add `CORS_ALLOWED_ORIGIN` as a repository variable under **Settings > Secrets and variables > Actions > Variables**.
 
+### Optional seed data
+
+Set `APP_SEED_ENABLED=true` in `.env` to create the initial admin, exercise catalog, routines, and demo account at startup. Configure `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` before enabling it; an existing admin email and exercises or routines with matching names are not recreated. The demo account is reused and only missing configured routine follows are added.
+
+The demo account and all seed catalog/routine definitions are in `src/main/resources/seed/seed-data.json`. Replace `demoUser.password` (`CHANGE_ME_DEMO_PASSWORD`) before using the demo login outside a local environment. The seeded demo user follows all configured routines and has the "Fuerza inicial" workout completed.
+
 ## API Endpoints
 ### Base URL
 

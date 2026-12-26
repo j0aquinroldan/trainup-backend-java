@@ -92,6 +92,31 @@ public class UserServiceImplTest {
         assertEquals("Email 'user@mail.com' already in use",ex.getMessage());
     }
 
+    @Test
+    void createAdminUser_assignsAdminRole() {
+        when(encoder.encode(any(String.class))).thenReturn("encoded-password");
+        when(userRepo.saveAndFlush(any(User.class))).thenAnswer(invocation -> {
+            User user = invocation.getArgument(0);
+            ReflectionTestUtils.setField(user, "id", 1L);
+            return user;
+        });
+
+        UserDTO result = userServiceImpl.createAdminUser(defaultUserRequest());
+
+        assertEquals(Role.ADMIN, result.role());
+        verify(encoder).encode("123");
+        verify(userRepo).saveAndFlush(argThat(user -> user.getRole() == Role.ADMIN));
+    }
+
+    @Test
+    void existsByEmail_delegatesToRepository() {
+        when(userRepo.existsByEmail("user@mail.com")).thenReturn(true);
+
+        assertEquals(true, userServiceImpl.existsByEmail("user@mail.com"));
+
+        verify(userRepo).existsByEmail("user@mail.com");
+    }
+
 
     @Test
     void getByID_shouldReturnUserDTO_whenIDExists(){

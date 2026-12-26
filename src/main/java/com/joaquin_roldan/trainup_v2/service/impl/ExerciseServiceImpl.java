@@ -54,6 +54,11 @@ public class ExerciseServiceImpl implements ExerciseService {
     }
 
     @Override
+    public boolean existsByName(String name) {
+        return exerciseRepo.existsByName(name);
+    }
+
+    @Override
     @Transactional
     public ExerciseDTO update(Long id, ExerciseRequest exerciseRequest) {
         Exercise exercise = findByID(id);

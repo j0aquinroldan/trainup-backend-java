@@ -10,4 +10,6 @@ public interface RoutineRepository extends JpaRepository<Routine,Long> {
     List<Routine> findAllByDeletedAtIsNull();
 
     Optional<Routine> findByIdAndDeletedAtIsNull(Long id);
+
+    boolean existsByName(String name);
 }

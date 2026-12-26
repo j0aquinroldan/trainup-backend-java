@@ -15,6 +15,8 @@ public interface RoutineService {
 
     List<RoutineDTO> getAll();
 
+    boolean existsByName(String name);
+
     RoutineDTO getByID(Long id);
 
     Routine findEntityByID(Long id);

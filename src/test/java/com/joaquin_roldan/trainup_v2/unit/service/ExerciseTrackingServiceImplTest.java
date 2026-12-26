@@ -15,6 +15,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
 
 import java.util.Optional;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -60,6 +61,34 @@ public class ExerciseTrackingServiceImplTest {
         verify(exerciseTrackingRepository, times(1)).findById(1L);
         assertTrue(exerciseTracking.isCompleted());
         verify(routineTrackingService, times(1)).updateStatus(any());
+    }
+
+    @Test
+    void completeRoutine_marksAllExercisesCompletedAndUpdatesStatus() {
+        RoutineTracking tracking = new RoutineTracking();
+        tracking.setUser(User.builder().id(1L).build());
+        ExerciseTracking firstExercise = ExerciseTracking.builder().routineTracking(tracking).build();
+        ExerciseTracking secondExercise = ExerciseTracking.builder().routineTracking(tracking).build();
+        when(exerciseTrackingRepository.findAllByRoutineTracking_Id(10L))
+                .thenReturn(List.of(firstExercise, secondExercise));
+
+        exerciseTrackingService.completeRoutine(10L, 1L);
+
+        assertTrue(firstExercise.isCompleted());
+        assertTrue(secondExercise.isCompleted());
+        verify(routineTrackingService).updateStatus(tracking);
+    }
+
+    @Test
+    void completeRoutine_rejectsTrackingOwnedByAnotherUser() {
+        RoutineTracking tracking = new RoutineTracking();
+        tracking.setUser(User.builder().id(2L).build());
+        when(exerciseTrackingRepository.findAllByRoutineTracking_Id(10L))
+                .thenReturn(List.of(ExerciseTracking.builder().routineTracking(tracking).build()));
+
+        assertThrows(AccessDeniedException.class, () -> exerciseTrackingService.completeRoutine(10L, 1L));
+
+        verifyNoInteractions(routineTrackingService);
     }
 
     @Test

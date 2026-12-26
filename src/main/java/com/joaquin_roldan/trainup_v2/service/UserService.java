@@ -16,6 +16,10 @@ public interface UserService {
 
     UserDTO createUser(CreateUserDto createUserDto);
 
+    UserDTO createAdminUser(CreateUserDto createUserDto);
+
+    boolean existsByEmail(String email);
+
     UserDTO findByEmail(String email);
 
     UserDetails loadUserByUsername(String email);

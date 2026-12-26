@@ -1,0 +1,117 @@
+{
+  "adminDisplayName": "Trainup Admin",
+  "exercises": [
+    {
+      "name": "Press de banca",
+      "description": "Empuje horizontal con barra para trabajar el tren superior.",
+      "muscle": "Pecho"
+    },
+    {
+      "name": "Sentadilla",
+      "description": "Ejercicio compuesto para fortalecer piernas y gluteos.",
+      "muscle": "Piernas"
+    },
+    {
+      "name": "Peso muerto",
+      "description": "Levantamiento compuesto para la cadena posterior.",
+      "muscle": "Espalda"
+    },
+    {
+      "name": "Remo con barra",
+      "description": "Tiron horizontal para espalda y brazos.",
+      "muscle": "Espalda"
+    },
+    {
+      "name": "Plancha",
+      "description": "Ejercicio isometrico para fortalecer el core.",
+      "muscle": "Abdominales"
+    }
+  ],
+  "routines": [
+    {
+      "name": "Fuerza inicial",
+      "description": "Rutina de cuerpo completo para comenzar a entrenar fuerza.",
+      "category": "Fuerza",
+      "difficulty": "EASY",
+      "exercises": [
+        {
+          "exerciseName": "Sentadilla",
+          "reps": 8,
+          "sets": 3,
+          "orderInRoutine": 1
+        },
+        {
+          "exerciseName": "Press de banca",
+          "reps": 8,
+          "sets": 3,
+          "orderInRoutine": 2
+        },
+        {
+          "exerciseName": "Remo con barra",
+          "reps": 10,
+          "sets": 3,
+          "orderInRoutine": 3
+        }
+      ]
+    },
+    {
+      "name": "Piernas y core",
+      "description": "Trabajo de piernas con un bloque final de estabilidad.",
+      "category": "Fuerza",
+      "difficulty": "MEDIUM",
+      "exercises": [
+        {
+          "exerciseName": "Sentadilla",
+          "reps": 10,
+          "sets": 4,
+          "orderInRoutine": 1
+        },
+        {
+          "exerciseName": "Peso muerto",
+          "reps": 8,
+          "sets": 3,
+          "orderInRoutine": 2
+        },
+        {
+          "exerciseName": "Plancha",
+          "reps": 1,
+          "sets": 3,
+          "orderInRoutine": 3
+        }
+      ]
+    },
+    {
+      "name": "Espalda completa",
+      "description": "Rutina de tiron para espalda y cadena posterior.",
+      "category": "Fuerza",
+      "difficulty": "MEDIUM",
+      "exercises": [
+        {
+          "exerciseName": "Peso muerto",
+          "reps": 6,
+          "sets": 4,
+          "orderInRoutine": 1
+        },
+        {
+          "exerciseName": "Remo con barra",
+          "reps": 10,
+          "sets": 4,
+          "orderInRoutine": 2
+        }
+      ]
+    }
+  ],
+  "demoUser": {
+    "email": "demo@trainup.local",
+    "displayName": "Usuario Demo",
+    "password": "CHANGE_ME_DEMO_PASSWORD",
+    "followedRoutineNames": [
+      "Fuerza inicial",
+      "Piernas y core",
+      "Espalda completa"
+    ],
+    "completedRoutineNames": [
+      "Fuerza inicial"
+    ]
+  }
+}

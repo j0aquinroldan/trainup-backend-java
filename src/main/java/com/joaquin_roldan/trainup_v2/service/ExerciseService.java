@@ -12,6 +12,8 @@ public interface ExerciseService {
 
     List<ExerciseDTO> getAll();
 
+    boolean existsByName(String name);
+
     ExerciseDTO update(Long id, ExerciseRequest exerciseRequest);
 
     void delete(Long id);
