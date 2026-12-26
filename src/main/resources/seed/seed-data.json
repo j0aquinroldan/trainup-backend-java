@@ -104,7 +104,7 @@
   "demoUser": {
     "email": "demo@trainup.local",
     "displayName": "Usuario Demo",
-    "password": "CHANGE_ME_DEMO_PASSWORD",
+    "password": "12345678",
     "followedRoutineNames": [
       "Fuerza inicial",
       "Piernas y core",
