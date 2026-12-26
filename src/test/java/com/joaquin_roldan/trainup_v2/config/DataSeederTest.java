@@ -83,13 +83,14 @@ class DataSeederTest {
         });
 
         DataSeeder seeder = new DataSeeder(new ObjectMapper(), userService, exerciseService, routineService,
-                routineTrackingService, exerciseTrackingService, "admin@trainup.local", "secret");
+                routineTrackingService, exerciseTrackingService, "admin@trainup.local", "secret", "demo-secret");
         seeder.run(new DefaultApplicationArguments(new String[0]));
 
         verify(userService).createAdminUser(argThat(request ->
                 request.email().equals("admin@trainup.local")
                         && request.password().equals("secret")
                         && request.displayName().equals("Trainup Admin")));
+        verify(userService).createUser(argThat(request -> request.password().equals("demo-secret")));
         verify(exerciseService, times(5)).create(any(ExerciseRequest.class));
         verify(routineService, times(3)).create(any(RoutineRequest.class));
         verify(routineService, times(8)).addExercise(anyLong(), any());
