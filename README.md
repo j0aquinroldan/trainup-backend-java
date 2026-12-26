@@ -85,7 +85,12 @@ For GitHub Actions, add `CORS_ALLOWED_ORIGIN` as a repository variable under **S
 
 Set `APP_SEED_ENABLED=true` in `.env` to create the initial admin, exercise catalog, routines, and demo account at startup. Configure `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` before enabling it; an existing admin email and exercises or routines with matching names are not recreated. The demo account is reused and only missing configured routine follows are added.
 
-The demo account and all seed catalog/routine definitions are in `src/main/resources/seed/seed-data.json`. Replace `demoUser.password` (`CHANGE_ME_DEMO_PASSWORD`) before using the demo login outside a local environment. The seeded demo user follows all configured routines and has the "Fuerza inicial" workout completed.
+The demo account and all seed catalog/routine definitions are in `src/main/resources/seed/seed-data.json`. When seeding is enabled, use these demo credentials:
+
+- **Email:** `demo@trainup.local`
+- **Password:** `12345678`
+
+The demo user follows all configured routines and has the "Fuerza inicial" workout completed.
 
 ## API Endpoints
 ### Base URL
