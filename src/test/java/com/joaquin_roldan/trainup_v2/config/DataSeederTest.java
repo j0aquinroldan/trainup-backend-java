@@ -83,7 +83,7 @@ class DataSeederTest {
         });
 
         DataSeeder seeder = new DataSeeder(new ObjectMapper(), userService, exerciseService, routineService,
-                routineTrackingService, exerciseTrackingService, "admin@trainup.local", "secret", "demo-secret");
+                routineTrackingService, exerciseTrackingService, "admin@trainup.local", "secret");
         seeder.run(new DefaultApplicationArguments(new String[0]));
 
         verify(userService).createAdminUser(argThat(request ->
