@@ -333,7 +333,7 @@ public class RoutineServiceImplTest {
 
         RoutineExerciseDTO result = routineService.updateExercise(1L,1L, req);
 
-        assertEquals(1L, result.ID());
+        assertEquals(1L, result.id());
         assertEquals(2, result.reps());
         assertEquals(1, result.sets());
         assertEquals(1, result.orderInRoutine());
@@ -361,7 +361,7 @@ public class RoutineServiceImplTest {
 
         RoutineExerciseDTO result = routineService.updateExercise(1L,1L, req);
 
-        assertEquals(1L, result.ID());
+        assertEquals(1L, result.id());
         assertEquals(1, result.reps());
         assertEquals(2, result.sets());
         assertEquals(1, result.orderInRoutine());
@@ -389,7 +389,7 @@ public class RoutineServiceImplTest {
 
         RoutineExerciseDTO result = routineService.updateExercise(1L,1L, req);
 
-        assertEquals(1L, result.ID());
+        assertEquals(1L, result.id());
         assertEquals(1, result.reps());
         assertEquals(1, result.sets());
         assertEquals(2, result.orderInRoutine());
@@ -417,7 +417,7 @@ public class RoutineServiceImplTest {
 
         RoutineExerciseDTO result = routineService.updateExercise(1L,1L, req);
 
-        assertEquals(1L, result.ID());
+        assertEquals(1L, result.id());
         assertEquals(1, result.reps());
         assertEquals(1, result.sets());
         assertEquals(1, result.orderInRoutine());

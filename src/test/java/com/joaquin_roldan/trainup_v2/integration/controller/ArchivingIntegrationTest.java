@@ -62,7 +62,7 @@ class ArchivingIntegrationTest extends BaseIntegrationTest {
 
         assertNotNull(routineRepository.findById(routine.id()).orElseThrow().getDeletedAt());
         assertNotNull(exerciseRepository.findById(exercise.id()).orElseThrow().getDeletedAt());
-        assertTrue(routineExerciseRepository.existsById(routine.exercises().get(0).ID()));
+        assertTrue(routineExerciseRepository.existsById(routine.exercises().get(0).id()));
         assertEquals(1, routineTrackingRepository.count());
 
         given().cookie("auth-token", userToken).get("/api/routines").then()
@@ -117,7 +117,7 @@ class ArchivingIntegrationTest extends BaseIntegrationTest {
     @Test
     void removingTheRelationAllowsArchivingButArchivedExercisesCannotBeAddedAgain() {
         given().cookie("auth-token", adminToken)
-                .delete("/api/routines/" + routine.id() + "/exercises/" + routine.exercises().get(0).ID())
+                .delete("/api/routines/" + routine.id() + "/exercises/" + routine.exercises().get(0).id())
                 .then().statusCode(204);
         given().cookie("auth-token", adminToken).delete("/api/exercises/" + exercise.id()).then().statusCode(204);
 
@@ -141,10 +141,10 @@ class ArchivingIntegrationTest extends BaseIntegrationTest {
                 .body(new CreateRoutineExerciseRequest(exercise.id(), 3, 10, 1))
                 .post("/api/routines/" + routine.id() + "/exercises").then().statusCode(404);
 
-        String relationPath = "/api/routines/" + routine.id() + "/exercises/" + routine.exercises().get(0).ID();
+        String relationPath = "/api/routines/" + routine.id() + "/exercises/" + routine.exercises().get(0).id();
         given().cookie("auth-token", adminToken).contentType("application/json")
                 .body("{\"sets\": 5}").patch(relationPath).then().statusCode(404);
         given().cookie("auth-token", adminToken).delete(relationPath).then().statusCode(404);
-        assertTrue(routineExerciseRepository.existsById(routine.exercises().get(0).ID()));
+        assertTrue(routineExerciseRepository.existsById(routine.exercises().get(0).id()));
     }
 }
