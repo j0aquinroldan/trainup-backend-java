@@ -1,6 +1,6 @@
 package com.joaquin_roldan.trainup_v2.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseDTO;
 import com.joaquin_roldan.trainup_v2.dtos.exercise.ExerciseRequest;
 import com.joaquin_roldan.trainup_v2.dtos.routine.RoutineDTO;
