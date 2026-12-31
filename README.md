@@ -2,7 +2,7 @@
 
 ![CI/CD](https://github.com/j0aquinroldan/trainup-backend-java/workflows/CI/badge.svg)
 ![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-brightgreen)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-brightgreen)
 
 
 > REST API for fitness routine tracking and progress monitoring with JWT authentication.
